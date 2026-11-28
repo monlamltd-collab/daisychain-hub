@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Daisychain · Existing building walkthrough v4</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#20332e;color:#fff;font:14px system-ui,sans-serif}canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}button,summary{cursor:pointer}button{border:1px solid #ffffff55;background:#20352ff4;color:#fff;padding:9px 13px;border-radius:8px;font:600 13px system-ui;touch-action:none}button:hover,button:focus-visible,summary:focus-visible{outline:2px solid #f4c878;outline-offset:2px}header,nav,footer,.notes,.pad,.mobilehint{position:absolute}header{top:20px;left:20px;padding:13px 17px;background:#162720f2;border:1px solid #ebd6a64d;border-radius:12px;pointer-events:none}h1{margin:3px 0 2px;font:30px Georgia,serif}.kicker{font-size:10px;font-weight:700;color:#ffd693;letter-spacing:.15em;text-transform:uppercase}#zone{color:#e6e4d7;font-size:12px}nav{top:20px;right:20px;display:flex;flex-wrap:wrap;gap:6px}footer{bottom:18px;left:20px;background:#162720f2;padding:10px 13px;border-radius:8px;pointer-events:none}.notes{bottom:18px;right:20px;background:#162720fa;padding:10px 13px;border-radius:8px;max-width:min(420px,calc(100% - 40px));line-height:1.45}.notes p{margin:9px 0}.pad,.mobilehint{display:none}#fault{position:absolute;top:42%;left:10%;width:80%;text-align:center;background:#20352f;padding:20px}#fault[hidden]{display:none}
+@media (pointer:coarse),(max-width:650px){header{top:9px;left:9px;padding:9px 12px}h1{font-size:23px}nav{top:92px;left:9px;right:9px}nav button{padding:7px 9px}footer{display:none}.notes{bottom:12px;right:9px;font-size:12px;z-index:2}.pad{display:grid;grid-template-columns:repeat(3,48px);gap:4px;bottom:22px;left:9px}.pad button{height:45px;padding:0;font-size:20px;user-select:none}.pad button:first-child{grid-area:1/2}.pad button:nth-child(2){grid-area:2/1}.pad button:nth-child(3){grid-area:2/2}.pad button:nth-child(4){grid-area:2/3}.mobilehint{display:block;right:12px;bottom:66px;background:#162720ed;padding:7px;border-radius:6px;font-size:11px;pointer-events:none}}
+</style>
+<canvas id="view" aria-label="Daisychain 3D walkthrough. Drag to look."></canvas>
+<header><div class="kicker">Existing building / Concept shrine · V4</div><h1>Daisychain walkthrough</h1><div id="zone">Main hall</div></header>
+<nav aria-label="Viewpoints"><button id="reset">Reset · hall</button><button id="court">Courtyard</button><button id="rear">Hall → mezzanine</button><button id="upper" title="Viewpoint jump, not a traversable staircase">Mezzanine → front</button></nav>
+<footer>W A S D / ↑ ↓ to walk · drag to look · ← → to turn · R to reset</footer>
+<div class="pad" aria-label="Touch walk controls"><button id="forward" data-walk="KeyW" aria-label="Walk forward">▲</button><button data-walk="KeyA" aria-label="Step left">◀</button><button data-walk="KeyS" aria-label="Walk backward">▼</button><button data-walk="KeyD" aria-label="Step right">▶</button></div><div class="mobilehint">Drag scene to look</div>
+<details class="notes"><summary>Drawing basis &amp; limits</summary><p><strong>Existing only:</strong> 105 West Architects, 1746(L)10 Rev A (plans), 1746(L)15 Rev / (roof), 1746(L)20 Rev / (elevations). No approved development geometry used.</p><p>Trace aligned to the 1:100 sheets and the drawn 0–4 m scale bar. Hall eaves and ridge roughly 3 m and 5½ m above ground by elevation proportions; first-floor level (~2½ m), headroom, opening heights and finishes are schematic, not measured. Site and fixtures are simplified. The photo and footage inform visible finishes, joinery and timber appearance only. Timber locations, profiles and camera alignment are approximate; none were measured from the photo.</p><p><strong>Orientation:</strong> From the mezzanine facing the front fire exit, the courtyard and side wing are on the left. The plan footprint is unchanged; v4 fixes the mirrored camera and controls.</p><p><strong>Confirmed front:</strong> Simon identified the view from the mezzanine toward the front, with the existing fire exit ahead. The illustrative Buddha and plinth are to one side of the exit. The leaves open on approach for walkthrough purposes only. This is not a fire-safety assessment or a claim of compliant clearance; no new building works are shown.</p><p><strong>Stair:</strong> The filmed lower approach, timber treads and white balustrade are shown schematically; the footage does not follow the stair to its upper landing. The full turn, arrival and headroom cannot be verified, so no stair traversal is simulated. Mezzanine → front jumps to the platform overlook; the hall beyond it is a void.</p></details>
+<div id="fault" role="alert" hidden></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), canvas=$('view'), fault=$('fault');
+function main(){
+const gl=canvas.getContext('webgl',{alpha:false,antialias:true});if(!gl)throw Error('WebGL is unavailable. Open this file in a browser with graphics acceleration enabled.');
+const V=`attribute vec3 p,n,c; attribute float e; uniform vec3 eye,r,u,f; uniform vec2 lens, hinge, turn; varying vec3 pos,normal,col; varying float glow; void main(){vec2 v=p.xz-hinge; vec2 w=vec2(turn.x*v.x-turn.y*v.y,turn.y*v.x+turn.x*v.y)+hinge; vec3 world=vec3(w.x,p.y,w.y); vec3 d=world-eye; float z=dot(d,f); gl_Position=vec4(dot(d,r)*lens.x,dot(d,u)*lens.y,z*1.001-.055,z); pos=world; normal=vec3(turn.x*n.x-turn.y*n.z,n.y,turn.y*n.x+turn.x*n.z); col=c; glow=e;}`;
+const F=`precision highp float; varying vec3 pos,normal,col; varying float glow; uniform vec3 eye; uniform float alpha; void main(){vec3 n=normalize(normal); if(!gl_FrontFacing)n=-n; vec3 key=vec3(10.2,4.0,1.55)-pos; float warm=max(dot(n,normalize(key)),0.)/(1.+.16*dot(key,key)); vec3 fill=vec3(6.,3.6,-1.4)-pos; float cool=max(dot(n,normalize(fill)),0.)/(1.+.054*dot(fill,fill)); vec3 lit=col*(.65+.22*max(n.y,0.)+.13*max(dot(n,normalize(vec3(.6,1.,-.8))),0.))+col*vec3(1.,.78,.5)*warm*1.22+col*vec3(.71,.83,1.)*cool*.43; lit=mix(lit,col,max(glow,0.)); if(glow<0.) {float grain=fract(sin(dot(floor(pos*225.)+floor(pos.zxy*83.),vec3(17.17,31.91,63.77)))*4319.17); float cloud=sin(19.*pos.x+12.*pos.z+16.*pos.y+sin(pos.y*31.)); lit=col*(.79+.22*grain+.04*cloud)+vec3(.055,.075,.09)*smoothstep(1.6,2.3,pos.y);} lit+=max(0.,.07*(1.-distance(pos,eye)/17.))*col; gl_FragColor=vec4(lit,alpha);}`;
+function shader(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;}
+const prog=gl.createProgram();gl.attachShader(prog,shader(gl.VERTEX_SHADER,V));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,F));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));gl.useProgram(prog);
+const sub=(a,b)=>a.map((v,i)=>v-b[i]), dot=(a,b)=>a.reduce((r,v,i)=>r+v*b[i],0), unit=a=>{const l=Math.hypot(...a)||1;return a.map(v=>v/l);}, cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]], lerp=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+const geo=[];let emission=0;
+function tri(a,b,c,col,normals){const n=unit(cross(sub(b,a),sub(c,a)));[a,b,c].forEach((p,i)=>geo.push(...p,...(normals?.[i]??n),...col,emission));}
+function quad(a,b,c,d,col){tri(a,b,c,col);tri(a,c,d,col);}
+function slab(poly,y,c){for(let i=1;i<poly.length-1;i++)tri([poly[0][0],y,poly[0][1]],[poly[i+1][0],y,poly[i+1][1]],[poly[i][0],y,poly[i][1]],c);}
+function box(x1,y1,z1,x2,y2,z2,c){const a=[x1,y1,z1],b=[x2,y1,z1],d=[x1,y1,z2],e=[x1,y2,z1],f=[x2,y2,z1],g=[x2,y2,z2],h=[x1,y2,z2],j=[x2,y1,z2];quad(e,h,g,f,c);quad(a,b,j,d,c);quad(a,e,f,b,c);quad(d,j,g,h,c);quad(a,d,h,e,c);quad(b,f,g,j,c);}
+const P=(x,z)=>[(x-85)/20,(z-402)/20], PP=pts=>pts.map(p=>P(...p));
+const cream=[.91,.885,.835], wingPlaster=[.75,.76,.68], trim=[.29,.36,.32], oak=[.51,.365,.265], pane=[.64,.75,.80], bronze=[.70,.42,.15], stone=[.59,.60,.51], joinery=[.92,.92,.88], timber=[.43,.253,.19];
+const blockers=[];
+function strip(a,b,low,high,c,t=.15){const d=unit([b[1]-a[1],a[0]-b[0]]).map(v=>v*t/2), A=[a[0]+d[0],a[1]+d[1]],B=[b[0]+d[0],b[1]+d[1]],C=[b[0]-d[0],b[1]-d[1]],D=[a[0]-d[0],a[1]-d[1]], v=(p,y)=>[p[0],y,p[1]];quad(v(A,low),v(A,high),v(B,high),v(B,low),c);quad(v(D,low),v(C,low),v(C,high),v(D,high),c);quad(v(A,high),v(D,high),v(C,high),v(B,high),c);quad(v(A,low),v(D,low),v(D,high),v(A,high),c);quad(v(B,low),v(B,high),v(C,high),v(C,low),c);quad(v(A,low),v(B,low),v(C,low),v(D,low),c);}
+const EH=2.95,RH=5.60,UH=2.53;
+function wall(a,b,{top=EH,base=0,c=cream,t=.18,gap=false,win=false,lancet=false,level=0}={}){
+ if(lancet){
+  blockers.push({a,b,r:t/2,level});
+  box(a[0]-t/2,0,a[1],a[0]+t/2,.95,b[1],c);
+  box(a[0]-.13,.91,a[1]-.035,a[0]+.13,.97,b[1]+.035,joinery);
+  pairedLancets(a[0],a[1],b[1],.95,2.29,()=>top,c,t);
+  return;
+ }
+ strip(a,b,base+(gap?2.13:win?2.36:0),top,c,t);
+ if(!gap)blockers.push({a,b,r:t/2,level});
+ if(win){strip(a,b,base,base+.91,c,t);strip(a,b,base+.89,base+.96,joinery,t+.13);emission=-1;strip(a,b,base+.96,base+2.36,pane,.048);emission=0;for(const [i,j] of [[0,.075],[.477,.523],[.925,1]])strip(lerp(a,b,i),lerp(a,b,j),base+.94,base+2.37,joinery,t+.005);strip(a,b,base+1.60,base+1.645,joinery,t+.012);strip(a,b,base+2.31,base+2.37,joinery,t+.022);}
+ if(!gap&&!win&&base===0&&top>1)strip(a,b,0,.10,joinery,t+.032);
+}
+function run(coords,style={}){for(let i=0;i<coords.length-1;i++){const [x,z,type]=coords[i];wall(P(x,z),P(coords[i+1][0],coords[i+1][1]),{...style,gap:type==='d',win:type==='w',lancet:type==='l'});}}
+// Existing paired pointed glazing, modeled inside drawn opening bands.
+function pairedLancets(x,z0,z1,low,peak,top,c,t=.18){
+ const mid=(z0+z1)/2, step=(z1-z0)/2, zs=[z0,z0+.030,mid-.016,mid+.016,z1-.030,z1];
+ const shoulder=peak-.25;
+ function fascia(a,b,ya,yb,color){for(const xx of [x-t/2,x+t/2])quad([xx,ya,a],[xx,yb,b],[xx,top(b),b],[xx,top(a),a],color);}
+ for(const i of [0,2,4]){fascia(zs[i],zs[i+1],low,low,c);}
+ for(const [a,b] of [[zs[1],zs[2]],[zs[3],zs[4]]]){
+  const n=12, arch=u=>shoulder+.25*Math.pow(1-Math.abs(2*u-1),.58);
+  for(let j=0;j<n;j++){
+   const u=j/n,v=(j+1)/n,L=a+(b-a)*u,R=a+(b-a)*v,h=arch(u),k=arch(v);
+   fascia(L,R,h,k,c);
+   for(const p of [x-.037,x+.037]){
+    emission=-1;quad([p,low,L],[p,low,R],[p,k,R],[p,h,L],pane);emission=0;
+    quad([p-.003,h-.024,L],[p-.003,k-.024,R],[p-.003,k,R],[p-.003,h,L],joinery);
+   }
+   quad([x-t/2,h,L],[x+t/2,h,L],[x+t/2,k,R],[x-t/2,k,R],joinery);
+  }
+  for(const z of [a,b-.022])box(x-.055,low,z,x+.055,shoulder,z+.022,joinery);
+  const bar=low+(peak-low)*.47;
+  box(x-.057,bar,a,x+.057,bar+.044,b,joinery);
+ }
+ box(x-.069,low,z0,x+.069,low+.043,z1,joinery);
+}
+// Ground contours digitized from the existing plan trace (half-size trace coordinates).
+const hall=PP([[87,403],[354,403],[377,434],[377,519],[171,519],[171,534],[87,534]]);
+const wing=PP([[99,165],[197,297],[196,395],[181,395],[181,403],[89,403],[91,270],[95,166]]);
+const court=PP([[98,72],[354,403],[180,403],[180,384],[196,365],[197,297],[99,165]]);
+const fore=PP([[377,442],[390,443],[407,467],[410,535],[377,535]]);
+slab(hall,-.012,[.57,.39,.25]);slab(PP([[87,403],[171,403],[171,534],[87,534]]),-.01,[.57,.39,.25]);
+slab(PP([[92,349],[137,349],[137,403],[89,403]]),.012,[.55,.65,.59]);
+slab(PP([[137,349],[179,369],[181,403],[137,403]]),.008,[.62,.65,.57]);
+// Triangular wing and exterior apron (separate from the hall enclosure).
+slab(PP([[95,166],[99,165],[197,297],[196,368],[91,368]]),-.015,[.62,.63,.53]);
+slab(PP([[91,349],[196,349],[196,403],[89,403]]),-.016,[.62,.63,.53]);
+slab(PP([[98,72],[354,403],[197,297],[99,165]]),-.018,stone);slab(PP([[197,297],[354,403],[180,403],[180,385],[196,365]]),-.018,stone);slab(fore,-.017,stone);
+run([[88,403],[119,403,'d'],[133,403],[161,403],[162,386,'d'],[179,403],[198,403,'w'],[213,403],[232,403,'d'],[249,403],[267,403,'w'],[282,403],[333,403,'w'],[348,403],[354,403],[361,413,'w'],[369,423],[377,434],[377,436],[377,448,'l'],[377,453,'d'],[377,488],[377,496,'l'],[377,509],[377,519],[347,519,'w'],[334,519],[280,519,'w'],[267,519],[214,519,'w'],[200,519],[171,519],[171,534],[87,534],[88,403]]);
+run([[89,403],[90,349],[91,270],[95,165],[99,165],[103,171],[122,198,'w'],[132,212],[152,239,'w'],[161,251],[181,277,'w'],[189,288],[197,297],[196,337,'w'],[196,346],[196,365,'d'],[196,384],[196,395],[181,395],[181,403]],{c:wingPlaster});
+run([[179,403],[179,387,'d'],[196,368]],{c:wingPlaster});
+run([[90,349],[137,349],[137,403]],{c:wingPlaster,top:2.42,t:.12});
+run([[137,349],[147,350,'d'],[160,365],[161,403]],{c:wingPlaster,top:2.42,t:.12});
+run([[102,350],[102,379]],{c:wingPlaster,top:1.95,t:.10});run([[121,350],[121,379]],{c:wingPlaster,top:1.95,t:.10});
+run([[88,461],[108,461]],{top:2.42,t:.12});
+function rail(a,b,y,level=0,h=.93){strip(a,b,y+h-.04,y+h+.02,trim,.068);strip(a,b,y+.09,y+.13,trim,.045);const d=Math.hypot(...sub(a,b));for(let i=0;i<=Math.ceil(d/.23);i++){const p=lerp(a,b,i/Math.ceil(d/.23));box(p[0]-.015,y+.1,p[1]-.015,p[0]+.015,y+h,p[1]+.015,trim);}blockers.push({a,b,r:.035,level});}
+rail(P(98,72),P(354,403),0);rail(P(98,72),P(99,165),0);
+// Filmed lower stair approach and side elevation only. Upper arrival is deliberately not simulated.
+const stairWood=[.43,.28,.20], stairWhite=[.94,.925,.88];
+for(let i=0;i<4;i++){
+ const x=1.79-i*.177,h=.149*(i+1);
+ box(x-.18,0,4.61,x,h,5.32,stairWood);
+ box(x-.183,h-.032,4.59,x+.019,h,5.345,stairWood);
+}
+box(.59,0,4.58,1.10,.633,5.34,stairWood);
+for(let i=0;i<8;i++){
+ const z=4.58-i*.202,y=.633+(i+1)*.198;
+ box(.59,.52,z-.205,1.11,y,z,stairWood);
+ box(.58,y-.032,z-.212,1.14,y,z+.012,stairWood);
+}
+for(const z of [4.57,5.36]){
+ box(1.73,0,z-.038,1.815,.96,z+.038,stairWhite);
+ for(let i=0;i<4;i++){const x=1.74-i*.175,y=.14*(i+1);box(x-.016,y,z-.016,x+.016,.94+i*.13,z+.016,stairWhite);}
+ const q=(x,y)=>[x,y,z-.03], r=(x,y)=>[x,y,z+.03];
+ quad(q(1.8,.93),q(1.09,1.43),q(1.09,1.48),q(1.8,.98),stairWhite);
+ quad(q(1.8,.98),q(1.09,1.48),r(1.09,1.48),r(1.8,.98),stairWhite);
+ quad(r(1.8,.98),r(1.09,1.48),r(1.09,1.43),r(1.8,.93),stairWhite);
+}
+for(let i=0;i<=13;i++){
+ const t=i/13,z=4.63-1.57*t,foot=.56+1.59*t;
+ box(1.084,foot,z-.017,1.119,Math.min(2.33,foot+.77),z+.017,stairWhite);
+}
+function stairSlope(base,high,width){
+ const a=[1.064,base,4.68],b=[1.064,high,3.02],c=[1.138,high,3.02],d=[1.138,base,4.68];
+ quad(a,b,c,d,stairWhite);quad(a,b,[b[0],b[1]-width,b[2]],[a[0],a[1]-width,a[2]],stairWhite);quad(d,c,[c[0],c[1]-width,c[2]],[d[0],d[1]-width,d[2]],stairWhite);
+}
+stairSlope(.66,2.17,.18);stairSlope(1.38,2.33,.065);
+const stairTrace={x1:.53,x2:1.82,z1:2.90,z2:5.39};
+const loft=PP([[89,405],[171,405],[171,529],[89,529]]);
+box(...[loft[0][0],UH-.20,loft[0][1],loft[2][0],UH,loft[2][1]],[.45,.43,.34]);
+// Upper sheet alignment places the platform only at the stair end, never over the hall void.
+// Hall-facing mezzanine: solid sill and framing with clear glazing, not an open balustrade.
+const mezzX=loft[2][0], glassLo=.60, glassHi=5.31, glassBottom=UH+.54, glassTop=UH+1.91;
+const glassPiers=[glassLo,1.42,3.98,glassHi];
+const fascia=[.72,.662,.608];
+box(mezzX-.035,UH-.18,.15,mezzX+.066,glassBottom,5.82,fascia);
+box(mezzX-.045,glassTop,.60,mezzX+.060,glassTop+.21,5.31,fascia);
+for(const [a,b] of [[.15,glassLo],[glassHi,5.82]])box(mezzX-.08,glassBottom,a,mezzX+.057,Math.min(glassTop+.20,EH+ .47),b,fascia);
+for(const z of glassPiers)box(mezzX-.082,glassBottom,z-.036,mezzX+.083,glassTop,z+.036,joinery);
+for(const y of [glassBottom,glassTop-.042])box(mezzX-.116,y,glassLo-.054,mezzX+.105,y+.060,glassHi+.054,joinery);
+blockers.push({a:P(171,406),b:P(171,529),r:.041,level:1});
+run([[90,485],[121,485],[121,525]],{base:UH,top:3.86,c:wingPlaster,t:.10,level:1});
+run([[121,485],[136,485,'d'],[151,485],[170,485]],{base:UH,top:4.75,c:wingPlaster,t:.10,level:1});
+// A locked-off viewpoint is not substituted for the uncertain stair flight.
+function roofPoly(pts,col){const [a,...b]=pts;for(let i=0;i<b.length-1;i++)tri(a,b[i+1],b[i],col);}
+const rp=(x,y,z)=>[(x-85)/20,y,(z-402)/20];
+const A=rp(87,EH,402),B=rp(354,EH,402),C=rp(377,EH+(RH-EH)*32/60,434),D=rp(377,EH,521),E=rp(87,EH,521),I=rp(134,RH,462),J=rp(377,RH,462), roof=[.94,.935,.90];
+roofPoly([A,B,C,J,I],roof);roofPoly([I,J,D,E],[.915,.91,.87]);roofPoly([A,I,E],roof);const endTop=z=>(z<=3?EH+(RH-EH)*z/3:EH+(RH-EH)*(5.95-z)/2.95);
+const endTone=[.825,.788,.726], high0=2.58,high1=3.85,highSill=3.20;
+const endFrom=P(377,434)[1], endTo=P(377,521)[1];
+for(const [a,b] of [[endFrom,high0],[high1,endTo]])for(const x of [14.597,14.69])quad([x,EH,a],[x,EH,b],[x,endTop(b),b],[x,endTop(a),a],endTone);
+box(14.597,EH,high0,14.69,highSill,high1,endTone);
+box(14.47,highSill-.034,high0-.031,14.69,highSill+.01,high1+.031,joinery);
+pairedLancets(14.6435,high0,high1,highSill,4.47,endTop,endTone,.093);roofPoly([B,rp(377,EH,434),C],cream);
+// Local wall infill closes the difference between hall footprint and west roof eave at the stair end.
+quad(rp(87,EH,521),rp(171,EH,521),rp(171,EH,534),rp(87,EH,534),roof);
+const wa=rp(95,2.65,165),wb=rp(99,2.65,165),wc=rp(197,2.65,297),wd=rp(196,2.65,403),we=rp(89,2.65,403),wi=rp(170,4.03,308),wj=rp(168,4.03,371);
+roofPoly([wa,wb,wc,wi],roof);roofPoly([wc,wd,wj,wi],roof);roofPoly([wa,wi,wj,we],roof);roofPoly([we,wj,wd],roof);
+// Existing rooflight positions transferred proportionally from roof plan; rendered as glowing inserts.
+function rooflight(x,z,s){let h=q=>EH+(RH-EH)*(s>0?(521-q)/59:(q-402)/60);for(const [k,c] of [[1,trim],[.80,[.79,.90,.94]]]){const pts=[[-5,-6],[5,-6],[5,6],[-5,6]].map(([dx,dz])=>rp(x+dx*k,h(z+dz*k)-(k===1?.022:.036),z+dz*k));emission=k===1?0:1;roofPoly(pts,c);}emission=0;}
+for(const x of [205,277]){rooflight(x,434,-1);rooflight(x,492,1);}
+function hiplight(x,z){const h=q=>EH+(RH-EH)*(q-87)/47;for(const [k,c] of [[1,trim],[.80,[.79,.90,.94]]]){const pts=[[-5,-5],[5,-5],[5,5],[-5,5]].map(([dx,dz])=>rp(x+dx*k,h(x+dx*k)-(k===1?.021:.037),z+dz*k));emission=k===1?0:1;roofPoly(pts,c);}emission=0;}hiplight(106,452);hiplight(106,474);
+// Photo-informed solid timber trusses. Existing roof envelope is unchanged; placement is schematic.
+function beam(a,b,depth,width,c){
+ const d=unit(sub(b,a)), outside=[depth/2,0,0], across=[0,-d[2]*width/2,d[1]*width/2];
+ const corners=p=>[[1,1],[1,-1],[-1,-1],[-1,1]].map(([i,j])=>p.map((v,k)=>v+i*outside[k]+j*across[k]));
+ const A=corners(a),B=corners(b);quad(A[0],A[1],A[2],A[3],c);quad(B[3],B[2],B[1],B[0],c);
+ for(let i=0;i<4;i++){const j=(i+1)%4;quad(A[j],A[i],B[i],B[j],i%2?c:c.map(v=>v*.85));}
+}
+for(const x of [8.30,11.13]){
+ const tie=3.52;
+ beam([x,tie,.64],[x,tie,5.36],.26,.255,timber);
+ for(const side of [-1,1]){
+  const place=(h,z)=>[x,h,3+side*z];
+  beam(place(EH+.06,2.89),place(5.49,.03),.25,.25,timber);
+  beam(place(tie,.42),place(4.65,.91),.19,.205,timber);
+  for(const z of [2.11,2.19,.46])box(x-.149,tie-.023,3+side*z-.02,x-.129,tie+.023,3+side*z+.02,[.29,.20,.164]);
+ }
+}
+for(const z of [1.35,3.0,4.68]){const h=EH+(RH-EH)*Math.min(z/3,(5.95-z)/2.95);box(3.25,h-.13,z-.07,14.50,h-.018,z+.07,timber);}
+// Short staggered, toned boards on the existing hall floor: visual material, not surveyed detail.
+const floorTone=[.55,.398,.30];
+for(let j=0;j<45;j++){
+ const z=.06+j*.129, end=z<1.60?13.36+z*.718:14.51;
+ for(let k=0;k<27;k++){const x0=.14+(j%5)*.125+(k-1)*.58, x=Math.max(.14,x0), x1=Math.min(end,x0+.577);if(x1<=x)continue;
+  const t=.86+((j*53+k*37+j*k*13)%31)*.008;
+  quad([x,.003,z],[x,.003,z+.126],[x1,.003,z+.126],[x1,.003,z],floorTone.map(v=>v*t));}
+}
+// Original concept sculpture, placed on the chamfer side of the front exit, separate from the direct route.
+const bx=12.55,bz=1.215,sc=.82;
+const gold=[.86,.59,.26], skin=[.91,.67,.32], robe=[.71,.40,.15], fold=[.80,.51,.20], dark=[.26,.19,.13], carving=[.55,.34,.15];
+function oval(x,y,z,rx,ry,rz,c,lean=0,around=20,rows=13){
+ const spin=([vx,vy,vz])=>[vx,vy*Math.cos(lean)-vz*Math.sin(lean),vy*Math.sin(lean)+vz*Math.cos(lean)];
+ const p=(i,j)=>{const a=i/rows*Math.PI,b=j/around*Math.PI*2, s=[Math.sin(a)*Math.cos(b),Math.cos(a),Math.sin(a)*Math.sin(b)],v=spin([rx*s[0],ry*s[1],rz*s[2]]);return [[x+v[0],y+v[1],z+v[2]],unit(spin([s[0]/rx,s[1]/ry,s[2]/rz]))];};
+ function t(a,b,d){tri(a[0],b[0],d[0],c,[a[1],b[1],d[1]]);}
+ for(let i=0;i<rows;i++)for(let j=0;j<around;j++){const a=p(i,j),b=p(i+1,j),d=p(i,j+1),e=p(i+1,j+1);if(i<rows-1)t(a,e,b);if(i>0)t(a,d,e);}
+}
+const fig=(x,y,z,rx,ry,rz,...style)=>oval(bx+x*sc,y*sc,bz+z*sc,rx*sc,ry*sc,rz*sc,...style);
+const statue={x1:bx-.77,x2:bx+.72,z1:bz-.88,z2:bz+.88};
+box(statue.x1,.012,statue.z1,statue.x2,.10,statue.z2,[.29,.21,.14]);box(statue.x1+.07,.10,statue.z1+.04,statue.x2-.07,.24,statue.z2-.04,[.42,.29,.16]);box(statue.x1+.02,.24,statue.z1+.01,statue.x2-.02,.313,statue.z2-.01,bronze);
+fig(0,.445,0,.66,.10,1.03,bronze);for(let i=0;i<20;i++){const a=i*Math.PI/10;fig(.49*Math.cos(a),.49,.80*Math.sin(a),.15,.075,.16,fold,0,10,7);}
+fig(-.04,.68,0,.52,.20,.94,robe);fig(-.13,.77,-.42,.47,.22,.51,gold,.26);fig(-.13,.77,.42,.47,.22,.51,gold,-.26);
+fig(-.34,.70,-.26,.26,.092,.34,skin,-.22);fig(-.34,.72,.25,.26,.092,.35,skin,.22);
+fig(.035,1.14,0,.34,.61,.52,robe);fig(-.04,1.48,0,.32,.32,.56,gold);fig(-.17,1.42,-.27,.23,.37,.33,fold,-.59);
+for(const s of [-1,1]){fig(.01,1.31,s*.51,.22,.38,.15,s===1?skin:robe,s*.27);fig(-.21,1.016,s*.40,.29,.14,.16,s===1?skin:gold,s*-.26);fig(-.40,.947,s*.145,.19,.074,.25,skin,s*.11);}
+fig(-.03,1.729,0,.158,.21,.155,skin);fig(-.055,2.015,0,.248,.31,.256,skin);fig(-.135,1.962,0,.198,.233,.218,skin);
+for(const s of [-1,1]){fig(-.021,1.964,s*.248,.083,.174,.052,skin,s*.13,12,10);fig(-.084,2.001,s*.274,.027,.078,.022,carving,0,10,7);fig(-.260,2.032,s*.103,.030,.014,.074,carving,s*.10,12,8);fig(-.254,2.078,s*.105,.026,.012,.075,carving,s*.17,12,8);fig(-.246,1.956,s*.105,.034,.051,.074,skin,0,12,8);}
+fig(-.273,2.001,0,.064,.079,.040,skin);fig(-.294,1.963,0,.048,.028,.058,skin);fig(-.272,1.897,0,.041,.015,.069,carving);fig(-.273,1.884,0,.037,.014,.056,gold);
+fig(-.257,2.129,0,.015,.015,.015,carving);
+fig(.005,2.200,0,.261,.153,.255,dark);fig(.028,2.366,0,.133,.142,.129,dark);
+for(const [level,count,rad,off] of [[2.145,16,.246,.01],[2.216,16,.23,.04],[2.275,13,.191,.00],[2.323,9,.130,.04],[2.393,7,.102,.025],[2.46,4,.057,0]])for(let i=0;i<count;i++){const a=(i+off)*2*Math.PI/count;fig(.025+rad*Math.cos(a),level,rad*Math.sin(a),.038,.04,.039,dark,0,9,6);}
+function line3(a,b,width,c){const v=sub(b,a), m=lerp(a,b,.5), u=unit(cross(v,[0,1,0])), w=unit(cross(v,u)), Add=(p,d)=>p.map((x,i)=>x+d[i]*width), q=[u,w,u.map(v=>-v),w.map(v=>-v)];for(let i=0;i<4;i++){const j=(i+1)%4;quad(Add(a,q[i]),Add(a,q[j]),Add(b,q[j]),Add(b,q[i]),c);}}
+for(let i=0;i<5;i++){let pts=Array.from({length:13},(_,j)=>{const t=j/12,z=-.41+.72*t,y=1.59-.55*t+i*.038,x=bx-.34+.17*Math.abs(t-.57)**1.4;return [bx+(x-bx)*sc,y*sc,bz+z*sc]});for(let j=1;j<pts.length;j++)line3(pts[j-1],pts[j],.009,fold);}
+for(const s of [-1,1]){let ps=Array.from({length:13},(_,j)=>{const t=j/12; return [bx+(-.35+.15*t)*sc,(.79+.09*Math.sin(Math.PI*t))*sc,bz+s*(.31+.57*t)*sc];});for(let j=1;j<ps.length;j++)line3(ps[j-1],ps[j],.010,fold);}
+// Door jamb locations follow the drawn opening; the green sign and frosted white leaves follow the photo.
+const exitX=P(377,453)[0], exitL=P(377,453)[1], exitR=P(377,488)[1], exitZ=(exitL+exitR)/2;
+for(const z of [exitL,exitR-.052])box(exitX-.112,0,z,exitX+.116,2.145,z+.052,joinery);
+box(exitX-.112,2.08,exitL,exitX+.116,2.149,exitR,joinery);
+const signGreen=[.09,.42,.24], signInk=[.97,.98,.93];
+emission=.62;box(exitX-.145,2.28,exitZ-.218,exitX-.107,2.413,exitZ+.218,signGreen);
+const glyphs={F:[7,4,6,4,4],I:[7,2,2,2,7],R:[6,5,6,5,5],E:[7,4,6,4,7],X:[5,5,2,5,5],T:[7,2,2,2,2],' ':[0,0,0,0,0]};
+for(const [i,ch] of Array.from('FIRE EXIT').entries())for(let y=0;y<5;y++)for(let x=0;x<3;x++)if(glyphs[ch][y]&(4>>x)){
+ const z=exitZ-.190+(i*4+x)*.010;box(exitX-.148,2.367-y*.011,z,exitX-.145,2.376-y*.011,z+.0088,signInk);
+}
+emission=0;
+const staticCount=geo.length/10;
+const leafs=[{z:exitL+.058,dir:1},{z:exitR-.058,dir:-1}];
+const leafWidth=(exitR-exitL)/2-.065;
+for(const leaf of leafs){
+ leaf.first=geo.length/10;
+ const bits=(v,w,y,h,col)=>{const [lo,hi]=[leaf.z+v*leaf.dir,leaf.z+w*leaf.dir].sort((a,b)=>a-b);box(exitX-.029,y,lo,exitX+.029,h,hi,col);};
+ bits(0,.064,.024,2.076,joinery);bits(leafWidth-.065,leafWidth,.024,2.076,joinery);
+ bits(.064,leafWidth-.065,.024,.805,[.87,.865,.828]);bits(.064,leafWidth-.065,2.012,2.076,joinery);bits(.064,leafWidth-.065,.786,.874,joinery);
+ emission=-1;bits(.064,leafWidth-.065,.874,2.012,pane);emission=0;
+ const grip=leaf.z+(leafWidth-.085)*leaf.dir;
+ box(exitX-.064,.90,grip-.045,exitX-.026,.932,grip+.045,[.66,.64,.54]);
+ leaf.count=geo.length/10-leaf.first;
+}
+const glassFirst=geo.length/10;
+for(let i=1;i<glassPiers.length;i++){
+ const x=mezzX+.008,a=glassPiers[i-1]+.037,b=glassPiers[i]-.037;
+ emission=1;quad([x,glassBottom+.06,a],[x,glassBottom+.06,b],[x,glassTop-.042,b],[x,glassTop-.042,a],[.67,.79,.82]);emission=0;
+}
+const glassCount=geo.length/10-glassFirst;
+let door=0;
+function updateDoor(dt){const near=!player.upper&&Math.abs(player.x-exitX)<2.7&&Math.abs(player.z-exitZ)<1.27;door=Math.max(0,Math.min(1,door+dt*(near?2.65:-1.7)));}
+function canPassExit(x,z){return Math.abs(x-exitX)>=.20||z<exitL||z>exitR||(door>=.96&&z>exitL+.058+radius&&z<exitR-.058-radius);}
+
+// Floor domains and collision share the drawn doorway gaps; use a capsule footprint with swept substeps.
+const floorShapes=[hall,wing,court,fore];
+function inside(p,poly){let result=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],b=poly[j];if((a[1]>p[1])!==(b[1]>p[1])&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])result=!result;}return result;}
+const radius=.163;
+function allowed(x,z,level){const p=[x,z];if(level){if(!inside(p,loft))return false;const roofHeight=Math.min(EH+(RH-EH)*x/2.45,EH+(RH-EH)*Math.min(z/3,(5.95-z)/2.95));if(roofHeight<UH+1.65)return false;}else{
+ // Circulation unions include practical tolerance at door jamb centre-lines and at the front apron threshold.
+ if(!floorShapes.some(poly=>inside(p,poly))&&!(x>4.75&&x<5.56&&z>-1.9&&z<.32)&&!(x>7.28&&x<8.14&&z>-.16&&z<.18)&&!(x>14.45&&x<14.81&&z>2.54&&z<4.30))return false;
+ if(x>stairTrace.x1-radius&&x<stairTrace.x2+radius&&z>stairTrace.z1-radius&&z<stairTrace.z2+radius)return false;
+ if(!canPassExit(x,z))return false;
+ if(x>statue.x1-radius&&x<statue.x2+radius&&z>statue.z1-radius&&z<statue.z2+radius)return false;
+ }
+ for(const {a,b,r,level:L} of blockers){if(L!==level)continue;const d=sub(b,a),ap=sub(p,a),t=Math.min(1,Math.max(0,dot(ap,d)/dot(d,d)));if(Math.hypot(...sub(p,lerp(a,b,t)))<radius+r)return false;}
+ if(level&&x>(171-85)/20-radius-.04)return false;return true;}
+const viewpoints={reset:{x:4.25,z:exitZ,yaw:Math.PI/2,pitch:.04,upper:0},court:{x:7.77,z:-2.10,yaw:0,pitch:0,upper:0},rear:{x:8.00,z:4.965,yaw:-Math.PI/2,pitch:.09,upper:0},upper:{x:3.82,z:exitZ,yaw:Math.PI/2,pitch:-.30,upper:1}};
+let player={...viewpoints.reset},frames=0,zone='';const keys=new Set(), touchWalk=new Map();let drag=null;
+function reset(id){player={...viewpoints[id]};door=0;keys.clear();touchWalk.clear();drag=null;}
+for(const id of Object.keys(viewpoints))$(id).onclick=()=>reset(id);
+const controls=['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'];
+window.addEventListener('keydown',e=>{if(controls.includes(e.code)){keys.add(e.code);e.preventDefault();}if(e.code==='KeyR')reset('reset');});
+window.addEventListener('keyup',e=>keys.delete(e.code));
+function release(){keys.clear();touchWalk.clear();drag=null;}
+window.addEventListener('blur',release);document.addEventListener('visibilitychange',release);
+window.addEventListener('pointerup',e=>touchWalk.delete(e.pointerId));window.addEventListener('pointercancel',e=>touchWalk.delete(e.pointerId));
+for(const b of document.querySelectorAll('[data-walk]')){b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);touchWalk.set(e.pointerId,b.dataset.walk);};b.onlostpointercapture=e=>touchWalk.delete(e.pointerId);}
+canvas.onpointerdown=e=>{if(e.button!==0||drag)return;canvas.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,y:e.clientY};};
+canvas.onpointermove=e=>{if(drag?.id!==e.pointerId)return;player.yaw-=(e.clientX-drag.x)*.005;player.pitch=Math.min(1.24,Math.max(-1.24,player.pitch-(e.clientY-drag.y)*.005));drag.x=e.clientX;drag.y=e.clientY;};
+canvas.onlostpointercapture=canvas.onpointercancel=canvas.onpointerup=e=>{if(drag?.id===e.pointerId)drag=null;};
+const count=geo.length/10;const buff=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buff);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(geo),gl.STATIC_DRAW);geo.length=0;
+for(const [name,len,offset] of [['p',3,0],['n',3,12],['c',3,24],['e',1,36]]){const h=gl.getAttribLocation(prog,name);gl.enableVertexAttribArray(h);gl.vertexAttribPointer(h,len,gl.FLOAT,false,40,offset);}
+const loc=Object.fromEntries(['eye','r','u','f','lens','hinge','turn','alpha'].map(n=>[n,gl.getUniformLocation(prog,n)]));gl.frontFace(gl.CCW);gl.enable(gl.DEPTH_TEST);gl.clearColor(.54,.68,.70,1);
+let last=performance.now();
+function frame(now){const dt=Math.min((now-last)/1000,.05);last=now;updateDoor(dt);const k=c=>keys.has(c)||[...touchWalk.values()].includes(c);player.yaw+=1.55*dt*(Number(k('ArrowLeft'))-Number(k('ArrowRight')));
+ // y-up: screen-right = forward × up. Reuse this basis for strafing.
+ const s=Math.sin(player.yaw),c=Math.cos(player.yaw), rx=-c,rz=s, f=Number(k('KeyW')||k('ArrowUp'))-Number(k('KeyS')||k('ArrowDown')), r=Number(k('KeyD'))-Number(k('KeyA'));
+ if(f||r){const amount=dt*2.18/(Math.hypot(f,r)||1),dx=(s*f+rx*r)*amount,dz=(c*f+rz*r)*amount,n=Math.ceil(Math.hypot(dx,dz)/.034)||1;for(let i=0;i<n;i++){if(allowed(player.x+dx/n,player.z,player.upper))player.x+=dx/n;if(allowed(player.x,player.z+dz/n,player.upper))player.z+=dz/n;}}
+ const p=[player.x,player.z];zone=player.upper?'First floor':inside(p,hall)?'Hall':inside(p,wing)?'Wing / service rooms':inside(p,fore)?'Entrance apron':'Courtyard';const label=player.upper?'Mezzanine → front · overlook only':zone==='Hall'?'Main hall':zone;if($('zone').textContent!==label)$('zone').textContent=label;
+ const dpr=Math.min(devicePixelRatio,1.25),w=Math.max(1,Math.round(canvas.clientWidth*dpr)),h=Math.max(1,Math.round(canvas.clientHeight*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
+ gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);const cp=Math.cos(player.pitch),sp=Math.sin(player.pitch),aspect=w/h,fy=aspect<1?1.33:1.57,fx=aspect<1?Math.min(2.10,fy/aspect):fy/aspect;
+ gl.uniform3f(loc.eye,player.x,player.upper?UH+1.43:1.58,player.z);gl.uniform3f(loc.r,rx,0,rz);gl.uniform3f(loc.u,-s*sp,cp,-c*sp);gl.uniform3f(loc.f,s*cp,sp,c*cp);gl.uniform2f(loc.lens,fx,fy);gl.uniform1f(loc.alpha,1);gl.uniform2f(loc.hinge,0,0);gl.uniform2f(loc.turn,1,0);gl.drawArrays(gl.TRIANGLES,0,staticCount);
+ for(const leaf of leafs){const angle=-leaf.dir*door*Math.PI*.51;gl.uniform2f(loc.hinge,exitX,leaf.z);gl.uniform2f(loc.turn,Math.cos(angle),Math.sin(angle));gl.drawArrays(gl.TRIANGLES,leaf.first,leaf.count);}
+ gl.uniform2f(loc.hinge,0,0);gl.uniform2f(loc.turn,1,0);gl.uniform1f(loc.alpha,.115);
+ gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.drawArrays(gl.TRIANGLES,glassFirst,glassCount);gl.depthMask(true);gl.disable(gl.BLEND);frames++;requestAnimationFrame(frame);}
+ window.walkState=()=>({...player,level:player.upper?UH:0,zone,door,frames,vertices:count});
+ requestAnimationFrame(frame);
+}
+try{main();}catch(e){fault.hidden=false;fault.textContent=e.message;console.error(e);}
+</script>
+</html>

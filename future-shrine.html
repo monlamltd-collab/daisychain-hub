@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Daisychain · Future shrine</title>
+<style>
+:root{color-scheme:dark;--ink:#f3eadd;--muted:#c3b9ab;--gold:#efc58b;--line:#4b4540}*{box-sizing:border-box}body{margin:0;background:#1c211e;color:var(--ink);font:15px/1.5 system-ui,sans-serif}main{max-width:1560px;margin:auto;padding:clamp(14px,3vw,40px)}h1,h2,p{margin:0}h1{font:clamp(34px,5.2vw,66px)/1 Georgia,serif;letter-spacing:-.038em;margin:.15em 0 .18em}h2{font:22px/1.2 Georgia,serif;margin-bottom:.35em}.kicker,.label,.index{letter-spacing:.14em;font-weight:750;font-size:.72rem;text-transform:uppercase;color:var(--gold)}.lede,.details p{color:var(--muted)}.toolbar{display:flex;align-items:end;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;margin:19px 0 10px}.buttons{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}button{font:inherit;font-size:.84rem;min-height:38px;padding:6px 11px;border-radius:6px;border:1px solid #64584c;background:#2c302b;color:var(--ink);cursor:pointer}button:hover{background:#42423a}button[aria-pressed=true]{background:#edcc9d;color:#242019;border-color:#edcc9d;font-weight:690}button:focus-visible,canvas:focus-visible{outline:2px solid #fff0bd;outline-offset:2px}.stage{overflow:hidden;border:1px solid #786958;border-radius:12px;background:#1a201d}.caption{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:3px 14px;padding:11px 14px;background:#282e26}.caption[data-full=true]{background:#552f2e}.caption p{font-size:.86rem}.model{position:relative}canvas{display:block;width:100%;height:clamp(340px,60vh,720px);background:#32382e;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}.legend{position:absolute;bottom:11px;left:11px;pointer-events:none;background:#20251fef;color:#f4e8d8;border-radius:5px;padding:4px 8px;font-size:.74rem}.help{padding:7px 13px;font-size:.77rem;color:#e1d5c1;background:#252a23}.details{display:grid;grid-template-columns:1fr 1fr;gap:16px 30px;padding:20px 1px 0}.details p{font-size:.92rem}#fault{padding:16px;color:#fff;background:#582b27}@media(max-width:620px){main{padding:12px}.caption,.details{grid-template-columns:1fr}canvas{height:clamp(336px,53vh,480px)}.toolbar{margin-top:14px}.legend{bottom:8px;left:8px}}
+</style></head><body><main>
+<header><p class="kicker">Vining Hall · Daisychain · Spatial study 01</p><h1>Future shrine</h1><p class="lede">A full-height shrine in the existing hall. Compare daylight and the trade-off at the front exit.</p></header>
+<div class="toolbar"><div role="group" aria-label="Shrine options"><div class="label">Compare options</div><div class="buttons"><button type="button" data-mode="retain" aria-pressed="true">Retain daylight</button><button type="button" data-mode="screen" aria-pressed="false">Screen daylight</button><button type="button" data-mode="full" aria-pressed="false">Full-wall study</button></div></div>
+<div role="group" aria-label="Viewpoints"><div class="label">Look from</div><div class="buttons"><button type="button" data-view="front" aria-pressed="true">Front composition</button><button type="button" data-view="angle" aria-pressed="false">Angled view</button><button type="button" data-view="hall" aria-pressed="false">Hall context</button></div></div></div>
+<section class="stage" aria-label="Rendered future shrine study">
+<div class="caption" id="condition" role="status" data-full="false"><span class="index" id="option-title">01 / Exit retained</span><p id="option-note">The front glazing stays visible. Shrine pieces sit to either side of the existing exit, shown open for clarity.</p></div>
+<div class="model"><canvas id="view" tabindex="0" role="img" aria-label="Interactive three-dimensional view of the shrine end of Vining Hall" aria-describedby="controls">This concept requires WebGL.</canvas><span class="legend">Bronze &amp; burgundy = illustrative shrine elements</span></div>
+<p class="help" id="controls">Look only · drag or swipe the model, or focus it and use the arrow keys. Select a viewpoint to reset the view.</p>
+<p hidden id="fault" role="alert"></p>
+</section>
+<section class="details" aria-label="Basis and limits"><div><h2>What stays</h2><p>Existing footprint, tall front and pitched roof. Hall geometry comes from the checked v4 walkthrough, based on 105 West Architects’ existing drawings 1746(L)10 Rev A (plans), 1746(L)15 Rev / (roof) and 1746(L)20 Rev / (elevations). Heights, openings and finishes are schematic. No approved development drawings used.</p></div>
+<div><h2>What needs checking</h2><p>This is not a buildability, escape or daylight assessment. The large Buddha and furniture are placeholders: measure the actual pieces (width, depth, height) and check fit and circulation on site. The half-mezzanine extension is deferred; no new stair, accommodation or escape layout is proposed.</p></div></section>
+</main><script>
+const $=id=>document.getElementById(id), canvas=$('view'), fault=$('fault');
+function main(){
+const gl=canvas.getContext('webgl',{alpha:false,antialias:true});if(!gl)throw Error('WebGL is unavailable. Open this file in a browser with graphics acceleration enabled.');
+const V=`attribute vec3 p,n,c; attribute float e; uniform vec3 eye,r,u,f; uniform vec2 lens, hinge, turn; varying vec3 pos,normal,col; varying float glow; void main(){vec2 v=p.xz-hinge; vec2 w=vec2(turn.x*v.x-turn.y*v.y,turn.y*v.x+turn.x*v.y)+hinge; vec3 world=vec3(w.x,p.y,w.y); vec3 d=world-eye; float z=dot(d,f); gl_Position=vec4(dot(d,r)*lens.x,dot(d,u)*lens.y,z*1.001-.055,z); pos=world; normal=vec3(turn.x*n.x-turn.y*n.z,n.y,turn.y*n.x+turn.x*n.z); col=c; glow=e;}`;
+const F=`precision highp float; varying vec3 pos,normal,col; varying float glow; uniform vec3 eye; uniform float alpha; void main(){vec3 n=normalize(normal); if(!gl_FrontFacing)n=-n; vec3 key=vec3(10.2,4.0,1.55)-pos; float warm=max(dot(n,normalize(key)),0.)/(1.+.16*dot(key,key)); vec3 fill=vec3(6.,3.6,-1.4)-pos; float cool=max(dot(n,normalize(fill)),0.)/(1.+.054*dot(fill,fill)); vec3 lit=col*(.65+.22*max(n.y,0.)+.13*max(dot(n,normalize(vec3(.6,1.,-.8))),0.))+col*vec3(1.,.78,.5)*warm*1.22+col*vec3(.71,.83,1.)*cool*.43; lit=mix(lit,col,max(glow,0.)); if(glow<0.) {float grain=fract(sin(dot(floor(pos*225.)+floor(pos.zxy*83.),vec3(17.17,31.91,63.77)))*4319.17); float cloud=sin(19.*pos.x+12.*pos.z+16.*pos.y+sin(pos.y*31.)); lit=col*(.79+.22*grain+.04*cloud)+vec3(.055,.075,.09)*smoothstep(1.6,2.3,pos.y);} lit+=max(0.,.07*(1.-distance(pos,eye)/17.))*col; gl_FragColor=vec4(lit,alpha);}`;
+function shader(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;}
+const prog=gl.createProgram();gl.attachShader(prog,shader(gl.VERTEX_SHADER,V));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,F));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));gl.useProgram(prog);
+const sub=(a,b)=>a.map((v,i)=>v-b[i]), dot=(a,b)=>a.reduce((r,v,i)=>r+v*b[i],0), unit=a=>{const l=Math.hypot(...a)||1;return a.map(v=>v/l);}, cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]], lerp=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+const geo=[];let emission=0;
+function tri(a,b,c,col,normals){const n=unit(cross(sub(b,a),sub(c,a)));[a,b,c].forEach((p,i)=>geo.push(...p,...(normals?.[i]??n),...col,emission));}
+function quad(a,b,c,d,col){tri(a,b,c,col);tri(a,c,d,col);}
+function slab(poly,y,c){for(let i=1;i<poly.length-1;i++)tri([poly[0][0],y,poly[0][1]],[poly[i+1][0],y,poly[i+1][1]],[poly[i][0],y,poly[i][1]],c);}
+function box(x1,y1,z1,x2,y2,z2,c){const a=[x1,y1,z1],b=[x2,y1,z1],d=[x1,y1,z2],e=[x1,y2,z1],f=[x2,y2,z1],g=[x2,y2,z2],h=[x1,y2,z2],j=[x2,y1,z2];quad(e,h,g,f,c);quad(a,b,j,d,c);quad(a,e,f,b,c);quad(d,j,g,h,c);quad(a,d,h,e,c);quad(b,f,g,j,c);}
+const P=(x,z)=>[(x-85)/20,(z-402)/20], PP=pts=>pts.map(p=>P(...p));
+const cream=[.91,.885,.835], wingPlaster=[.75,.76,.68], trim=[.29,.36,.32], oak=[.51,.365,.265], pane=[.64,.75,.80], bronze=[.70,.42,.15], stone=[.59,.60,.51], joinery=[.92,.92,.88], timber=[.43,.253,.19];
+const blockers=[];
+function strip(a,b,low,high,c,t=.15){const d=unit([b[1]-a[1],a[0]-b[0]]).map(v=>v*t/2), A=[a[0]+d[0],a[1]+d[1]],B=[b[0]+d[0],b[1]+d[1]],C=[b[0]-d[0],b[1]-d[1]],D=[a[0]-d[0],a[1]-d[1]], v=(p,y)=>[p[0],y,p[1]];quad(v(A,low),v(A,high),v(B,high),v(B,low),c);quad(v(D,low),v(C,low),v(C,high),v(D,high),c);quad(v(A,high),v(D,high),v(C,high),v(B,high),c);quad(v(A,low),v(D,low),v(D,high),v(A,high),c);quad(v(B,low),v(B,high),v(C,high),v(C,low),c);quad(v(A,low),v(B,low),v(C,low),v(D,low),c);}
+const EH=2.95,RH=5.60,UH=2.53;
+function wall(a,b,{top=EH,base=0,c=cream,t=.18,gap=false,win=false,lancet=false,level=0}={}){
+ if(lancet){
+  blockers.push({a,b,r:t/2,level});
+  box(a[0]-t/2,0,a[1],a[0]+t/2,.95,b[1],c);
+  box(a[0]-.13,.91,a[1]-.035,a[0]+.13,.97,b[1]+.035,joinery);
+  pairedLancets(a[0],a[1],b[1],.95,2.29,()=>top,c,t);
+  return;
+ }
+ strip(a,b,base+(gap?2.13:win?2.36:0),top,c,t);
+ if(!gap)blockers.push({a,b,r:t/2,level});
+ if(win){strip(a,b,base,base+.91,c,t);strip(a,b,base+.89,base+.96,joinery,t+.13);emission=-1;strip(a,b,base+.96,base+2.36,pane,.048);emission=0;for(const [i,j] of [[0,.075],[.477,.523],[.925,1]])strip(lerp(a,b,i),lerp(a,b,j),base+.94,base+2.37,joinery,t+.005);strip(a,b,base+1.60,base+1.645,joinery,t+.012);strip(a,b,base+2.31,base+2.37,joinery,t+.022);}
+ if(!gap&&!win&&base===0&&top>1)strip(a,b,0,.10,joinery,t+.032);
+}
+function run(coords,style={}){for(let i=0;i<coords.length-1;i++){const [x,z,type]=coords[i];wall(P(x,z),P(coords[i+1][0],coords[i+1][1]),{...style,gap:type==='d',win:type==='w',lancet:type==='l'});}}
+// Existing paired pointed glazing, modeled inside drawn opening bands.
+function pairedLancets(x,z0,z1,low,peak,top,c,t=.18){
+ const mid=(z0+z1)/2, step=(z1-z0)/2, zs=[z0,z0+.030,mid-.016,mid+.016,z1-.030,z1];
+ const shoulder=peak-.25;
+ function fascia(a,b,ya,yb,color){for(const xx of [x-t/2,x+t/2])quad([xx,ya,a],[xx,yb,b],[xx,top(b),b],[xx,top(a),a],color);}
+ for(const i of [0,2,4]){fascia(zs[i],zs[i+1],low,low,c);}
+ for(const [a,b] of [[zs[1],zs[2]],[zs[3],zs[4]]]){
+  const n=12, arch=u=>shoulder+.25*Math.pow(1-Math.abs(2*u-1),.58);
+  for(let j=0;j<n;j++){
+   const u=j/n,v=(j+1)/n,L=a+(b-a)*u,R=a+(b-a)*v,h=arch(u),k=arch(v);
+   fascia(L,R,h,k,c);
+   for(const p of [x-.037,x+.037]){
+    emission=-1;quad([p,low,L],[p,low,R],[p,k,R],[p,h,L],pane);emission=0;
+    quad([p-.003,h-.024,L],[p-.003,k-.024,R],[p-.003,k,R],[p-.003,h,L],joinery);
+   }
+   quad([x-t/2,h,L],[x+t/2,h,L],[x+t/2,k,R],[x-t/2,k,R],joinery);
+  }
+  for(const z of [a,b-.022])box(x-.055,low,z,x+.055,shoulder,z+.022,joinery);
+  const bar=low+(peak-low)*.47;
+  box(x-.057,bar,a,x+.057,bar+.044,b,joinery);
+ }
+ box(x-.069,low,z0,x+.069,low+.043,z1,joinery);
+}
+// Ground contours digitized from the existing plan trace (half-size trace coordinates).
+const hall=PP([[87,403],[354,403],[377,434],[377,519],[171,519],[171,534],[87,534]]);
+const wing=PP([[99,165],[197,297],[196,395],[181,395],[181,403],[89,403],[91,270],[95,166]]);
+const court=PP([[98,72],[354,403],[180,403],[180,384],[196,365],[197,297],[99,165]]);
+const fore=PP([[377,442],[390,443],[407,467],[410,535],[377,535]]);
+slab(hall,-.012,[.57,.39,.25]);slab(PP([[87,403],[171,403],[171,534],[87,534]]),-.01,[.57,.39,.25]);
+slab(PP([[92,349],[137,349],[137,403],[89,403]]),.012,[.55,.65,.59]);
+slab(PP([[137,349],[179,369],[181,403],[137,403]]),.008,[.62,.65,.57]);
+// Triangular wing and exterior apron (separate from the hall enclosure).
+slab(PP([[95,166],[99,165],[197,297],[196,368],[91,368]]),-.015,[.62,.63,.53]);
+slab(PP([[91,349],[196,349],[196,403],[89,403]]),-.016,[.62,.63,.53]);
+slab(PP([[98,72],[354,403],[197,297],[99,165]]),-.018,stone);slab(PP([[197,297],[354,403],[180,403],[180,385],[196,365]]),-.018,stone);slab(fore,-.017,stone);
+run([[88,403],[119,403,'d'],[133,403],[161,403],[162,386,'d'],[179,403],[198,403,'w'],[213,403],[232,403,'d'],[249,403],[267,403,'w'],[282,403],[333,403,'w'],[348,403],[354,403],[361,413,'w'],[369,423],[377,434],[377,436],[377,448,'l'],[377,453,'d'],[377,488],[377,496,'l'],[377,509],[377,519],[347,519,'w'],[334,519],[280,519,'w'],[267,519],[214,519,'w'],[200,519],[171,519],[171,534],[87,534],[88,403]]);
+run([[89,403],[90,349],[91,270],[95,165],[99,165],[103,171],[122,198,'w'],[132,212],[152,239,'w'],[161,251],[181,277,'w'],[189,288],[197,297],[196,337,'w'],[196,346],[196,365,'d'],[196,384],[196,395],[181,395],[181,403]],{c:wingPlaster});
+run([[179,403],[179,387,'d'],[196,368]],{c:wingPlaster});
+run([[90,349],[137,349],[137,403]],{c:wingPlaster,top:2.42,t:.12});
+run([[137,349],[147,350,'d'],[160,365],[161,403]],{c:wingPlaster,top:2.42,t:.12});
+run([[102,350],[102,379]],{c:wingPlaster,top:1.95,t:.10});run([[121,350],[121,379]],{c:wingPlaster,top:1.95,t:.10});
+run([[88,461],[108,461]],{top:2.42,t:.12});
+function rail(a,b,y,level=0,h=.93){strip(a,b,y+h-.04,y+h+.02,trim,.068);strip(a,b,y+.09,y+.13,trim,.045);const d=Math.hypot(...sub(a,b));for(let i=0;i<=Math.ceil(d/.23);i++){const p=lerp(a,b,i/Math.ceil(d/.23));box(p[0]-.015,y+.1,p[1]-.015,p[0]+.015,y+h,p[1]+.015,trim);}blockers.push({a,b,r:.035,level});}
+rail(P(98,72),P(354,403),0);rail(P(98,72),P(99,165),0);
+// Filmed lower stair approach and side elevation only. Upper arrival is deliberately not simulated.
+const stairWood=[.43,.28,.20], stairWhite=[.94,.925,.88];
+for(let i=0;i<4;i++){
+ const x=1.79-i*.177,h=.149*(i+1);
+ box(x-.18,0,4.61,x,h,5.32,stairWood);
+ box(x-.183,h-.032,4.59,x+.019,h,5.345,stairWood);
+}
+box(.59,0,4.58,1.10,.633,5.34,stairWood);
+for(let i=0;i<8;i++){
+ const z=4.58-i*.202,y=.633+(i+1)*.198;
+ box(.59,.52,z-.205,1.11,y,z,stairWood);
+ box(.58,y-.032,z-.212,1.14,y,z+.012,stairWood);
+}
+for(const z of [4.57,5.36]){
+ box(1.73,0,z-.038,1.815,.96,z+.038,stairWhite);
+ for(let i=0;i<4;i++){const x=1.74-i*.175,y=.14*(i+1);box(x-.016,y,z-.016,x+.016,.94+i*.13,z+.016,stairWhite);}
+ const q=(x,y)=>[x,y,z-.03], r=(x,y)=>[x,y,z+.03];
+ quad(q(1.8,.93),q(1.09,1.43),q(1.09,1.48),q(1.8,.98),stairWhite);
+ quad(q(1.8,.98),q(1.09,1.48),r(1.09,1.48),r(1.8,.98),stairWhite);
+ quad(r(1.8,.98),r(1.09,1.48),r(1.09,1.43),r(1.8,.93),stairWhite);
+}
+for(let i=0;i<=13;i++){
+ const t=i/13,z=4.63-1.57*t,foot=.56+1.59*t;
+ box(1.084,foot,z-.017,1.119,Math.min(2.33,foot+.77),z+.017,stairWhite);
+}
+function stairSlope(base,high,width){
+ const a=[1.064,base,4.68],b=[1.064,high,3.02],c=[1.138,high,3.02],d=[1.138,base,4.68];
+ quad(a,b,c,d,stairWhite);quad(a,b,[b[0],b[1]-width,b[2]],[a[0],a[1]-width,a[2]],stairWhite);quad(d,c,[c[0],c[1]-width,c[2]],[d[0],d[1]-width,d[2]],stairWhite);
+}
+stairSlope(.66,2.17,.18);stairSlope(1.38,2.33,.065);
+const stairTrace={x1:.53,x2:1.82,z1:2.90,z2:5.39};
+const loft=PP([[89,405],[171,405],[171,529],[89,529]]);
+box(...[loft[0][0],UH-.20,loft[0][1],loft[2][0],UH,loft[2][1]],[.45,.43,.34]);
+// Upper sheet alignment places the platform only at the stair end, never over the hall void.
+// Hall-facing mezzanine: solid sill and framing with clear glazing, not an open balustrade.
+const mezzX=loft[2][0], glassLo=.60, glassHi=5.31, glassBottom=UH+.54, glassTop=UH+1.91;
+const glassPiers=[glassLo,1.42,3.98,glassHi];
+const fascia=[.72,.662,.608];
+box(mezzX-.035,UH-.18,.15,mezzX+.066,glassBottom,5.82,fascia);
+box(mezzX-.045,glassTop,.60,mezzX+.060,glassTop+.21,5.31,fascia);
+for(const [a,b] of [[.15,glassLo],[glassHi,5.82]])box(mezzX-.08,glassBottom,a,mezzX+.057,Math.min(glassTop+.20,EH+ .47),b,fascia);
+for(const z of glassPiers)box(mezzX-.082,glassBottom,z-.036,mezzX+.083,glassTop,z+.036,joinery);
+for(const y of [glassBottom,glassTop-.042])box(mezzX-.116,y,glassLo-.054,mezzX+.105,y+.060,glassHi+.054,joinery);
+blockers.push({a:P(171,406),b:P(171,529),r:.041,level:1});
+run([[90,485],[121,485],[121,525]],{base:UH,top:3.86,c:wingPlaster,t:.10,level:1});
+run([[121,485],[136,485,'d'],[151,485],[170,485]],{base:UH,top:4.75,c:wingPlaster,t:.10,level:1});
+// A locked-off viewpoint is not substituted for the uncertain stair flight.
+function roofPoly(pts,col){const [a,...b]=pts;for(let i=0;i<b.length-1;i++)tri(a,b[i+1],b[i],col);}
+const rp=(x,y,z)=>[(x-85)/20,y,(z-402)/20];
+const A=rp(87,EH,402),B=rp(354,EH,402),C=rp(377,EH+(RH-EH)*32/60,434),D=rp(377,EH,521),E=rp(87,EH,521),I=rp(134,RH,462),J=rp(377,RH,462), roof=[.94,.935,.90];
+roofPoly([A,B,C,J,I],roof);roofPoly([I,J,D,E],[.915,.91,.87]);roofPoly([A,I,E],roof);const endTop=z=>(z<=3?EH+(RH-EH)*z/3:EH+(RH-EH)*(5.95-z)/2.95);
+const endTone=[.825,.788,.726], high0=2.58,high1=3.85,highSill=3.20;
+const endFrom=P(377,434)[1], endTo=P(377,521)[1];
+for(const [a,b] of [[endFrom,high0],[high1,endTo]])for(const x of [14.597,14.69])quad([x,EH,a],[x,EH,b],[x,endTop(b),b],[x,endTop(a),a],endTone);
+box(14.597,EH,high0,14.69,highSill,high1,endTone);
+box(14.47,highSill-.034,high0-.031,14.69,highSill+.01,high1+.031,joinery);
+pairedLancets(14.6435,high0,high1,highSill,4.47,endTop,endTone,.093);roofPoly([B,rp(377,EH,434),C],cream);
+// Local wall infill closes the difference between hall footprint and west roof eave at the stair end.
+quad(rp(87,EH,521),rp(171,EH,521),rp(171,EH,534),rp(87,EH,534),roof);
+const wa=rp(95,2.65,165),wb=rp(99,2.65,165),wc=rp(197,2.65,297),wd=rp(196,2.65,403),we=rp(89,2.65,403),wi=rp(170,4.03,308),wj=rp(168,4.03,371);
+roofPoly([wa,wb,wc,wi],roof);roofPoly([wc,wd,wj,wi],roof);roofPoly([wa,wi,wj,we],roof);roofPoly([we,wj,wd],roof);
+// Existing rooflight positions transferred proportionally from roof plan; rendered as glowing inserts.
+function rooflight(x,z,s){let h=q=>EH+(RH-EH)*(s>0?(521-q)/59:(q-402)/60);for(const [k,c] of [[1,trim],[.80,[.79,.90,.94]]]){const pts=[[-5,-6],[5,-6],[5,6],[-5,6]].map(([dx,dz])=>rp(x+dx*k,h(z+dz*k)-(k===1?.022:.036),z+dz*k));emission=k===1?0:1;roofPoly(pts,c);}emission=0;}
+for(const x of [205,277]){rooflight(x,434,-1);rooflight(x,492,1);}
+function hiplight(x,z){const h=q=>EH+(RH-EH)*(q-87)/47;for(const [k,c] of [[1,trim],[.80,[.79,.90,.94]]]){const pts=[[-5,-5],[5,-5],[5,5],[-5,5]].map(([dx,dz])=>rp(x+dx*k,h(x+dx*k)-(k===1?.021:.037),z+dz*k));emission=k===1?0:1;roofPoly(pts,c);}emission=0;}hiplight(106,452);hiplight(106,474);
+// Photo-informed solid timber trusses. Existing roof envelope is unchanged; placement is schematic.
+function beam(a,b,depth,width,c){
+ const d=unit(sub(b,a)), outside=[depth/2,0,0], across=[0,-d[2]*width/2,d[1]*width/2];
+ const corners=p=>[[1,1],[1,-1],[-1,-1],[-1,1]].map(([i,j])=>p.map((v,k)=>v+i*outside[k]+j*across[k]));
+ const A=corners(a),B=corners(b);quad(A[0],A[1],A[2],A[3],c);quad(B[3],B[2],B[1],B[0],c);
+ for(let i=0;i<4;i++){const j=(i+1)%4;quad(A[j],A[i],B[i],B[j],i%2?c:c.map(v=>v*.85));}
+}
+for(const x of [8.30,11.13]){
+ const tie=3.52;
+ beam([x,tie,.64],[x,tie,5.36],.26,.255,timber);
+ for(const side of [-1,1]){
+  const place=(h,z)=>[x,h,3+side*z];
+  beam(place(EH+.06,2.89),place(5.49,.03),.25,.25,timber);
+  beam(place(tie,.42),place(4.65,.91),.19,.205,timber);
+  for(const z of [2.11,2.19,.46])box(x-.149,tie-.023,3+side*z-.02,x-.129,tie+.023,3+side*z+.02,[.29,.20,.164]);
+ }
+}
+for(const z of [1.35,3.0,4.68]){const h=EH+(RH-EH)*Math.min(z/3,(5.95-z)/2.95);box(3.25,h-.13,z-.07,14.50,h-.018,z+.07,timber);}
+// Short staggered, toned boards on the existing hall floor: visual material, not surveyed detail.
+const floorTone=[.55,.398,.30];
+for(let j=0;j<45;j++){
+ const z=.06+j*.129, end=z<1.60?13.36+z*.718:14.51;
+ for(let k=0;k<27;k++){const x0=.14+(j%5)*.125+(k-1)*.58, x=Math.max(.14,x0), x1=Math.min(end,x0+.577);if(x1<=x)continue;
+  const t=.86+((j*53+k*37+j*k*13)%31)*.008;
+  quad([x,.003,z],[x,.003,z+.126],[x1,.003,z+.126],[x1,.003,z],floorTone.map(v=>v*t));}
+}
+const gold=[.86,.59,.26], skin=[.91,.67,.32], robe=[.71,.40,.15], fold=[.80,.51,.20], dark=[.26,.19,.13], carving=[.55,.34,.15];
+function oval(x,y,z,rx,ry,rz,c,lean=0,around=20,rows=13){
+ const spin=([vx,vy,vz])=>[vx,vy*Math.cos(lean)-vz*Math.sin(lean),vy*Math.sin(lean)+vz*Math.cos(lean)];
+ const p=(i,j)=>{const a=i/rows*Math.PI,b=j/around*Math.PI*2, s=[Math.sin(a)*Math.cos(b),Math.cos(a),Math.sin(a)*Math.sin(b)],v=spin([rx*s[0],ry*s[1],rz*s[2]]);return [[x+v[0],y+v[1],z+v[2]],unit(spin([s[0]/rx,s[1]/ry,s[2]/rz]))];};
+ function t(a,b,d){tri(a[0],b[0],d[0],c,[a[1],b[1],d[1]]);}
+ for(let i=0;i<rows;i++)for(let j=0;j<around;j++){const a=p(i,j),b=p(i+1,j),d=p(i,j+1),e=p(i+1,j+1);if(i<rows-1)t(a,e,b);if(i>0)t(a,d,e);}
+}
+function line3(a,b,width,c){const v=sub(b,a), m=lerp(a,b,.5), u=unit(cross(v,[0,1,0])), w=unit(cross(v,u)), Add=(p,d)=>p.map((x,i)=>x+d[i]*width), q=[u,w,u.map(v=>-v),w.map(v=>-v)];for(let i=0;i<4;i++){const j=(i+1)%4;quad(Add(a,q[i]),Add(a,q[j]),Add(b,q[j]),Add(b,q[i]),c);}}
+// Door jamb locations follow the drawn opening; the green sign and frosted white leaves follow the photo.
+const exitX=P(377,453)[0], exitL=P(377,453)[1], exitR=P(377,488)[1], exitZ=(exitL+exitR)/2;
+for(const z of [exitL,exitR-.052])box(exitX-.112,0,z,exitX+.116,2.145,z+.052,joinery);
+box(exitX-.112,2.08,exitL,exitX+.116,2.149,exitR,joinery);
+const signGreen=[.09,.42,.24], signInk=[.97,.98,.93];
+emission=.62;box(exitX-.145,2.28,exitZ-.218,exitX-.107,2.413,exitZ+.218,signGreen);
+const glyphs={F:[7,4,6,4,4],I:[7,2,2,2,7],R:[6,5,6,5,5],E:[7,4,6,4,7],X:[5,5,2,5,5],T:[7,2,2,2,2],' ':[0,0,0,0,0]};
+for(const [i,ch] of Array.from('FIRE EXIT').entries())for(let y=0;y<5;y++)for(let x=0;x<3;x++)if(glyphs[ch][y]&(4>>x)){
+ const z=exitZ-.190+(i*4+x)*.010;box(exitX-.148,2.367-y*.011,z,exitX-.145,2.376-y*.011,z+.0088,signInk);
+}
+emission=0;
+const staticCount=geo.length/10;
+const leafs=[{z:exitL+.058,dir:1},{z:exitR-.058,dir:-1}];
+const leafWidth=(exitR-exitL)/2-.065;
+for(const leaf of leafs){
+ leaf.first=geo.length/10;
+ const bits=(v,w,y,h,col)=>{const [lo,hi]=[leaf.z+v*leaf.dir,leaf.z+w*leaf.dir].sort((a,b)=>a-b);box(exitX-.029,y,lo,exitX+.029,h,hi,col);};
+ bits(0,.064,.024,2.076,joinery);bits(leafWidth-.065,leafWidth,.024,2.076,joinery);
+ bits(.064,leafWidth-.065,.024,.805,[.87,.865,.828]);bits(.064,leafWidth-.065,2.012,2.076,joinery);bits(.064,leafWidth-.065,.786,.874,joinery);
+ emission=-1;bits(.064,leafWidth-.065,.874,2.012,pane);emission=0;
+ const grip=leaf.z+(leafWidth-.085)*leaf.dir;
+ box(exitX-.064,.90,grip-.045,exitX-.026,.932,grip+.045,[.66,.64,.54]);
+ leaf.count=geo.length/10-leaf.first;
+}
+const glassFirst=geo.length/10;
+for(let i=1;i<glassPiers.length;i++){
+ const x=mezzX+.008,a=glassPiers[i-1]+.037,b=glassPiers[i]-.037;
+ emission=1;quad([x,glassBottom+.06,a],[x,glassBottom+.06,b],[x,glassTop-.042,b],[x,glassTop-.042,a],[.67,.79,.82]);emission=0;
+}
+const glassCount=geo.length/10-glassFirst;
+
+const modes={
+ retain:['01 / Exit retained','The front glazing stays visible. Shrine pieces sit to either side of the existing exit, shown open for clarity.'],
+ screen:['02 / Exit retained','Reversible, removable slatted screens filter the low front lancets in this illustration; the high glazing and exit stay visible. No glazing infill or daylight calculation.'],
+ full:['03 / NON-WALKABLE CONCEPT','This full-wall composition masks the existing exit. Consider it only if a competent professional establishes suitable alternative escape and any required approvals are obtained. No alternative route is shown.']
+};
+const burg=[.35,.090,.12], edge=[.28,.074,.088], brass=[.72,.48,.23], cloth=[.54,.17,.19], ochre=[.82,.62,.30];
+function cabinet(x0,x1,z0,z1,h){
+ box(x0+.055,.012,z0+.035,x1-.04,.10,z1-.035,edge);
+ box(x0+.036,.10,z0+.025,x1-.035,h-.075,z1-.025,burg);
+ box(x0,h-.075,z0,x1,h,z1,edge);
+ box(x0-.006,h-.071,z0+.009,x0+.017,h-.053,z1-.009,brass);
+ const n=Math.max(1,Math.round((z1-z0)/.57));
+ for(let i=0;i<n;i++){
+  const a=z0+(z1-z0)*i/n+.055,b=z0+(z1-z0)*(i+1)/n-.055;
+  box(x0+.020,.159,a,x0+.041,h-.116,b,brass);
+  box(x0+.012,.174,a+.014,x0+.030,h-.131,b-.014,edge);
+  box(x0+.005,(h+.025)*.5,(a+b)*.5-.032,x0+.016,(h+.025)*.5+.022,(a+b)*.5+.032,brass);
+ }
+}
+function offerings(x,z,y){
+ for(let i=-1;i<=1;i++){
+  oval(x+i*.045,y+.033,z+i*.127,.058,.033,.055,brass,0,14,9);
+  oval(x+i*.045,y+.055,z+i*.127,.048,.009,.048,ochre,0,14,8);
+ }
+}
+function shrine(bx,bz,sc,full){
+ const y=.53, yBase=y;
+ cabinet(bx-(full?.84:.70),bx+(full?.80:.63),bz-(full?1.12:.87),bz+(full?1.12:.87),y);
+ const fig=(x,y,z,rx,ry,rz,...style)=>oval(bx+x*sc,(y-.345)*sc+yBase,bz+z*sc,rx*sc,ry*sc,rz*sc,...style);
+fig(0,.445,0,.66,.10,1.03,bronze);for(let i=0;i<20;i++){const a=i*Math.PI/10;fig(.49*Math.cos(a),.49,.80*Math.sin(a),.15,.075,.16,fold,0,10,7);}
+fig(-.04,.68,0,.52,.20,.94,robe);fig(-.13,.77,-.42,.47,.22,.51,gold,.26);fig(-.13,.77,.42,.47,.22,.51,gold,-.26);
+fig(-.34,.70,-.26,.26,.092,.34,skin,-.22);fig(-.34,.72,.25,.26,.092,.35,skin,.22);
+fig(.035,1.14,0,.34,.61,.52,robe);fig(-.04,1.48,0,.32,.32,.56,gold);fig(-.17,1.42,-.27,.23,.37,.33,fold,-.59);
+for(const s of [-1,1]){fig(.01,1.31,s*.51,.22,.38,.15,s===1?skin:robe,s*.27);fig(-.21,1.016,s*.40,.29,.14,.16,s===1?skin:gold,s*-.26);fig(-.40,.947,s*.145,.19,.074,.25,skin,s*.11);}
+fig(-.03,1.729,0,.158,.21,.155,skin);fig(-.055,2.015,0,.248,.31,.256,skin);fig(-.135,1.962,0,.198,.233,.218,skin);
+for(const s of [-1,1]){fig(-.021,1.964,s*.248,.083,.174,.052,skin,s*.13,12,10);fig(-.084,2.001,s*.274,.027,.078,.022,carving,0,10,7);fig(-.260,2.032,s*.103,.030,.014,.074,carving,s*.10,12,8);fig(-.254,2.078,s*.105,.026,.012,.075,carving,s*.17,12,8);fig(-.246,1.956,s*.105,.034,.051,.074,skin,0,12,8);}
+fig(-.273,2.001,0,.064,.079,.040,skin);fig(-.294,1.963,0,.048,.028,.058,skin);fig(-.272,1.897,0,.041,.015,.069,carving);fig(-.273,1.884,0,.037,.014,.056,gold);
+fig(-.257,2.129,0,.015,.015,.015,carving);
+fig(.005,2.200,0,.261,.153,.255,dark);fig(.028,2.366,0,.133,.142,.129,dark);
+for(const [level,count,rad,off] of [[2.145,16,.246,.01],[2.216,16,.23,.04],[2.275,13,.191,.00],[2.323,9,.130,.04],[2.393,7,.102,.025],[2.46,4,.057,0]])for(let i=0;i<count;i++){const a=(i+off)*2*Math.PI/count;fig(.025+rad*Math.cos(a),level,rad*Math.sin(a),.038,.04,.039,dark,0,9,6);}
+for(let i=0;i<5;i++){let pts=Array.from({length:13},(_,j)=>{const t=j/12,z=-.41+.72*t,y=1.59-.55*t+i*.038,x=bx-.34+.17*Math.abs(t-.57)**1.4;return [bx+(x-bx)*sc,(y-.345)*sc+yBase,bz+z*sc]});for(let j=1;j<pts.length;j++)line3(pts[j-1],pts[j],.009,fold);}
+for(const s of [-1,1]){let ps=Array.from({length:13},(_,j)=>{const t=j/12; return [bx+(-.35+.15*t)*sc,(.79+.09*Math.sin(Math.PI*t)-.345)*sc+yBase,bz+s*(.31+.57*t)*sc];});for(let j=1;j<ps.length;j++)line3(ps[j-1],ps[j],.010,fold);}
+ offerings(bx-(full?.67:.55),bz,y);
+}
+function screen(x,z0,z1,y0,y1){
+ const m=[.46,.25,.17];
+ for(const z of [z0,z1-.034])box(x-.025,.015,z,x+.038,y1,z+.034,m);
+ for(const y of [y0,y1-.045])box(x-.028,y,z0,x+.046,y+.045,z1,brass);
+ for(let z=z0+.047;z<z1-.025;z+=.043)box(x-.025,y0+.03,z,x+.02,y1-.02,z+.021,m);
+ for(const z of [z0,z1-.075])box(x-.105,.015,z,x+.105,.052,z+.075,m);
+}
+function backdrop(){
+ // The scenic layer hides the existing opening in this option only; it does not edit the shell.
+ const x=14.34,a=1.68,b=5.76,h=3.02;
+ box(x,.015,a,x+.075,h,b,edge);
+ box(x-.042,h,a-.025,x+.10,h+.08,b+.025,edge);
+ for(let i=0;i<5;i++){
+  const z=a+(b-a)*i/5, end=a+(b-a)*(i+1)/5;
+  box(x-.026,.14,z+.050,x+.005,h-.097,end-.050,brass);
+  box(x-.036,.153,z+.064,x-.022,h-.111,end-.064,i%2?burg:cloth);
+  for(let zz=z+.09;zz<end-.080;zz+=.052)box(x-.039,.178,zz,x-.034,h-.132,zz+.007,i%2?[.40,.115,.137]:[.575,.187,.207]);
+ }
+}
+const record=fn=>{const first=geo.length/10;fn();let zMin=Infinity,zMax=-Infinity;
+ for(let i=first*10+2;i<geo.length;i+=10){zMin=Math.min(geo[i],zMin);zMax=Math.max(geo[i],zMax);}
+ return {first,count:geo.length/10-first,zMin,zMax};};
+const groups={
+ base:[record(()=>{shrine(13.11,1.48,.91,false);}),record(()=>{cabinet(13.88,14.46,4.65,5.69,.73);offerings(14.09,5.18,.73);})],
+ screens:[record(()=>screen(14.41,1.72,2.43,.91,2.35)),record(()=>screen(14.41,4.57,5.44,.91,2.35))],
+ full:[record(()=>{
+  backdrop();shrine(13.04,3.72,1.10,true);
+  for(const z of [2.34,5.11]){cabinet(13.35,14.28,z-.53,z+.53,.88);offerings(13.57,z,.88);}
+ })]
+};
+const count=geo.length/10;const buff=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buff);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(geo),gl.STATIC_DRAW);geo.length=0;
+for(const [name,len,offset] of [['p',3,0],['n',3,12],['c',3,24],['e',1,36]]){const h=gl.getAttribLocation(prog,name);gl.enableVertexAttribArray(h);gl.vertexAttribPointer(h,len,gl.FLOAT,false,40,offset);}
+const loc=Object.fromEntries(['eye','r','u','f','lens','hinge','turn','alpha'].map(n=>[n,gl.getUniformLocation(prog,n)]));gl.frontFace(gl.CCW);gl.enable(gl.DEPTH_TEST);gl.clearColor(.54,.68,.70,1);
+
+const views={front:{x:8.15,y:1.75,z:3.15,yaw:1.543,pitch:.065,fy:1.88},angle:{x:8.35,y:1.83,z:4.85,yaw:1.828,pitch:.06,fy:1.85},hall:{x:4.50,y:1.63,z:2.94,yaw:1.563,pitch:.12,fy:1.74}};
+let mode='retain', view='front', eye={...views.front}, drag=null, renderedMode='', frames=0;
+const modeButtons=[...document.querySelectorAll('[data-mode]')], viewButtons=[...document.querySelectorAll('[data-view]')];
+function setMode(id){
+ mode=id; for(const b of modeButtons)b.setAttribute('aria-pressed', b.dataset.mode===id);
+ $('condition').dataset.full=id==='full';[$('option-title').textContent,$('option-note').textContent]=modes[id];draw();
+}
+function setView(id){
+ view=id;eye={...views[id]};for(const b of viewButtons)b.setAttribute('aria-pressed',b.dataset.view===id);draw();
+}
+for(const b of modeButtons)b.onclick=()=>setMode(b.dataset.mode);
+for(const b of viewButtons)b.onclick=()=>setView(b.dataset.view);
+function look(dx,dy){
+ eye.yaw=Math.max(.67,Math.min(2.49,eye.yaw+dx));eye.pitch=Math.max(-.48,Math.min(.63,eye.pitch+dy));draw();
+}
+canvas.onpointerdown=e=>{if(e.button!==0||drag)return;canvas.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,y:e.clientY};};
+canvas.onpointermove=e=>{if(drag?.id!==e.pointerId)return;look((drag.x-e.clientX)*.004,(e.clientY-drag.y)*.004);drag.x=e.clientX;drag.y=e.clientY;};
+canvas.onpointerup=canvas.onlostpointercapture=canvas.onpointercancel=e=>{if(drag?.id===e.pointerId)drag=null;};
+canvas.onkeydown=e=>{
+ const step={ArrowLeft:[.065,0],ArrowRight:[-.065,0],ArrowUp:[0,.065],ArrowDown:[0,-.065]}[e.key];
+ if(step){e.preventDefault();look(...step);}
+};
+function draw(){
+ const dpr=Math.min(devicePixelRatio,1.5),w=Math.max(1,Math.round(canvas.clientWidth*dpr)),h=Math.max(1,Math.round(canvas.clientHeight*dpr));
+ if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
+ gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ const {x,y,z,yaw,pitch,fy}=eye, s=Math.sin(yaw),c=Math.cos(yaw),sp=Math.sin(pitch),cp=Math.cos(pitch),aspect=w/h;
+ const f=Math.min(fy,aspect*2.0);
+ gl.uniform3f(loc.eye,x,y,z);gl.uniform3f(loc.r,-c,0,s);gl.uniform3f(loc.u,-s*sp,cp,-c*sp);gl.uniform3f(loc.f,s*cp,sp,c*cp);gl.uniform2f(loc.lens,f/aspect,f);
+ gl.uniform1f(loc.alpha,1);gl.uniform2f(loc.hinge,0,0);gl.uniform2f(loc.turn,1,0);gl.drawArrays(gl.TRIANGLES,0,staticCount);
+ for(const item of (mode==='full'?groups.full:mode==='screen'?[...groups.base,...groups.screens]:groups.base))gl.drawArrays(gl.TRIANGLES,item.first,item.count);
+ for(const leaf of leafs){const angle=mode==='full'?0:-leaf.dir*Math.PI*.49;gl.uniform2f(loc.hinge,exitX,leaf.z);gl.uniform2f(loc.turn,Math.cos(angle),Math.sin(angle));gl.drawArrays(gl.TRIANGLES,leaf.first,leaf.count);}
+ gl.uniform2f(loc.hinge,0,0);gl.uniform2f(loc.turn,1,0);gl.uniform1f(loc.alpha,.115);
+ gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.drawArrays(gl.TRIANGLES,glassFirst,glassCount);gl.depthMask(true);gl.disable(gl.BLEND);
+ renderedMode=mode;frames++;
+}
+window.shrineState=()=>({renderedMode,view,eye:{...eye},frames,vertices:count,exit:{x:exitX,near:exitL,far:exitR},groups});
+new ResizeObserver(draw).observe(canvas);draw();
+}
+try{main();}catch(err){fault.hidden=false;fault.textContent='3D view unavailable: '+err.message;console.error(err);}
+</script></body></html>
