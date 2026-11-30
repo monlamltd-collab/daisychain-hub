@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Daisychain · Daisychain · Future Shrine and Two-flat Walkthrough</title>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Daisychain · Future Shrine and Two-flat Walkthrough</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#20332e;color:#fff;font:14px system-ui,sans-serif}canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}button,summary{cursor:pointer}button{border:1px solid #ffffff55;background:#20352ff4;color:#fff;padding:9px 13px;border-radius:8px;font:600 13px system-ui;touch-action:none}button:hover,button:focus-visible,summary:focus-visible{outline:2px solid #f4c878;outline-offset:2px}header,nav,footer,.notes,.pad,.mobilehint{position:absolute}header{top:20px;left:20px;padding:13px 17px;background:#162720f2;border:1px solid #ebd6a64d;border-radius:12px;pointer-events:none}h1{margin:3px 0 2px;font:30px Georgia,serif}.kicker{font-size:10px;font-weight:700;color:#ffd693;letter-spacing:.15em;text-transform:uppercase}#zone{color:#e6e4d7;font-size:12px}nav{top:20px;right:20px;display:flex;flex-wrap:wrap;gap:6px}footer{bottom:18px;left:20px;background:#162720f2;padding:10px 13px;border-radius:8px;pointer-events:none}.notes{bottom:18px;right:20px;background:#162720fa;padding:10px 13px;border-radius:8px;max-width:min(420px,calc(100% - 40px));line-height:1.45}.notes p{margin:9px 0}.pad,.mobilehint{display:none}#fault{position:absolute;top:42%;left:10%;width:80%;text-align:center;background:#20352f;padding:20px}#fault[hidden]{display:none}
 @media (pointer:coarse),(max-width:650px){header{top:9px;left:9px;padding:9px 12px}h1{font-size:23px}nav{top:92px;left:9px;right:9px}nav button{padding:7px 9px}footer{display:none}.notes{bottom:12px;right:9px;font-size:12px;z-index:2}.pad{display:grid;grid-template-columns:repeat(3,48px);gap:4px;bottom:22px;left:9px}.pad button{height:45px;padding:0;font-size:20px;user-select:none}.pad button:first-child{grid-area:1/2}.pad button:nth-child(2){grid-area:2/1}.pad button:nth-child(3){grid-area:2/2}.pad button:nth-child(4){grid-area:2/3}.mobilehint{display:block;right:12px;bottom:66px;background:#162720ed;padding:7px;border-radius:6px;font-size:11px;pointer-events:none}}
@@ -10,14 +10,18 @@ nav{top:108px;left:20px;right:20px;max-width:950px;z-index:1}header{z-index:1}.n
 #connection-ref::backdrop{background:#18271fcc}#connection-ref svg{min-width:0;width:100%;max-width:610px;display:block;margin:auto}
 #connection-ref h2{margin:0 0 10px;font-size:1.35em}#connection-close{float:right;margin-left:8px}
 @media(max-width:650px){#connection-ref{padding:12px}#stair-status{font-size:10px}}
+#scheme{width:fit-content;max-width:100%;padding:4px 6px;border-radius:4px;background:#162720f2;opacity:1}
+#plans-ref{width:min(850px,92%);max-height:90%;inset:0;margin:auto}
+#plans-ref::backdrop{background:#18271fcc}.plan-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.plan-pair figure{margin:0}.plan-pair img{display:block;width:100%;max-height:50vh;object-fit:contain;background:#fffdf8;margin-bottom:6px}.plan-pair p{margin:6px 0}#plans-ref a{color:#174b40;text-decoration:underline;text-underline-offset:2px}#plans-ref a:focus-visible{outline:2px solid #704329;outline-offset:3px}#plans-close{float:right;margin-left:8px}
+@media(max-width:520px){.plan-pair{grid-template-columns:1fr}.plan-pair img{max-height:none}}
 </style>
 <canvas id="view" aria-label="Daisychain 3D walkthrough. Drag to look."></canvas>
 <header><div class="kicker">VINING HALL · CONCEPT ONLY</div><h1>Future shrine walkthrough</h1><div id="zone">Main hall</div></header>
-<nav aria-label="Options and viewpoints"><button id="reset">Shrine front</button><button id="throneview">Teaching throne</button><button id="angle">Shrine angle</button><button id="textiles">Bristol thangkas</button><button id="exitview">Front wall</button><button id="layout">Keep doors</button><button id="rear">Children’s room</button><button id="court">Courtyard</button><button id="social">Social / catering</button><button id="lobby">WC lobby</button><button id="wcview">Larger WC</button><button id="stairbase">Stair base</button><button id="landing">Common landing</button><button id="connection">Connection diagram</button><button id="upper">Mezzanine flat</button><button id="side">Side-building flat</button><button id="mode">Swap flats</button><button id="partition">Partition</button><button id="extra">Window test</button><button id="section">Compare sections</button><div class="legend" id="scheme"></div><div id="stair-status" class="legend" role="status" hidden></div><div class="legend" id="shrine-condition" style="padding:4px 6px;border-radius:4px;background:#272c25;color:#fbdfab;max-width:fit-content"></div></nav>
+<nav aria-label="Options and viewpoints"><button id="reset">Shrine front</button><button id="throneview">Teaching throne</button><button id="angle">Shrine angle</button><button id="textiles">Bristol thangkas</button><button id="exitview">Front wall</button><button id="layout">Keep doors</button><button id="ground">Switch ground plan</button><button id="rear">Rear hall</button><button id="plans" aria-haspopup="dialog">Compare floor plans</button><button id="court">Courtyard</button><button id="social">Social / catering</button><button id="lobby">WC lobby</button><button id="wcview">Larger WC</button><button id="stairbase">Stair base</button><button id="landing">Common landing</button><button id="connection">Connection diagram</button><button id="upper">Mezzanine flat</button><button id="side">Side-building flat</button><button id="mode">Swap flats</button><button id="partition">Partition</button><button id="extra">Window test</button><button id="section">Compare sections</button><div class="legend" id="scheme"></div><div id="stair-status" class="legend" role="status" hidden></div><div class="legend" id="shrine-condition" style="padding:4px 6px;border-radius:4px;background:#272c25;color:#fbdfab;max-width:fit-content"></div></nav>
 <footer>W A S D / ↑ ↓ to walk · drag to look · ← → to turn · R to reset</footer>
 <div class="pad" aria-label="Touch walk controls"><button id="forward" data-walk="KeyW" aria-label="Walk forward">▲</button><button data-walk="KeyA" aria-label="Step left">◀</button><button data-walk="KeyS" aria-label="Walk backward">▼</button><button data-walk="KeyD" aria-label="Step right">▶</button></div><div class="mobilehint">Drag scene to look</div>
-<details class="notes"><summary>Drawing basis &amp; limits</summary><p>Existing shell and viewpoints follow 105 West Architects 1746(L)10 Rev A. From stair to Buddha, the courtyard and wing are on the left. Existing side glazing is retained. All changes are concept studies, not consent, a daylight analysis or building-regulation checks. Truss members intersecting the proposed deck are omitted from the concept fit-out view; their alteration is not assessed or assumed feasible.</p><p>The ground-floor partition sits just beyond the first side-window bays. The open setting is for whole-hall use. The optional courtyard window is a separate conservation-area test. Both toilets open off the lobby, not the shrine or social room. The larger WC tests a clear middle and a side transfer zone; door swings, drainage and accessibility still require a measured design. The social/tea and catering suite is connected; the range is shown behind a separable screen, with built-in utility/pantry storage.</p><p>Both arrangements have separate overnight units. Heights, floor structure, protected access, daylight, ventilation, room sizes and acoustics are unverified. The enclosed flats and wing upper floor are proposals. Stair base and Common landing show an indicative enclosure at the existing stair end. The roof is cut away in the landing view; the real roof and structure may prevent this fit. There are two separate door openings off the same landing. Upstairs buttons jump to each unit; the stair and common landing are not walkable. No independent discharge is shown: resolve a route to outside that does not pass through the children’s room, catering kitchen or WCs. The hall-side opening at the foot is shown for ordinary access, not as an escape route. The full shrine-wall study uses the briefing furniture model, updated with five Bristol thangkas and the scripture-cupboard valance. Photo-derived details and positions are illustrative; with doors shown infilled only as a conditional proposal. Use Keep doors to compare the model with the front doors retained. Neither mode confirms safe escape. Buddha and carved surround use the latest Bristol photograph as a masked front relief, not a 3D scan; furniture dimensions are indicative. The teaching throne uses isolated Bristol cloth details, with approximate depth and no canopy.</p></details>
-<div id="comparison" class="diagram" role="dialog" aria-label="Mezzanine comparison" hidden><button id="close">Close</button><h2>Rear-room daylight and deck comparison</h2><p>Section along the hall near the rear side-window bay. Horizontal positions from the plan; all vertical levels, light paths and floor build-up are indicative.</p><div id="sectionArt"></div><p>Both options preserve an open Buddha end. The Lama-deck length tests a 50 m² benchmark plus a rough allowance before headroom losses; it is not a measured 50 m² flat. The extra decking leaves the existing side windows in place. Check useful headroom and direct daylight upstairs, and the children’s room with the partition closed, before deciding the final deck edge.</p></div>
+<details class="notes"><summary>Drawing basis &amp; limits</summary><p>Existing shell and viewpoints follow 105 West Architects 1746(L)10 Rev A. From stair to Buddha, the courtyard and wing are on the left. Existing side glazing is retained. All changes are concept studies, not consent, a daylight analysis or building-regulation checks. Truss members intersecting the proposed deck are omitted from the concept fit-out view; their alteration is not assessed or assumed feasible.</p><p>Ground 1 places a movable flexi-space partition beyond the first side-window bays. Ground 2 replaces it with a fixed rear wall, a hall store, a public WC lobby and a separate stair approach. These are two alternatives, independent of the upper-flat assignment. The optional courtyard window is a separate conservation-area test. Both toilets open off the lobby, not the shrine or social room. The larger WC tests a clear middle and a side transfer zone; door swings, drainage and accessibility still require a measured design. The social/tea and catering suite is connected; the range is shown behind a separable screen, with built-in utility/pantry storage.</p><p>Both arrangements have separate overnight units. Heights, floor structure, protected access, daylight, ventilation, room sizes and acoustics are unverified. The enclosed flats and wing upper floor are proposals. Stair base and Common landing show an indicative enclosure at the existing stair end. The roof is cut away in the landing view; the real roof and structure may prevent this fit. There are two separate door openings off the same landing. Upstairs buttons jump to each unit; the stair and common landing are not walkable. No independent discharge is shown: resolve a route to outside that does not pass through the flexi-space, catering kitchen or WCs. The hall-side opening at the foot is shown for ordinary access, not as an escape route. The full shrine-wall study uses the briefing furniture model, updated with five Bristol thangkas and the scripture-cupboard valance. Photo-derived details and positions are illustrative; with doors shown infilled only as a conditional proposal. Use Keep doors to compare the model with the front doors retained. Neither mode confirms safe escape. Buddha and carved surround use the latest Bristol photograph as a masked front relief, not a 3D scan; furniture dimensions are indicative. The teaching throne uses isolated Bristol cloth details, with approximate depth and no canopy.</p></details>
+<div id="comparison" class="diagram" role="dialog" aria-label="Mezzanine comparison" hidden><button id="close">Close</button><h2>Rear-room daylight and deck comparison</h2><p>Section along the hall near the rear side-window bay. Horizontal positions from the plan; all vertical levels, light paths and floor build-up are indicative.</p><div id="sectionArt"></div><p>Both options preserve an open Buddha end. The Lama-deck length tests a 50 m² benchmark plus a rough allowance before headroom losses; it is not a measured 50 m² flat. The extra decking leaves the existing side windows in place. Check useful headroom and direct daylight upstairs, and the Ground 1 flexi-space with the partition closed, before deciding the final deck edge.</p></div>
 <dialog id="connection-ref" class="diagram" aria-labelledby="connection-title">
 <form method="dialog"><button id="connection-close">Close</button></form>
 <h2 id="connection-title">Common stair and landing</h2>
@@ -38,7 +42,18 @@ nav{top:108px;left:20px;right:20px;max-width:950px;z-index:1}header{z-index:1}.n
     <text x="268" y="224">Stair base</text><text x="268" y="265" fill="#873b27" font-weight="bold">DISCHARGE UNRESOLVED</text>
   </g>
 </svg>
-<p id="diag-assignment"></p><p><strong>Design requirement:</strong> find a route from the stair base directly outside or via independent circulation, without passing through the children’s room, catering kitchen or WCs. No protected route, stair dimensions, headroom, fire doors, structure or permissions have been verified.</p>
+<p id="diag-assignment"></p><p><strong>Design requirement:</strong> find a route from the stair base directly outside or via independent circulation, without passing through the flexi-space, catering kitchen or WCs. No protected route, stair dimensions, headroom, fire doors, structure or permissions have been verified.</p>
+</dialog>
+<dialog id="plans-ref" class="diagram" aria-labelledby="plans-title">
+ <form method="dialog"><button id="plans-close">Close</button></form>
+ <h2 id="plans-title">Compare floor plans</h2>
+ <p>Ground plans are alternatives. Either can be compared with either upper-flat assignment. Concept drawings, not for construction; escape and accessibility are unverified.</p>
+ <div class="plan-pair">
+  <figure><img loading="lazy" src="docs/proposed-ground.svg" alt="Plan showing a movable partition near the stair end of the shrine hall and tea and catering in the courtyard wing."><figcaption><a href="docs/proposed-ground.svg">Ground 1 — flexi-space plan (SVG)</a><p>Open or close the movable partition in the walkthrough.</p></figcaption></figure>
+  <figure><img loading="lazy" src="docs/proposed-ground-open.svg" alt="Plan showing an open hall with a fixed rear wall, one door to the public WC lobby and store, and a separate stair door."><figcaption><a href="docs/proposed-ground-open.svg">Ground 2 — open hall plan (SVG)</a><p>The public WC route does not run through the stair. No independent stair discharge is shown.</p></figcaption></figure>
+ </div>
+ <h3>Upper and existing plans</h3>
+ <ul><li><a href="docs/proposed-upper-a.svg">Upper A — Lama flat above side building, retreat on mezzanine (SVG)</a></li><li><a href="docs/proposed-upper-b.svg">Upper B — Lama flat on mezzanine, retreat above side building (SVG)</a></li><li><a href="docs/existing-ground.webp">Existing ground floor — 1746(L)10 Rev A (WebP)</a></li><li><a href="docs/existing-upper.webp">Existing upper floor — 1746(L)10 Rev A (WebP)</a></li></ul>
 </dialog>
 <div id="fault" role="alert" hidden></div>
 <script type="application/octet-stream" id="shrine-mesh">
@@ -64,22 +79,27 @@ const cream=[.88,.755,.47], wingPlaster=[.75,.76,.68], trim=[.29,.36,.32], oak=[
 const blockers=[];
 function strip(a,b,low,high,c,t=.15){const d=unit([b[1]-a[1],a[0]-b[0]]).map(v=>v*t/2), A=[a[0]+d[0],a[1]+d[1]],B=[b[0]+d[0],b[1]+d[1]],C=[b[0]-d[0],b[1]-d[1]],D=[a[0]-d[0],a[1]-d[1]], v=(p,y)=>[p[0],y,p[1]];quad(v(A,low),v(A,high),v(B,high),v(B,low),c);quad(v(D,low),v(C,low),v(C,high),v(D,high),c);quad(v(A,high),v(D,high),v(C,high),v(B,high),c);quad(v(A,low),v(D,low),v(D,high),v(A,high),c);quad(v(B,low),v(B,high),v(C,high),v(C,low),c);quad(v(A,low),v(B,low),v(C,low),v(D,low),c);}
 const EH=2.95,RH=5.60,UH=2.53;
-const S=new URLSearchParams(location.search), fullShrine=S.get('shrine')!=='retained', lamaMezz=S.get('flat')!=='wing', closed=S.get('partition')!=='open', newWindow=S.get('window')==='yes';
+const S=new URLSearchParams(location.search), fullShrine=S.get('shrine')!=='retained', lamaMezz=S.get('flat')!=='wing', openHall=S.get('ground')==='2', closed=!openHall&&S.get('partition')!=='open', newWindow=S.get('window')==='yes';
 const PART=(220-85)/20, EDGE=(171-85)/20, TARGET=50, span=5.70, deckStart=.21, allow=6.5, lamaEnd=Math.ceil((deckStart+(TARGET+allow)/span)*20)/20, retreatEnd=6.75, DECK=lamaMezz?lamaEnd:retreatEnd;
-function change(key,value){S.set(key,value); location.href=location.pathname+'?'+S.toString();}
+function change(key,value,view){S.set(key,value);if(view)S.set('view',view);location.search=S.toString();}
+$('ground').textContent=openHall?'Switch to Ground 1: Flexi-space':'Switch to Ground 2: Open hall';
+$('ground').onclick=()=>change('ground',openHall?'1':'2','rear');
+$('rear').textContent=openHall?'Rear service wall':'Flexi-space (rear)';
+$('partition').hidden=openHall;
 $('layout').onclick=()=>change('shrine',fullShrine?'retained':'full');
 $('layout').textContent=fullShrine?'Keep doors':'Full shrine wall';
 $('shrine-condition').textContent=fullShrine?'Full shrine wall · Door infill subject to alternative escape and approvals':'Comparison · Existing front doors retained';
-$('mode').onclick=()=>change('flat',lamaMezz?'wing':'mezz');$('partition').onclick=()=>change('partition',closed?'open':'closed');$('extra').onclick=()=>change('window',newWindow?'no':'yes');
-$('partition').textContent=closed?'Partition: closed':'Partition: open';$('extra').textContent=newWindow?'New window: on':'New window: off';$('partition').setAttribute('aria-pressed',closed);$('extra').setAttribute('aria-pressed',newWindow);
+$('mode').onclick=()=>change('flat',lamaMezz?'wing':'mezz');$('partition').onclick=()=>change('partition',closed?'open':'closed','rear');$('extra').onclick=()=>change('window',newWindow?'no':'yes');
+$('partition').textContent=closed?'Flexi-space: closed':'Flexi-space: open';$('extra').textContent=newWindow?'New window: on':'New window: off';$('partition').setAttribute('aria-pressed',closed);$('extra').setAttribute('aria-pressed',newWindow);
 $('scheme').textContent=(lamaMezz?'Lama flat on mezzanine · Retreat above side building':'Lama flat above side building · Retreat on mezzanine')+' · Concept fit, not verified accommodation';
+$('scheme').textContent=(openHall?'Ground 2 · Open hall / fixed rear service wall':'Ground 1 · Flexi-space / movable partition')+' | '+$('scheme').textContent;
 const mezzUse=lamaMezz?'Lama flat':'Retreat studio', link=$('connection-ref');
 $('connection').onclick=()=>link.showModal();
 link.addEventListener('close',()=>$('connection').focus());
 $('diag-wing').textContent=lamaMezz?'Retreat studio':'Lama flat';
 $('diag-mezz').textContent=mezzUse;
 $('diag-assignment').textContent='Door 1: Wing upper floor · '+$('diag-wing').textContent+' / Door 2: Mezzanine · '+mezzUse;
-const escSvg=(end,name,col)=>`<g><rect x="42" y="19" width="692" height="140" fill="#f6f4ec" stroke="#6d786e"/><path d="M42 159H734" stroke="#30463e" stroke-width="2"/><rect x="50" y="59" width="${end*47-8}" height="51" fill="${col}" stroke="#41594c"/><line x1="${42+EDGE*47}" x2="${42+EDGE*47}" y1="54" y2="112" stroke="#ad5a47" stroke-dasharray="5 4"/><line x1="${42+PART*47}" x2="${42+PART*47}" y1="111" y2="159" stroke="#795683" stroke-width="3" stroke-dasharray="5 3"/><rect x="${42+5.65*47}" y="123" width="35" height="20" fill="#75afbe"/><text x="58" y="82">${name}</text><text x="58" y="140">Children’s room</text><text x="${50+end*47}" y="141">Shrine void</text><text x="${48+EDGE*47}" y="46">Existing deck edge</text><text x="${48+PART*47}" y="175">Partition / first useful window behind it</text></g>`;
+const escSvg=(end,name,col)=>`<g><rect x="42" y="19" width="692" height="140" fill="#f6f4ec" stroke="#6d786e"/><path d="M42 159H734" stroke="#30463e" stroke-width="2"/><rect x="50" y="59" width="${end*47-8}" height="51" fill="${col}" stroke="#41594c"/><line x1="${42+EDGE*47}" x2="${42+EDGE*47}" y1="54" y2="112" stroke="#ad5a47" stroke-dasharray="5 4"/><line x1="${42+PART*47}" x2="${42+PART*47}" y1="111" y2="159" stroke="#795683" stroke-width="3" stroke-dasharray="5 3"/><rect x="${42+5.65*47}" y="123" width="35" height="20" fill="#75afbe"/><text x="58" y="82">${name}</text><text x="58" y="140">Flexi-space (Ground 1)</text><text x="${50+end*47}" y="141">Shrine void</text><text x="${48+EDGE*47}" y="46">Existing deck edge</text><text x="${48+PART*47}" y="175">Partition / first useful window behind it</text></g>`;
 // SVG interpolates only fixed labels, palette and internally calculated dimensions.
 $('sectionArt').innerHTML=`<svg viewBox="0 0 780 400" font-size="13" fill="#20352f" aria-label="Diagrammatic sections for both options">${escSvg(lamaEnd,'Lama flat on mezzanine','#dce9ef')}<g transform="translate(0 194)">${escSvg(retreatEnd,'Retreat studio on mezzanine','#f0dfb7')}</g></svg>`;
 $('section').onclick=()=>{$('comparison').hidden=false;$('close').focus();};$('close').onclick=()=>{$('comparison').hidden=true;$('section').focus();};
@@ -132,8 +152,14 @@ slab(PP([[137,349],[179,369],[181,403],[137,403]]),.008,[.62,.65,.57]);
 slab(PP([[95,166],[99,165],[197,297],[196,368],[91,368]]),-.015,[.62,.63,.53]);
 slab(PP([[91,349],[196,349],[196,403],[89,403]]),-.016,[.62,.63,.53]);
 slab(PP([[98,72],[354,403],[197,297],[99,165]]),-.018,stone);slab(PP([[197,297],[354,403],[180,403],[180,385],[196,365]]),-.018,stone);slab(fore,-.017,stone);
-run([[88,403],[111,403]],{});wall(P(111,403),P(119,403),{top:UH});wall(P(119,403),P(131.2,403),{gap:true,top:UH});wall(P(131.2,403),P(133,403),{gap:true});
-run([[133,403],[161,403],[162,386,'d'],[179,403],...(newWindow?[[182,403,'w'],[193,403]]:[]),[198,403,'w'],[213,403],[232,403,'d'],[249,403],[267,403,'w'],[282,403],[333,403,'w'],[348,403],[354,403],[361,413,'w'],[369,423],[377,434],[377,436],[377,448,'l'],[377,453,'d'],[377,488],[377,496,'l'],[377,509],[377,519],[347,519,'w'],[334,519],[280,519,'w'],[267,519],[214,519,'w'],[200,519],[171,519],[171,534],[87,534],[88,403]]);
+if(openHall){
+ // Ground 2: close the former hall/WC opening; the new WC lobby connects at x139–157.
+ run([[88,403],[139,403,'d'],[157,403],[161,403]]);
+}else{
+ run([[88,403],[111,403]]);wall(P(111,403),P(119,403),{top:UH});wall(P(119,403),P(131.2,403),{gap:true,top:UH});wall(P(131.2,403),P(133,403),{gap:true});
+ run([[133,403],[161,403]]);
+}
+run([[161,403],[162,386,openHall?'':'d'],[179,403],...(newWindow?[[182,403,'w'],[193,403]]:[]),[198,403,'w'],[213,403],[232,403,'d'],[249,403],[267,403,'w'],[282,403],[333,403,'w'],[348,403],[354,403],[361,413,'w'],[369,423],[377,434],[377,436],[377,448,'l'],[377,453,'d'],[377,488],[377,496,'l'],[377,509],[377,519],[347,519,'w'],[334,519],[280,519,'w'],[267,519],[214,519,'w'],[200,519],[171,519],[171,534],[87,534],[88,403]]);
 run([[89,403],[90,349],[91,270],[95,165],[99,165],[103,171],[122,198,'w'],[132,212],[152,239,'w'],[161,251],[181,277,'w'],[189,288],[197,297],[196,337,'w'],[196,346],[196,365,'d'],[196,384],[196,395],[181,395],[181,403]],{c:wingPlaster});
 run([[179,403],[179,387,'d'],[196,368]],{c:wingPlaster});
 // Ground-floor lobby and enlarged toilet provision (new partitions only).
@@ -143,8 +169,21 @@ const wcRoom=[.37,-3.22,2.64,-1.40];
 const wcStyle={c:svc,top:2.44,t:.12};
 run([[90,338],[139,338],[139,351,'d'],[139,373],[139,380,'d'],[139,401]],wcStyle);
 run([[90,375],[139,375]],wcStyle);
-// Reversible screen at the old direct hall opening; both WCs now approached via lobby.
-wall([1.70,.05],[2.40,.05],wcStyle);
+// Ground 2 reuses the WC pair, with a public lobby physically separated from the stair.
+if(openHall){
+ const rearStyle={c:[.80,.74,.62],top:UH,t:.14};
+ run([[157,403],[157,416,'d'],[157,438],[157,486,'d'],[157,507],[157,534]],rearStyle);
+ run([[87.5,456],[157,456]],rearStyle);
+ run([[93,420],[115,420],[115,426,'d'],[115,441],[115,453],[93,453],[93,420]],{...rearStyle,c:svc,t:.10});
+ for(const [a,b] of [[416,438],[486,507]]){
+  const [x,z]=P(157,a),Z=P(157,b)[1];
+  box(x-.082,2.08,z,x+.082,2.15,Z,oak);
+  for(const j of [z,Z-.024])box(x-.082,0,j,x+.082,2.15,j+.024,oak);
+ }
+}else{
+ // Reversible screen at the old direct hall opening in Ground 1.
+ wall([1.70,.05],[2.40,.05],wcStyle);
+}
 run([[163,349],[163,370],[179,387]],{c:svc,top:2.44,t:.12});
 function stageBox(x,y,z,a,b,d,col){box(Math.min(x,a),y,Math.min(z,d),Math.max(x,a),b,Math.max(z,d),col);}
 function counter(x,z,a,d){stageBox(x,0,z,a,.89,d,sage);stageBox(x-.025,.89,z-.025,a+.025,.94,d,[.83,.79,.67]);}
@@ -155,9 +194,11 @@ wc(.60,-.84); wc(.72,-2.84);counter(.44,-1.25,.88,-.89);counter(.42,-1.98,.80,-1
 box(.45,.73,-3.02,.49,.77,-2.49,trim);
 
 // Loose art tables, low materials storage and a clear route along the courtyard side.
+if(!openHall){
 table(2.95,2.37,4.31,3.15,.57);table(5.0,2.37,6.07,3.15,.57);stageBox(2.42,0,4.62,3.99,.70,5.05,lilac);
 for(const x of [3.1,3.64,5.12,5.64])for(const z of [2.10,3.41])stageBox(x,0,z,x+.28,.32,z+.27,lilac);
 for(const x of [2.5,3.0,3.5])stageBox(x,.11,4.60,x+.35,.30,4.81,sage);
+}
 // Remove loose teaching seating for whole-hall use via the partition switch.
 const seatBounds=[];
 if(closed)for(const x of [8.55,9.35,10.25,11.07])for(const z of [1.45,2.10,4.35,4.98]){
@@ -167,7 +208,7 @@ if(closed)for(const x of [8.55,9.35,10.25,11.07])for(const z of [1.45,2.10,4.35,
  seatBounds.push([x,z,r]);
 }
 if(closed){const leaf=[.66,.57,.69];wall([PART,.18],[PART,4.49],{top:2.35,c:leaf,t:.13});wall([PART,4.49],[PART,5.50],{top:2.35,c:leaf,gap:true,t:.13});wall([PART,5.50],[PART,5.80],{top:2.35,c:leaf,t:.13});for(const z of [.45,1.22,1.99,2.76,3.53,4.30])box(PART-.081,.14,z,PART+.081,2.28,z+.022,joinery);}
-else{wall([PART,.18],[PART,.66],{top:2.35,c:lilac,t:.20});}
+else if(!openHall){wall([PART,.18],[PART,.66],{top:2.35,c:lilac,t:.20});}
 // Social room with tea counter; hot catering at the wide end of the tapered run.
 slab(PP([[93,307],[194,307],[193,333],[143,333],[93,333]]),.002,[.75,.67,.51]);
 table(.83,-4.32,2.25,-3.69,.72);table(2.83,-4.19,4.17,-3.59,.72);counter(3.91,-4.70,4.60,-4.13);
@@ -361,14 +402,20 @@ if(level===2){if(!inside(p,WING))return false;}else if(level===1){if(x<.20||x>DE
  for(const {a,b,r,level:L} of blockers){if(L!==level)continue;const d=sub(b,a),ap=sub(p,a),t=Math.min(1,Math.max(0,dot(ap,d)/dot(d,d)));if(Math.hypot(...sub(p,lerp(a,b,t)))<radius+r)return false;}
  return true;}
 const viewpoints={stairbase:{x:2.73,z:4.96,yaw:-1.62,pitch:-.02,upper:0,stairBase:true},
- landing:{x:1.04,z:5.82,yaw:2.94,pitch:-1.02,eye:8.52,upper:1,cutaway:true},reset:{x:10.43,z:3.17,yaw:Math.PI/2,pitch:.04,upper:0},angle:{x:10.72,z:4.65,yaw:2.01,pitch:.04,upper:0},throneview:{x:10.95,z:2.78,yaw:fullShrine?2.34:2.60,pitch:-.31,upper:0},textiles:{x:10.70,z:2.59,yaw:3.00,pitch:.04,upper:0},exitview:{x:11.95,z:3.43,yaw:Math.PI/2,pitch:.035,upper:0},court:{x:7.77,z:-2.10,yaw:0,pitch:0,upper:0},rear:{x:2.54,z:4.23,yaw:2.35,pitch:-.12,upper:0},social:{x:3.11,z:-2.89,yaw:2.47,pitch:-.10,upper:0},wcview:{x:1.84,z:-2.32,yaw:-1.6,pitch:-.17,upper:0},lobby:{x:3.30,z:-.94,yaw:-2.87,pitch:-.10,upper:0},upper:{x:Math.max(4.52,DECK-2.32),z:3.83,yaw:-1.36,pitch:-.06,upper:1},side:{x:3.50,z:-5.00,yaw:-1.93,pitch:-.03,upper:2}};
-let player={...viewpoints.reset},frames=0,zone='';const keys=new Set(), touchWalk=new Map();let drag=null;
+ landing:{x:1.04,z:5.82,yaw:2.94,pitch:-1.02,eye:8.52,upper:1,cutaway:true},reset:{x:10.43,z:3.17,yaw:Math.PI/2,pitch:.04,upper:0},angle:{x:10.72,z:4.65,yaw:2.01,pitch:.04,upper:0},throneview:{x:10.95,z:2.78,yaw:fullShrine?2.34:2.60,pitch:-.31,upper:0},textiles:{x:10.70,z:2.59,yaw:3.00,pitch:.04,upper:0},exitview:{x:11.95,z:3.43,yaw:Math.PI/2,pitch:.035,upper:0},court:{x:7.77,z:-2.10,yaw:0,pitch:0,upper:0},rear:{x:openHall?6.55:9.75,z:3.02,yaw:-Math.PI/2,pitch:-.08,upper:0,rearView:true},social:{x:3.11,z:-2.89,yaw:2.47,pitch:-.10,upper:0},wcview:{x:1.84,z:-2.32,yaw:-1.6,pitch:-.17,upper:0},lobby:openHall?{x:3.08,z:1.55,yaw:-2.64,pitch:-.10,upper:0}:{x:3.30,z:-.94,yaw:-2.87,pitch:-.10,upper:0},upper:{x:Math.max(4.52,DECK-2.32),z:3.83,yaw:-1.36,pitch:-.06,upper:1},side:{x:3.50,z:-5.00,yaw:-1.93,pitch:-.03,upper:2}};
+const initialView=S.get('view')==='rear'?'rear':'reset';
+ let player={...viewpoints[initialView]},frames=0,zone='';const keys=new Set(), touchWalk=new Map();let drag=null;
 function reset(id){player={...viewpoints[id]};door=0;keys.clear();touchWalk.clear();drag=null;}
 for(const id of Object.keys(viewpoints))$(id).onclick=()=>reset(id);
 const controls=['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'];
-window.addEventListener('keydown',e=>{if(controls.includes(e.code)){keys.add(e.code);e.preventDefault();}if(e.code==='KeyR')reset('reset');});
+window.addEventListener('keydown',e=>{if(link.open||$('plans-ref').open||!$('comparison').hidden||e.altKey||e.ctrlKey||e.metaKey)return;if(controls.includes(e.code)){keys.add(e.code);e.preventDefault();}if(e.code==='KeyR')reset('reset');});
 window.addEventListener('keyup',e=>keys.delete(e.code));
 function release(){keys.clear();touchWalk.clear();drag=null;}
+ $('connection').addEventListener('click',release);
+ $('section').addEventListener('click',release);
+ const plans=$('plans-ref');
+ $('plans').addEventListener('click',()=>{release();plans.showModal();});
+ plans.addEventListener('close',()=>$('plans').focus());
 window.addEventListener('blur',release);document.addEventListener('visibilitychange',release);
 window.addEventListener('pointerup',e=>touchWalk.delete(e.pointerId));window.addEventListener('pointercancel',e=>touchWalk.delete(e.pointerId));
 for(const b of document.querySelectorAll('[data-walk]')){b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);touchWalk.set(e.pointerId,b.dataset.walk);};b.onlostpointercapture=e=>touchWalk.delete(e.pointerId);}
@@ -379,11 +426,12 @@ const count=geo.length/10,modelFirst=count;const combined=new Float32Array(geo.l
 for(const [name,len,offset] of [['p',3,0],['n',3,12],['c',3,24],['e',1,36]]){const h=gl.getAttribLocation(prog,name);gl.enableVertexAttribArray(h);gl.vertexAttribPointer(h,len,gl.FLOAT,false,40,offset);}
 const loc=Object.fromEntries(['eye','r','u','f','lens','shift','hinge','turn','alpha'].map(n=>[n,gl.getUniformLocation(prog,n)]));gl.frontFace(gl.CCW);gl.enable(gl.DEPTH_TEST);gl.clearColor(.54,.68,.70,1);
 let last=performance.now();
-function frame(now){const dt=Math.min((now-last)/1000,.05);last=now;updateDoor(dt);const k=c=>keys.has(c)||[...touchWalk.values()].includes(c);player.yaw+=1.55*dt*(Number(k('ArrowLeft'))-Number(k('ArrowRight')));
+function frame(now){const dt=Math.min((now-last)/1000,.05);last=now;updateDoor(dt);const k=c=>!plans.open&&(keys.has(c)||[...touchWalk.values()].includes(c));player.yaw+=1.55*dt*(Number(k('ArrowLeft'))-Number(k('ArrowRight')));
  // y-up: screen-right = forward × up. Reuse this basis for strafing.
  const s=Math.sin(player.yaw),c=Math.cos(player.yaw), rx=-c,rz=s, f=Number(k('KeyW')||k('ArrowUp'))-Number(k('KeyS')||k('ArrowDown')), r=Number(k('KeyD'))-Number(k('KeyA'));
  if(!player.cutaway&&!link.open&&(f||r)){const amount=dt*2.18/(Math.hypot(f,r)||1),dx=(s*f+rx*r)*amount,dz=(c*f+rz*r)*amount,n=Math.ceil(Math.hypot(dx,dz)/.034)||1;for(let i=0;i<n;i++){if(allowed(player.x+dx/n,player.z,player.upper))player.x+=dx/n;if(allowed(player.x,player.z+dz/n,player.upper))player.z+=dz/n;}}
- const p=[player.x,player.z];zone=player.cutaway?'Common landing · roof cutaway / look only':player.stairBase&&player.x<3.35&&player.z>4.48?'Stair base · independent discharge unresolved':player.upper===2?wingUse+' above side building':player.upper===1?(lamaMezz?'Lama flat':'Retreat studio')+' on mezzanine':inside(p,hall)?(player.x<PART?'Stair end / children’s room':'Shrine hall'):inside(p,wing)?'Side building / social, catering and WCs':inside(p,fore)?'Entrance apron':'Courtyard';if($('zone').textContent!==zone)$('zone').textContent=zone;
+ if(player.rearView&&Math.abs(player.x-viewpoints.rear.x)>.65)player.rearView=false;
+ const p=[player.x,player.z];zone=player.cutaway?'Common landing · roof cutaway / look only':player.stairBase&&player.x<3.35&&player.z>4.48?'Stair base · independent discharge unresolved':player.upper===2?wingUse+' above side building':player.upper===1?(lamaMezz?'Lama flat':'Retreat studio')+' on mezzanine':inside(p,hall)?(openHall?(player.x<3.60?(player.z<2.70?'Public WC lobby / hall store':'Separate stair approach · discharge unresolved'):player.x<7?'Rear service wall · doorways are not verified escape routes':'Open shrine hall'):(player.rearView||player.x<PART)?'Flexi-space (rear) · '+(closed?'partition closed':'partition open'):'Shrine hall'):inside(p,wing)?'Side building / social, catering and WCs':inside(p,fore)?'Entrance apron':'Courtyard';if($('zone').textContent!==zone)$('zone').textContent=zone;
  const status=$('stair-status'), msg=player.cutaway?'Door 1 · Wing (teal)  /  Door 2 · Mezzanine (ochre)  /  Headroom and discharge unresolved':zone.startsWith('Stair base')?'Illustrative enclosure · not walkable · no independent exit shown':'';
  status.hidden=!msg;if(status.textContent!==msg)status.textContent=msg;
  const cw=Math.max(1,canvas.clientWidth),ch=Math.max(1,canvas.clientHeight),scale=Math.min(devicePixelRatio,1.25,1280/Math.max(cw,ch),720/Math.min(cw,ch)),w=Math.max(1,Math.round(cw*scale)),h=Math.max(1,Math.round(ch*scale));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
@@ -392,7 +440,7 @@ function frame(now){const dt=Math.min((now-last)/1000,.05);last=now;updateDoor(d
  for(const leaf of leafs){const angle=-leaf.dir*door*Math.PI*.51;gl.uniform2f(loc.hinge,exitX,leaf.z);gl.uniform2f(loc.turn,Math.cos(angle),Math.sin(angle));gl.drawArrays(gl.TRIANGLES,leaf.first,leaf.count);}
  gl.uniform2f(loc.hinge,0,0);gl.uniform2f(loc.turn,1,0);gl.uniform1f(loc.alpha,.115);
  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.drawArrays(gl.TRIANGLES,glassFirst,glassCount);gl.depthMask(true);gl.disable(gl.BLEND);frames++;requestAnimationFrame(frame);}
- window.walkState=()=>({...player,level:player.upper?UH:0,zone,door,frames,vertices:count,layoutRevision:2,lamaMezz,closed,newWindow,DECK,EDGE,PART,fullShrine,shrineParts,buddhaPhoto:shrineData.buddhaPhoto,thronePhoto:shrineData.thronePhoto,meshSha:shrineData.meshSha,bristolTextiles:shrineData.bristolTextiles,canWalk:allowed});
+ window.walkState=()=>({...player,level:player.upper?UH:0,zone,door,frames,vertices:count,layoutRevision:3,openHall,lamaMezz,closed,newWindow,DECK,EDGE,PART,fullShrine,shrineParts,buddhaPhoto:shrineData.buddhaPhoto,thronePhoto:shrineData.thronePhoto,meshSha:shrineData.meshSha,bristolTextiles:shrineData.bristolTextiles,canWalk:allowed});
  requestAnimationFrame(frame);
 }
 main().catch(e=>{fault.hidden=false;fault.textContent=e.message;console.error(e);});
