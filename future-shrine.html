@@ -14,12 +14,34 @@ nav{top:108px;left:20px;right:20px;max-width:950px;z-index:1}header{z-index:1}.n
 #plans-ref{width:min(850px,92%);max-height:90%;inset:0;margin:auto}
 #plans-ref::backdrop{background:#18271fcc}.plan-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.plan-pair figure{margin:0}.plan-pair img{display:block;width:100%;max-height:50vh;object-fit:contain;background:#fffdf8;margin-bottom:6px}.plan-pair p{margin:6px 0}#plans-ref a{color:#174b40;text-decoration:underline;text-underline-offset:2px}#plans-ref a:focus-visible{outline:2px solid #704329;outline-offset:3px}#plans-close{float:right;margin-left:8px}
 @media(max-width:520px){.plan-pair{grid-template-columns:1fr}.plan-pair img{max-height:none}}
+#menu-sheet,#mobile-menu{display:none}
+#menu-sheet[open]{display:block}
+#menu-sheet::backdrop{background:#11251c80}
+@media (pointer:coarse),(max-width:650px){
+ body{display:grid;height:100dvh;grid-template-rows:auto minmax(0,1fr) auto;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);background:#162720}
+ header{position:static;grid-row:1;border:0;border-radius:0;padding:7px 12px;max-width:none;pointer-events:auto}
+ header h1{display:none} #zone{font-size:12px;overflow-wrap:anywhere}
+ #view{grid-row:2;min-height:0}body>nav,body>.notes,.mobilehint{display:none}
+ .pad{position:static;grid-row:3;display:grid;grid-template-columns:repeat(4,44px) minmax(64px,auto);justify-content:center;gap:5px;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:#162720}
+ .pad button:nth-child(n){grid-area:auto;height:44px}
+ #mobile-menu{display:block;font-size:13px;padding:0 12px;background:#e8cf9a;color:#182b22}
+ #menu-sheet{position:fixed;inset:auto 0 0;width:min(100%,560px);max-width:none;max-height:min(76dvh,680px);margin:0 auto;padding:0 14px calc(14px + env(safe-area-inset-bottom));border:1px solid #bda984;border-radius:18px 18px 0 0;background:#fbfaf4;color:#20352f;overflow:auto;overscroll-behavior:contain}
+ .sheet-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:0;background:#fbfaf4;z-index:2;padding:9px 0;border-bottom:1px solid #d9dfd5}
+ .sheet-heading h2{margin:0;font:23px Georgia,serif}
+ #menu-sheet nav{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:10px 0}
+ #menu-sheet button{min-height:44px;font-size:13px;touch-action:manipulation}
+ #menu-sheet .legend{grid-column:1/-1;color:#fff}
+ #menu-sheet .notes{position:static;max-width:none;background:#e7efe7;color:#20352f;padding:10px 12px;font-size:13px}
+ #menu-sheet summary{min-height:34px;padding-block:6px}
+ .diagram svg{min-width:0}
+}
 </style>
 <canvas id="view" aria-label="Daisychain 3D walkthrough. Drag to look."></canvas>
 <header><div class="kicker">VINING HALL · CONCEPT ONLY</div><h1>Future shrine walkthrough</h1><div id="zone">Main hall</div></header>
 <nav aria-label="Options and viewpoints"><button id="reset">Shrine front</button><button id="throneview">Teaching throne</button><button id="angle">Shrine angle</button><button id="textiles">Bristol thangkas</button><button id="exitview">Front wall</button><button id="layout">Keep doors</button><button id="ground">Switch ground plan</button><button id="rear">Rear hall</button><button id="plans" aria-haspopup="dialog">Compare floor plans</button><button id="court">Courtyard</button><button id="social">Social / catering</button><button id="lobby">WC lobby</button><button id="wcview">Larger WC</button><button id="stairbase">Stair base</button><button id="landing">Common landing</button><button id="connection">Connection diagram</button><button id="upper">Mezzanine flat</button><button id="side">Side-building flat</button><button id="mode">Swap flats</button><button id="partition">Partition</button><button id="extra">Window test</button><button id="section">Compare sections</button><div class="legend" id="scheme"></div><div id="stair-status" class="legend" role="status" hidden></div><div class="legend" id="shrine-condition" style="padding:4px 6px;border-radius:4px;background:#272c25;color:#fbdfab;max-width:fit-content"></div></nav>
 <footer>W A S D / ↑ ↓ to walk · drag to look · ← → to turn · R to reset</footer>
-<div class="pad" aria-label="Touch walk controls"><button id="forward" data-walk="KeyW" aria-label="Walk forward">▲</button><button data-walk="KeyA" aria-label="Step left">◀</button><button data-walk="KeyS" aria-label="Walk backward">▼</button><button data-walk="KeyD" aria-label="Step right">▶</button></div><div class="mobilehint">Drag scene to look</div>
+<div class="pad" aria-label="Touch walk controls"><button data-walk="KeyA" aria-label="Step left">◀</button><button id="forward" data-walk="KeyW" aria-label="Walk forward">▲</button><button data-walk="KeyS" aria-label="Walk backward">▼</button><button data-walk="KeyD" aria-label="Step right">▶</button><button id="mobile-menu" aria-haspopup="dialog" aria-controls="menu-sheet">Menu</button></div>
+<dialog id="menu-sheet" aria-labelledby="menu-title"><div class="sheet-heading"><h2 id="menu-title">Walkthrough menu</h2><form method="dialog"><button>Done</button></form></div></dialog>
 <details class="notes"><summary>Drawing basis &amp; limits</summary><p>Existing shell and viewpoints follow 105 West Architects 1746(L)10 Rev A. From stair to Buddha, the courtyard and wing are on the left. Existing side glazing is retained. All changes are concept studies, not consent, a daylight analysis or building-regulation checks. Truss members intersecting the proposed deck are omitted from the concept fit-out view; their alteration is not assessed or assumed feasible.</p><p>Ground 1 places a movable flexi-space partition beyond the first side-window bays. Ground 2 replaces it with a fixed rear wall, a hall store, a public WC lobby and a separate stair approach. These are two alternatives, independent of the upper-flat assignment. The optional courtyard window is a separate conservation-area test. Both toilets open off the lobby, not the shrine or social room. The larger WC tests a clear middle and a side transfer zone; door swings, drainage and accessibility still require a measured design. The social/tea and catering suite is connected; the range is shown behind a separable screen, with built-in utility/pantry storage.</p><p>Both arrangements have separate overnight units. Heights, floor structure, protected access, daylight, ventilation, room sizes and acoustics are unverified. The enclosed flats and wing upper floor are proposals. Stair base and Common landing show an indicative enclosure at the existing stair end. The roof is cut away in the landing view; the real roof and structure may prevent this fit. There are two separate door openings off the same landing. Upstairs buttons jump to each unit; the stair and common landing are not walkable. No independent discharge is shown: resolve a route to outside that does not pass through the flexi-space, catering kitchen or WCs. The hall-side opening at the foot is shown for ordinary access, not as an escape route. The full shrine-wall study uses the briefing furniture model, updated with five Bristol thangkas and the scripture-cupboard valance. Photo-derived details and positions are illustrative; with doors shown infilled only as a conditional proposal. Use Keep doors to compare the model with the front doors retained. Neither mode confirms safe escape. Buddha and carved surround use the latest Bristol photograph as a masked front relief, not a 3D scan; furniture dimensions are indicative. The teaching throne uses isolated Bristol cloth details, with approximate depth and no canopy.</p></details>
 <div id="comparison" class="diagram" role="dialog" aria-label="Mezzanine comparison" hidden><button id="close">Close</button><h2>Rear-room daylight and deck comparison</h2><p>Section along the hall near the rear side-window bay. Horizontal positions from the plan; all vertical levels, light paths and floor build-up are indicative.</p><div id="sectionArt"></div><p>Both options preserve an open Buddha end. The Lama-deck length tests a 50 m² benchmark plus a rough allowance before headroom losses; it is not a measured 50 m² flat. The extra decking leaves the existing side windows in place. Check useful headroom and direct daylight upstairs, and the Ground 1 flexi-space with the partition closed, before deciding the final deck edge.</p></div>
 <dialog id="connection-ref" class="diagram" aria-labelledby="connection-title">
@@ -62,6 +84,18 @@ H4sIAAAAAAACCuy7CTTU/d//b7mK7EK5KGvRGLsYa5E9S1kvO132xHV9GLJkKYQxSBhj3yMxDCljGUR2
 <script>
 'use strict';
 const $=id=>document.getElementById(id), canvas=$('view'), fault=$('fault');
+const mobile=matchMedia('(pointer:coarse),(max-width:650px)'), sheet=$('menu-sheet'), menu=$('mobile-menu');
+const nav=document.querySelector('nav'), notes=document.querySelector('.notes');
+const navHome=document.createComment('desktop navigation'), notesHome=document.createComment('desktop notes');
+nav.before(navHome);notes.before(notesHome);
+function dockMenu(){
+ if(mobile.matches)sheet.append(nav,notes);
+ else{if(sheet.open)sheet.close();navHome.after(nav);notesHome.after(notes);}
+}
+dockMenu();mobile.addEventListener('change',dockMenu);
+menu.onclick=()=>{menu.focus();sheet.showModal();};
+nav.addEventListener('click',e=>{if(sheet.open&&e.target.closest('button'))sheet.close();},true);
+function focusControl(id){(mobile.matches&&!sheet.open?menu:$(id)).focus();}
 async function main(){
 const gl=canvas.getContext('webgl',{alpha:false,antialias:true});if(!gl)throw Error('WebGL is unavailable. Open this file in a browser with graphics acceleration enabled.');
 const V=`attribute vec3 p,n,c; attribute float e; uniform vec3 eye,r,u,f; uniform vec2 lens, hinge, turn; uniform float shift; varying vec3 pos,normal,col; varying float glow; void main(){vec2 v=p.xz-hinge; vec2 w=vec2(turn.x*v.x-turn.y*v.y,turn.y*v.x+turn.x*v.y)+hinge; vec3 world=vec3(w.x,p.y,w.y); vec3 d=world-eye; float z=dot(d,f); gl_Position=vec4(dot(d,r)*lens.x,dot(d,u)*lens.y+z*shift,z*1.001-.055,z); pos=world; normal=vec3(turn.x*n.x-turn.y*n.z,n.y,turn.y*n.x+turn.x*n.z); col=c; glow=e;}`;
@@ -95,14 +129,14 @@ $('scheme').textContent=(lamaMezz?'Lama flat on mezzanine · Retreat above side 
 $('scheme').textContent=(openHall?'Ground 2 · Open hall / fixed rear service wall':'Ground 1 · Flexi-space / movable partition')+' | '+$('scheme').textContent;
 const mezzUse=lamaMezz?'Lama flat':'Retreat studio', link=$('connection-ref');
 $('connection').onclick=()=>link.showModal();
-link.addEventListener('close',()=>$('connection').focus());
+link.addEventListener('close',()=>focusControl('connection'));
 $('diag-wing').textContent=lamaMezz?'Retreat studio':'Lama flat';
 $('diag-mezz').textContent=mezzUse;
 $('diag-assignment').textContent='Door 1: Wing upper floor · '+$('diag-wing').textContent+' / Door 2: Mezzanine · '+mezzUse;
 const escSvg=(end,name,col)=>`<g><rect x="42" y="19" width="692" height="140" fill="#f6f4ec" stroke="#6d786e"/><path d="M42 159H734" stroke="#30463e" stroke-width="2"/><rect x="50" y="59" width="${end*47-8}" height="51" fill="${col}" stroke="#41594c"/><line x1="${42+EDGE*47}" x2="${42+EDGE*47}" y1="54" y2="112" stroke="#ad5a47" stroke-dasharray="5 4"/><line x1="${42+PART*47}" x2="${42+PART*47}" y1="111" y2="159" stroke="#795683" stroke-width="3" stroke-dasharray="5 3"/><rect x="${42+5.65*47}" y="123" width="35" height="20" fill="#75afbe"/><text x="58" y="82">${name}</text><text x="58" y="140">Flexi-space (Ground 1)</text><text x="${50+end*47}" y="141">Shrine void</text><text x="${48+EDGE*47}" y="46">Existing deck edge</text><text x="${48+PART*47}" y="175">Partition / first useful window behind it</text></g>`;
 // SVG interpolates only fixed labels, palette and internally calculated dimensions.
 $('sectionArt').innerHTML=`<svg viewBox="0 0 780 400" font-size="13" fill="#20352f" aria-label="Diagrammatic sections for both options">${escSvg(lamaEnd,'Lama flat on mezzanine','#dce9ef')}<g transform="translate(0 194)">${escSvg(retreatEnd,'Retreat studio on mezzanine','#f0dfb7')}</g></svg>`;
-$('section').onclick=()=>{$('comparison').hidden=false;$('close').focus();};$('close').onclick=()=>{$('comparison').hidden=true;$('section').focus();};
+$('section').onclick=()=>{$('comparison').hidden=false;$('close').focus();};$('close').onclick=()=>{$('comparison').hidden=true;focusControl('section');};
 function wall(a,b,{top=EH,base=0,c=cream,t=.18,gap=false,win=false,lancet=false,level=0}={}){
  if(lancet){
   blockers.push({a,b,r:t/2,level});
@@ -428,14 +462,15 @@ const initialView=S.get('view')==='rear'?'rear':'reset';
 function reset(id){player={...viewpoints[id]};door=0;keys.clear();touchWalk.clear();drag=null;}
 for(const id of Object.keys(viewpoints))$(id).onclick=()=>reset(id);
 const controls=['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'];
-window.addEventListener('keydown',e=>{if(link.open||$('plans-ref').open||!$('comparison').hidden||e.altKey||e.ctrlKey||e.metaKey)return;if(controls.includes(e.code)){keys.add(e.code);e.preventDefault();}if(e.code==='KeyR')reset('reset');});
+window.addEventListener('keydown',e=>{if(sheet.open||link.open||$('plans-ref').open||!$('comparison').hidden||e.altKey||e.ctrlKey||e.metaKey)return;if(controls.includes(e.code)){keys.add(e.code);e.preventDefault();}if(e.code==='KeyR')reset('reset');});
 window.addEventListener('keyup',e=>keys.delete(e.code));
 function release(){keys.clear();touchWalk.clear();drag=null;}
+menu.addEventListener('click',release);
  $('connection').addEventListener('click',release);
  $('section').addEventListener('click',release);
  const plans=$('plans-ref');
  $('plans').addEventListener('click',()=>{release();plans.showModal();});
- plans.addEventListener('close',()=>$('plans').focus());
+ plans.addEventListener('close',()=>focusControl('plans'));
 window.addEventListener('blur',release);document.addEventListener('visibilitychange',release);
 window.addEventListener('pointerup',e=>touchWalk.delete(e.pointerId));window.addEventListener('pointercancel',e=>touchWalk.delete(e.pointerId));
 for(const b of document.querySelectorAll('[data-walk]')){b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);touchWalk.set(e.pointerId,b.dataset.walk);};b.onlostpointercapture=e=>touchWalk.delete(e.pointerId);}
