@@ -40,6 +40,12 @@
     .gallery figure, .card { min-inline-size: 0; margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: .75rem; }
     .gallery figure { overflow: hidden; }
     .gallery img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #e4e8df; color: var(--ink); }
+    .plan-grid { display: grid; align-items: start; gap: .85rem; margin-block: .85rem 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); }
+    .plan-grid figure { margin: 0; min-width: 0; border: 1px solid var(--line); border-radius: .75rem; background: var(--card); overflow: hidden; }
+    .plan-grid a { display: block; }
+    .plan-grid a:focus-visible { outline-offset: -4px; }
+    .plan-grid img { display: block; width: 100%; height: auto; }
+    .plan-key { padding: 0 .85rem .65rem; font-size: .9rem; }
     figcaption { padding: .65rem .85rem; font-size: .9rem; font-weight: 650; }
     .next { margin-top: .85rem; display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1rem; }
     .next p { margin: 0; font-size: .9rem; }
@@ -102,6 +108,7 @@
       <nav aria-label="In this briefing">
         <ul>
           <li><a href="#why">Why look?</a></li>
+          <li><a href="#floor-plans">Floor plans</a></li>
           <li><a href="#spaces">Space and facilities</a></li>
           <li><a href="#location">Location and access</a></li>
           <li><a href="#costs">Costs and options</a></li>
@@ -114,6 +121,25 @@
       <h2 id="why-title">Why look at another space?</h2>
       <p>We’ve been looking for a while, and have considered the hall opposite our present centre. The current shrine room is usually adequate, but it can feel cramped on busier occasions. As the sangha grows, we’d like a bigger, beautiful room for practice and a fitting place to welcome Lama Jampa, his family and visiting lineage teachers.</p>
       <p>Vining Hall might hold roughly twice as many people as our current shrine room, but that estimate is unverified. Layout, step-free access and safe escape all need checking before we can say how many people it could hold.</p>
+    </section>
+
+    <section class="brief" id="floor-plans" aria-labelledby="floor-plans-title">
+      <h2 id="floor-plans-title">Floor plans: existing and proposed</h2>
+      <p>Compare Vining Hall as shown in the existing drawings with the layout we’re exploring. Select any plan for a larger view; no download or 3D walkthrough is needed.</p>
+      <h3 style="margin-top:1rem">Existing Vining Hall</h3>
+      <p>Extracts from 105 West Architects drawing 1746(L)10 Rev A, planning application 25/11096/F. The existing upper floor is a small mezzanine at the stair end; the rest of the hall is open below the roof. These are planning drawings, not a measured survey.</p>
+      <div class="plan-grid">
+        <figure><figcaption>Existing ground floor and site</figcaption><a href="docs/existing-ground.webp" aria-label="Enlarge existing ground floor plan"><img src="docs/existing-ground.webp" loading="lazy" alt="Original drawing with the hall at the bottom and the tapered wing beside the courtyard"></a></figure>
+        <figure><figcaption>Existing first floor / mezzanine</figcaption><a href="docs/existing-upper.webp" aria-label="Enlarge existing first floor plan"><img src="docs/existing-upper.webp" loading="lazy" alt="Original first-floor drawing showing the small mezzanine at the left and the open hall to its right"></a></figure>
+      </div>
+      <h3>Proposed layout for discussion</h3>
+      <p>These diagrams show where the main uses could go, not a finished design. The shared stair, separate flat doors, WC layout and escape routes still need checking. The ground floor is the same in both options; the existing doors at the shrine end are shown retained.</p>
+      <div class="plan-grid">
+        <figure><figcaption>Proposed ground floor · Both options</figcaption><a href="docs/proposed-ground.svg" aria-label="Enlarge proposed ground floor plan"><img src="docs/proposed-ground.svg" loading="lazy" alt="The Buddha end stays open for practice, with children and the shared stair at the other end. The wing contains toilets, tea and seating, catering and storage."></a><p class="plan-key">1 Shrine end · 2 Children’s room and closable partition · 3 Shared stair · 4 WCs off lobby · 5 Tea and seating · 6 Catering · 7 Pantry and storage</p></figure>
+        <figure><figcaption>Proposed upper floor · A: Lama flat above the wing</figcaption><a href="docs/proposed-upper-a.svg" aria-label="Enlarge proposed upper floor option A"><img src="docs/proposed-upper-a.svg" loading="lazy" alt="Lama flat over the side wing; retreat unit on the shorter mezzanine extension. Both connect to one common landing through separate doors."></a></figure>
+        <figure><figcaption>Proposed upper floor · B: Lama flat on the mezzanine</figcaption><a href="docs/proposed-upper-b.svg" aria-label="Enlarge proposed upper floor option B"><img src="docs/proposed-upper-b.svg" loading="lazy" alt="Retreat unit above the side wing; Lama flat on the longer mezzanine extension. Both connect to one common landing through separate doors."></a></figure>
+      </div>
+      <p class="note">On either upper plan: 1 Common landing · 2 Separate door to the new floor over the wing · 3 Separate door to the extended mezzanine. Colours show the two units, not verified usable floor area.</p>
     </section>
 
     <section class="brief" id="spaces" aria-labelledby="spaces-title">
