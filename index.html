@@ -1,22 +1,168 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Daisychain Site Vision · 3D views</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f6f2e7;color:#233b32;font:1.05rem/1.6 system-ui,sans-serif}main{max-width:64rem;margin:auto;padding:clamp(1rem,5vw,4rem)}h1,h2{font-family:Georgia,serif;line-height:1.12}h1{font-size:clamp(2.2rem,7vw,4.4rem);margin:.3em 0}h2{font-size:1.6rem;margin:.35em 0}.label{font-size:.83rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}.views{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem;margin:2rem 0}.card{background:#fffdf8;border:1px solid #d9d4c6;border-radius:.9rem;padding:1.25rem;display:flex;flex-direction:column;align-items:flex-start}.action{color:white;background:#254c3d;padding:.6rem 1rem;border-radius:.5rem;margin-top:auto;min-height:44px}.action:focus-visible{outline:3px solid #885900;outline-offset:4px}.note{border-top:1px solid #d9d4c6;padding-top:1rem}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f5f2ea">
+  <title>Vining Hall · Sangha member briefing</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f2ea;
+      --card: #fffdf8;
+      --ink: #222b25;
+      --muted: #4e5950;
+      --green: #235345;
+      --line: #d6dbd0;
+      --accent: #7c4729;
+      --mist: #e7efe7;
+      font: 100%/1.6 system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); }
+    .wrap { inline-size: min(100% - 2rem, 72rem); margin-inline: auto; }
+    a { color: var(--green); text-underline-offset: .2em; }
+    a:hover { text-decoration-thickness: .14em; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .skip { position: absolute; inset: .75rem auto auto 1rem; transform: translateY(-200%); z-index: 1; background: var(--card); padding: .65rem 1rem; }
+    .skip:focus { transform: none; }
+    header { padding: clamp(1.5rem, 4vw, 3.5rem) 0 1.5rem; border-top: .35rem solid var(--green); }
+    .kicker { color: var(--accent); font-size: .77rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+    h1, h2 { font-family: Georgia, serif; font-weight: 500; line-height: 1.13; margin: 0; }
+    h1 { font-size: clamp(2.75rem, 8vw, 5rem); }
+    h2 { font-size: clamp(1.8rem, 4.5vw, 2.6rem); }
+    h3 { font-size: 1.1rem; line-height: 1.3; margin: 0; }
+    p { margin: .7rem 0 0; }
+    .lede { max-inline-size: 66ch; font-size: clamp(1rem, 2.4vw, 1.2rem); }
+    .note { color: var(--muted); }
+    .gallery, .cards { display: grid; gap: .85rem; grid-template-columns: minmax(0, 1fr); margin-block-start: 1rem; }
+    .gallery figure, .card { min-inline-size: 0; margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: .75rem; }
+    .gallery figure { overflow: hidden; }
+    .gallery img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #e4e8df; color: var(--ink); }
+    figcaption { padding: .65rem .85rem; font-size: .9rem; font-weight: 650; }
+    .next { margin-top: .85rem; display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1rem; }
+    .next p { margin: 0; font-size: .9rem; }
+    .button { display: inline-flex; align-items: center; min-height: 44px; padding: .4rem .85rem; border: 1px solid var(--green); border-radius: .45rem; font-weight: 650; }
+    .button:hover { background: var(--mist); }
+    nav ul { display: flex; flex-wrap: wrap; gap: 0 1.1rem; padding: 0; margin: 1.25rem 0 0; list-style: none; }
+    nav a { display: inline-flex; align-items: center; min-height: 44px; }
+    main { padding-block-end: 2.5rem; }
+    .brief { margin-block-start: clamp(1.7rem, 5vw, 3.5rem); padding-top: 1.35rem; border-top: 1px solid var(--line); }
+    .brief > p { max-inline-size: 74ch; }
+    .card { padding: 1rem; }
+    li + li { margin-block-start: .4rem; }
+    nav li + li { margin: 0; }
+    ol, ul { padding-inline-start: 1.35rem; }
+    .feedback { background: var(--mist); padding: clamp(1rem, 4vw, 2rem); border: 1px solid var(--line); border-radius: .75rem; }
+    @media (min-width: 36rem) {
+      .gallery, .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 62rem) {
+      .gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+  </style>
 </head>
 <body>
-<main>
-<header><p class="label">Vining Hall · 3D design studies</p><h1>Daisychain Site Vision</h1><p>Walk through the existing hall and compare it with a possible future shrine layout. Both views open in your browser; there’s nothing to install.</p></header>
-<section class="views" aria-label="3D views">
-<article class="card"><p class="label">Before · Existing building</p><h2>Walk through the hall</h2><p>Visit the main hall, courtyard and mezzanine viewpoints in a model based on the existing drawings. Model details are illustrative, not a survey.</p><a class="action" href="./daisychain-walkthrough-v4.html">Open existing walkthrough</a></article>
-<article class="card"><p class="label">Possible after · Not built or approved</p><h2>Explore the shrine concept</h2><p>Compare retaining daylight, screening it, or using the full front wall. The full-wall study would require suitable alternative escape provision and any necessary approvals.</p><a class="action" href="./future-shrine.html">Open future shrine concept</a></article>
-</section>
-<p class="note">On a phone, drag to look around and use the on-screen controls. The 3D views use WebGL and may not render in every browser.</p>
-</main>
+  <a class="skip" href="#main">Skip to the briefing</a>
+  <header>
+    <div class="wrap">
+      <div class="kicker">Sangha member briefing · For discussion</div>
+      <h1>Could Vining Hall work for us?</h1>
+      <p class="lede">We’re exploring the former nursery on Etloe Road as a possible home for practice as the sangha grows. This is an option to look at together, not a recommendation or a commitment.</p>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section aria-labelledby="gallery-title">
+      <h2 id="gallery-title">A first look</h2>
+      <p class="note">These images are for discussion. They don’t confirm a design, access arrangements or what could be built.</p>
+      <div class="gallery">
+        <figure>
+          <img src="exterior-front.webp" alt="Vining Hall seen from the front on Etloe Road" decoding="async">
+          <figcaption>Etloe Road frontage · The neighbouring Gothic arch at left is indicative and is not the hall entrance.</figcaption>
+        </figure>
+        <figure>
+          <img src="exterior-angle.webp" alt="Angled exterior view of Vining Hall" decoding="async" loading="lazy">
+          <figcaption>Exterior from an angle</figcaption>
+        </figure>
+        <figure>
+          <img src="exterior-terrace.webp" alt="Illustration of how modest outdoor seating might look at the former soft play frontage" decoding="async" loading="lazy">
+          <figcaption>Frontage seating idea</figcaption>
+        </figure>
+        <figure>
+          <img src="shrine.webp" alt="Illustrative view of a possible shrine room at Vining Hall" decoding="async" loading="lazy">
+          <figcaption>Full shrine-wall study · Infilling the existing doors depends on a suitable alternative escape route and approvals.</figcaption>
+        </figure>
+      </div>
+      <div class="next">
+        <a class="button" href="future-shrine.html">Open the optional walkthrough</a>
+        <p class="note">You don’t need the walkthrough to read the briefing or give feedback.</p>
+      </div>
+      <nav aria-label="In this briefing">
+        <ul>
+          <li><a href="#why">Why look?</a></li>
+          <li><a href="#spaces">Space and facilities</a></li>
+          <li><a href="#location">Location and access</a></li>
+          <li><a href="#costs">Costs and options</a></li>
+          <li><a href="#feedback">Give feedback</a></li>
+        </ul>
+      </nav>
+    </section>
+
+    <section class="brief" id="why" aria-labelledby="why-title">
+      <h2 id="why-title">Why look at another space?</h2>
+      <p>We’ve been looking for a while, and have considered the hall opposite our present centre. The current shrine room is usually adequate, but it can feel cramped on busier occasions. As the sangha grows, we’d like a bigger, beautiful room for practice and a fitting place to welcome Lama Jampa, his family and visiting lineage teachers.</p>
+      <p>Vining Hall might hold roughly twice as many people as our current shrine room, but that estimate is unverified. Layout, step-free access and safe escape all need checking before we can say how many people it could hold.</p>
+    </section>
+
+    <section class="brief" id="spaces" aria-labelledby="spaces-title">
+      <h2 id="spaces-title">How the spaces might work</h2>
+      <p>The hall is the attraction, but the building doesn’t come with overnight accommodation, a retreat flat, a teaching-visit catering kitchen or an obvious replacement for our storage. We would need to create these rather than assume they fit.</p>
+      <div class="cards">
+        <article class="card">
+          <h3>Practice and children</h3>
+          <p>Keep the main shrine room open for full-hall practice and teachings. Test a closable children’s room at the stair end, checking daylight, supervision, sound separation and escape.</p>
+        </article>
+        <article class="card">
+          <h3>Tea after practice, not a social venue</h3>
+          <p>Use the side building next to the kitchen for a comfortable spot to sit and talk over tea after practice. A room facing the courtyard could benefit from daylight and give people somewhere to go after practice without taking space out of the shrine hall.</p>
+        </article>
+        <article class="card">
+          <h3>Catering, storage and toilets</h3>
+          <p>Test a kitchen with a full-size catering range for teaching visits, keeping the hot work separate from the tea counter. Allow for pantry and utility space, dry storage (including for Ganesha Press), and a wider WC approach with properly planned wheelchair-accessible provision.</p>
+        </article>
+        <article class="card">
+          <h3>Two layouts for overnight accommodation</h3>
+          <p>In one layout, Lama Jampa’s self-contained flat would sit above the side building and a separate self-contained retreat unit would use the rear mezzanine. In the other, the two swap places. Both would test a shared enclosed stair with separate flat doors off a common landing, subject to checks on levels, fire safety and escape.</p>
+          <p>When Lama Jampa visits, we wouldn’t book retreats, so the retreat unit could house attendants. We still need to confirm how many separate beds are needed at the same time for visiting teachers, family and attendants.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="brief" id="location" aria-labelledby="location-title">
+      <h2 id="location-title">Location, access and outdoor space</h2>
+      <p>Vining Hall has no private garden, and we’d lose the current centre’s proximity to St Andrew’s Park. We could test a few modest tables and chairs on the former soft play frontage, as long as access stays clear. That wouldn’t replace a garden or a nearby park.</p>
+      <p>At neighbouring St Christopher’s, proposals show a public pedestrian route through the Gothic arch. The arch is not our entrance. The proposals also include woodland and biodiversity measures, with some areas proposed for public use, not the whole site. Public access and the proposed route are not secured, so we can’t count on either.</p>
+      <p><a href="https://stchristophersredevelopment.co.uk/revised-proposal/">See the developer’s St Christopher’s proposals</a>.</p>
+      <p>What we’ve heard about parking is anecdotal. We need people’s experience of weekday and weekend parking, as well as how they’d get here on foot, by bike, by public transport or by car, including drop-off and step-free access.</p>
+    </section>
+
+    <section class="brief" id="costs" aria-labelledby="costs-title">
+      <h2 id="costs-title">What might it cost?</h2>
+      <p>The purchase price and the value of the current centre still need to be confirmed. We’d also need to allow for surveys, fees, building works, running costs and a contingency before judging affordability.</p>
+      <p>Given the current centre’s history and Lama Jampa’s fondness for it, we’d also like to explore whether it could be kept and rented to the sangha. That would depend on whether it could work in practice, what the sangha could afford, a valuation and the appropriate governance approvals. A mortgage for the purchase and works is also an option to investigate, subject to lender terms and affordability. We’re not recommending or committing to any of these options.</p>
+    </section>
+
+    <section class="brief feedback" id="feedback" aria-labelledby="feedback-title">
+      <h2 id="feedback-title">What would make this work for you?</h2>
+      <p>Please reply through your usual sangha channels. It would help to hear about:</p>
+      <ul>
+        <li><strong>Travel and access:</strong> How would you get to Etloe Road? What would make access easier? If you know the area, what have you found about parking on weekdays compared with weekends?</li>
+        <li><strong>Location:</strong> What would you gain or miss compared with the current centre?</li>
+        <li><strong>Facilities:</strong> What would you need for regular practice, larger teachings, children’s activities or a cup of tea afterwards? What’s missing?</li>
+      </ul>
+    </section>
+  </main>
 </body>
 </html>
