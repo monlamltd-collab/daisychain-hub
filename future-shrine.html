@@ -4,8 +4,7 @@
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#20332e;color:#fff;font:14px system-ui,sans-serif}canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}button,summary{cursor:pointer}button{border:1px solid #ffffff55;background:#20352ff4;color:#fff;padding:9px 13px;border-radius:8px;font:600 13px system-ui;touch-action:none}button:hover,button:focus-visible,summary:focus-visible{outline:2px solid #f4c878;outline-offset:2px}header,nav,footer,.notes,.pad,.mobilehint{position:absolute}header{top:20px;left:20px;padding:13px 17px;background:#162720f2;border:1px solid #ebd6a64d;border-radius:12px;pointer-events:none}h1{margin:3px 0 2px;font:30px Georgia,serif}.kicker{font-size:10px;font-weight:700;color:#ffd693;letter-spacing:.15em;text-transform:uppercase}#zone{color:#e6e4d7;font-size:12px}nav{top:20px;right:20px;display:flex;flex-wrap:wrap;gap:6px}footer{bottom:18px;left:20px;background:#162720f2;padding:10px 13px;border-radius:8px;pointer-events:none}.notes{bottom:18px;right:20px;background:#162720fa;padding:10px 13px;border-radius:8px;max-width:min(420px,calc(100% - 40px));line-height:1.45}.notes p{margin:9px 0}.pad,.mobilehint{display:none}#fault{position:absolute;top:42%;left:10%;width:80%;text-align:center;background:#20352f;padding:20px}#fault[hidden]{display:none}
 @media (pointer:coarse),(max-width:650px){header{top:9px;left:9px;padding:9px 12px}h1{font-size:23px}nav{top:92px;left:9px;right:9px}nav button{padding:7px 9px}footer{display:none}.notes{bottom:12px;right:9px;font-size:12px;z-index:2}.pad{display:grid;grid-template-columns:repeat(3,48px);gap:4px;bottom:22px;left:9px}.pad button{height:45px;padding:0;font-size:20px;user-select:none}.pad button:first-child{grid-area:1/2}.pad button:nth-child(2){grid-area:2/1}.pad button:nth-child(3){grid-area:2/2}.pad button:nth-child(4){grid-area:2/3}.mobilehint{display:block;right:12px;bottom:66px;background:#162720ed;padding:7px;border-radius:6px;font-size:11px;pointer-events:none}}
 nav{top:108px;left:20px;right:20px;max-width:950px;z-index:1}header{z-index:1}.notes{z-index:2}button[aria-pressed=true]{background:#d9bd86;color:#172921}.diagram{position:absolute;inset:8% 6%;z-index:5;overflow:auto;background:#fbfaf4;color:#20352f;border:2px solid #927b50;border-radius:14px;padding:18px}.diagram[hidden]{display:none}.diagram #close{float:right}.diagram svg{width:100%;height:auto;min-width:600px}.diagram p{max-width:75ch}.diagram h2{margin-top:0}.legend{width:100%;font-size:11px;opacity:.9} @media(max-width:650px){nav{top:89px;left:9px;right:9px}nav button{font-size:11px;padding:5px 7px}.diagram{inset:5%;padding:10px}.mobilehint{display:none}header{max-width:calc(100% - 18px)}h1{font-size:20px}}
-
-#stair-status{width:fit-content;max-width:100%;padding:4px 7px;border-radius:4px;background:#4e311c;color:#fff2ca;opacity:1;font-weight:650}
+#stair-status{width:fit-content;max-width:100%;padding:4px 7px;border-radius:4px;background:#4e311c;color:#fff2ca;opacity:1;font-weight:650} @media(pointer:fine) and (min-width:651px){#stair-status{position:fixed;left:20px;bottom:64px;max-width:calc(100vw - 40px)}}
 #connection-ref{max-width:840px;margin:auto;width:88%;height:fit-content;max-height:88%;inset:0;padding:18px}
 #connection-ref::backdrop{background:#18271fcc}#connection-ref svg{min-width:0;width:100%;max-width:610px;display:block;margin:auto}
 #connection-ref h2{margin:0 0 10px;font-size:1.35em}#connection-close{float:right;margin-left:8px}
@@ -37,12 +36,12 @@ nav{top:108px;left:20px;right:20px;max-width:950px;z-index:1}header{z-index:1}.n
 }
 </style>
 <canvas id="view" aria-label="Daisychain 3D walkthrough. Drag to look."></canvas>
-<header><div class="kicker">VINING HALL · CONCEPT ONLY</div><h1>Future shrine walkthrough</h1><div id="zone">Main hall</div></header>
-<nav aria-label="Options and viewpoints"><button id="reset">Shrine front</button><button id="throneview">Teaching throne</button><button id="angle">Shrine angle</button><button id="textiles">Bristol thangkas</button><button id="exitview">Front wall</button><button id="layout">Keep doors</button><button id="ground">Switch ground plan</button><button id="rear">Rear hall</button><button id="hallscale" hidden>Hall scale view</button><button id="people" aria-pressed="true" title="Illustrative people, not a capacity estimate" hidden>People for scale</button><button id="plans" aria-haspopup="dialog">Compare floor plans</button><button id="court">Courtyard</button><button id="social">Social / catering</button><button id="lobby">WC lobby</button><button id="wcview">Larger WC</button><button id="stairbase">Stair base</button><button id="landing">Common landing</button><button id="connection">Connection diagram</button><button id="upper">Mezzanine flat</button><button id="side">Side-building flat</button><button id="mode">Swap flats</button><button id="partition">Partition</button><button id="extra">Window test</button><button id="section">Compare sections</button><div class="legend" id="scheme"></div><div id="stair-status" class="legend" role="status" hidden></div><div class="legend" id="shrine-condition" style="padding:4px 6px;border-radius:4px;background:#272c25;color:#fbdfab;max-width:fit-content"></div></nav>
+<header><div class="kicker">VINING HALL · CONCEPT ONLY</div><h1>Future shrine walkthrough</h1><div id="zone">Main hall</div><div id="stair-status" role="status" hidden></div></header>
+<nav aria-label="Options and viewpoints"><button id="reset">Shrine front</button><button id="throneview">Teaching throne</button><button id="angle">Shrine angle</button><button id="textiles">Bristol thangkas</button><button id="exitview">Front wall</button><button id="layout">Keep doors</button><button id="ground">Switch ground plan</button><button id="rear">Rear hall</button><button id="hallscale" hidden>Hall scale view</button><button id="people" aria-pressed="true" title="Illustrative people, not a capacity estimate" hidden>People for scale</button><button id="plans" aria-haspopup="dialog">Compare floor plans</button><button id="court">Courtyard</button><button id="social">Social / catering</button><button id="lobby">WC lobby</button><button id="wcview">Larger WC</button><button id="stairbase">Stair base</button><button id="landing">Standing landing</button><button id="cutaway">Roof cutaway</button><button id="connection">Connection diagram</button><button id="upper">Mezzanine flat</button><button id="side">Side-building flat</button><button id="mode">Swap flats</button><button id="partition">Partition</button><button id="extra">Window test</button><button id="section">Compare sections</button><div class="legend" id="scheme"></div><div class="legend" id="shrine-condition" style="padding:4px 6px;border-radius:4px;background:#272c25;color:#fbdfab;max-width:fit-content"></div></nav>
 <footer>W A S D / ↑ ↓ to walk · drag to look · ← → to turn · R to reset</footer>
 <div class="pad" aria-label="Touch walk controls"><button data-walk="KeyA" aria-label="Step left">◀</button><button id="forward" data-walk="KeyW" aria-label="Walk forward">▲</button><button data-walk="KeyS" aria-label="Walk backward">▼</button><button data-walk="KeyD" aria-label="Step right">▶</button><button id="mobile-menu" aria-haspopup="dialog" aria-controls="menu-sheet">Menu</button></div>
 <dialog id="menu-sheet" aria-labelledby="menu-title"><div class="sheet-heading"><h2 id="menu-title">Walkthrough menu</h2><form method="dialog"><button>Done</button></form></div></dialog>
-<details class="notes"><summary>Drawing basis &amp; limits</summary><p>Existing shell and viewpoints follow 105 West Architects 1746(L)10 Rev A. From stair to Buddha, the courtyard and wing are on the left. Existing side glazing is retained. All changes are concept studies, not consent, a daylight analysis or building-regulation checks. Truss members intersecting the proposed deck are omitted from the concept fit-out view; their alteration is not assessed or assumed feasible.</p><p>Ground 1 places a movable flexi-space partition beyond the first side-window bays. Ground 2 replaces it with a fixed rear wall, a hall store, a public WC lobby and a separate stair approach. These are two alternatives, independent of the upper-flat assignment. The optional courtyard window is a separate conservation-area test. Both toilets open off the lobby, not the shrine or social room. The larger WC tests a clear middle and a side transfer zone; door swings, drainage and accessibility still require a measured design. The social/tea and catering suite is connected; the range is shown behind a separable screen, with built-in utility/pantry storage.</p><p>Both arrangements have separate overnight units. Heights, floor structure, protected access, daylight, ventilation, room sizes and acoustics are unverified. The enclosed flats and wing upper floor are proposals. Stair base and Common landing show an indicative enclosure at the existing stair end. The roof is cut away in the landing view; the real roof and structure may prevent this fit. There are two separate door openings off the same landing. Upstairs buttons jump to each unit; the stair and common landing are not walkable. No independent discharge is shown: resolve a route to outside that does not pass through the flexi-space, catering kitchen or WCs. The hall-side opening at the foot is shown for ordinary access, not as an escape route. The full shrine-wall study uses the briefing furniture model, updated with five Bristol thangkas and the scripture-cupboard valance. Photo-derived details and positions are illustrative; with doors shown infilled only as a conditional proposal. Use Keep doors to compare the model with the front doors retained. Neither mode confirms safe escape. Buddha and carved surround use the latest Bristol photograph as a masked front relief, not a 3D scan; furniture dimensions are indicative. The teaching throne uses isolated Bristol cloth details, with approximate depth and no canopy.</p></details>
+<details class="notes"><summary>Drawing basis &amp; limits</summary><p>Existing shell and viewpoints follow 105 West Architects 1746(L)10 Rev A. From stair to Buddha, the courtyard and wing are on the left. Existing side glazing is retained. All changes are concept studies, not consent, a daylight analysis or building-regulation checks. Truss members intersecting the proposed deck are omitted from the concept fit-out view; their alteration is not assessed or assumed feasible.</p><p>Ground 1 places a movable flexi-space partition beyond the first side-window bays. Ground 2 replaces it with a fixed rear wall, a hall store, a public WC lobby and a separate stair approach. These are two alternatives, independent of the upper-flat assignment. The optional courtyard window is a separate conservation-area test. Both toilets open off the lobby, not the shrine or social room. The larger WC tests a clear middle and a side transfer zone; door swings, drainage and accessibility still require a measured design. The social/tea and catering suite is connected; the range is shown behind a separable screen, with built-in utility/pantry storage.</p><p>Both arrangements have separate overnight units. Heights, floor structure, protected access, daylight, ventilation, room sizes and acoustics are unverified. The enclosed flats and wing upper floor are proposals. You can walk up the model stair at the existing stair end and through either flat door from the common landing. Near the stair and landing a local roof patch is hidden for viewing; the separate Roof cutaway button gives an overview. Proposed rise, going and headroom, including possible conflicts with the real roof and structure, have not been verified. No independent discharge is shown: resolve a route to outside that does not pass through the flexi-space, catering kitchen or WCs. The hall-side opening at the foot is shown for ordinary access, not as an escape route. The full shrine-wall study uses the briefing furniture model, updated with five Bristol thangkas and the scripture-cupboard valance. Photo-derived details and positions are illustrative; with doors shown infilled only as a conditional proposal. Use Keep doors to compare the model with the front doors retained. Neither mode confirms safe escape. Buddha and carved surround use the latest Bristol photograph as a masked front relief, not a 3D scan; furniture dimensions are indicative. The teaching throne uses isolated Bristol cloth details, with approximate depth and no canopy.</p></details>
 <div id="comparison" class="diagram" role="dialog" aria-label="Mezzanine comparison" hidden><button id="close">Close</button><h2>Rear-room daylight and deck comparison</h2><p>Section along the hall near the rear side-window bay. Horizontal positions from the plan; all vertical levels, light paths and floor build-up are indicative.</p><div id="sectionArt"></div><p>Both options preserve an open Buddha end. The Lama-deck length tests a 50 m² benchmark plus a rough allowance before headroom losses; it is not a measured 50 m² flat. The extra decking leaves the existing side windows in place. Check useful headroom and direct daylight upstairs, and the Ground 1 flexi-space with the partition closed, before deciding the final deck edge.</p></div>
 <dialog id="connection-ref" class="diagram" aria-labelledby="connection-title">
 <form method="dialog"><button id="connection-close">Close</button></form>
@@ -100,7 +99,7 @@ function focusControl(id){(mobile.matches&&!sheet.open?menu:$(id)).focus();}
 async function main(){
 const gl=canvas.getContext('webgl',{alpha:false,antialias:true});if(!gl)throw Error('WebGL is unavailable. Open this file in a browser with graphics acceleration enabled.');
 const V=`attribute vec3 p,n,c; attribute float e; uniform vec3 eye,r,u,f; uniform vec2 lens, hinge, turn; uniform float shift; varying vec3 pos,normal,col; varying float glow; void main(){vec2 v=p.xz-hinge; vec2 w=vec2(turn.x*v.x-turn.y*v.y,turn.y*v.x+turn.x*v.y)+hinge; vec3 world=vec3(w.x,p.y,w.y); vec3 d=world-eye; float z=dot(d,f); gl_Position=vec4(dot(d,r)*lens.x,dot(d,u)*lens.y+z*shift,z*1.001-.055,z); pos=world; normal=vec3(turn.x*n.x-turn.y*n.z,n.y,turn.y*n.x+turn.x*n.z); col=c; glow=e;}`;
-const F=`precision highp float; varying vec3 pos,normal,col; varying float glow; uniform vec3 eye; uniform float alpha; void main(){vec3 n=normalize(normal); if(!gl_FrontFacing)n=-n; vec3 key=vec3(10.2,4.0,1.55)-pos; float warm=max(dot(n,normalize(key)),0.)/(1.+.16*dot(key,key)); vec3 fill=vec3(6.,3.6,-1.4)-pos; float cool=max(dot(n,normalize(fill)),0.)/(1.+.054*dot(fill,fill)); vec3 lit=col*(.65+.22*max(n.y,0.)+.13*max(dot(n,normalize(vec3(.6,1.,-.8))),0.))+col*vec3(1.,.78,.5)*warm*1.22+col*vec3(.71,.83,1.)*cool*.43; lit=mix(lit,col,max(glow,0.)); if(glow<0.) {float grain=fract(sin(dot(floor(pos*225.)+floor(pos.zxy*83.),vec3(17.17,31.91,63.77)))*4319.17); float cloud=sin(19.*pos.x+12.*pos.z+16.*pos.y+sin(pos.y*31.)); lit=col*(.79+.22*grain+.04*cloud)+vec3(.055,.075,.09)*smoothstep(1.6,2.3,pos.y);} lit+=max(0.,.07*(1.-distance(pos,eye)/17.))*col; gl_FragColor=vec4(lit,alpha);}`;
+const F=`precision highp float; varying vec3 pos,normal,col; varying float glow; uniform vec3 eye; uniform float alpha; uniform vec4 roofCut; void main(){if(pos.x<roofCut.x&&pos.z>roofCut.y&&pos.z<roofCut.z&&roofCut.w>0.)discard;vec3 n=normalize(normal); if(!gl_FrontFacing)n=-n; vec3 key=vec3(10.2,4.0,1.55)-pos; float warm=max(dot(n,normalize(key)),0.)/(1.+.16*dot(key,key)); vec3 fill=vec3(6.,3.6,-1.4)-pos; float cool=max(dot(n,normalize(fill)),0.)/(1.+.054*dot(fill,fill)); vec3 lit=col*(.65+.22*max(n.y,0.)+.13*max(dot(n,normalize(vec3(.6,1.,-.8))),0.))+col*vec3(1.,.78,.5)*warm*1.22+col*vec3(.71,.83,1.)*cool*.43; lit=mix(lit,col,max(glow,0.)); if(glow<0.) {float grain=fract(sin(dot(floor(pos*225.)+floor(pos.zxy*83.),vec3(17.17,31.91,63.77)))*4319.17); float cloud=sin(19.*pos.x+12.*pos.z+16.*pos.y+sin(pos.y*31.)); lit=col*(.79+.22*grain+.04*cloud)+vec3(.055,.075,.09)*smoothstep(1.6,2.3,pos.y);} lit+=max(0.,.07*(1.-distance(pos,eye)/17.))*col; gl_FragColor=vec4(lit,alpha);}`;
 function shader(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;}
 const prog=gl.createProgram();gl.attachShader(prog,shader(gl.VERTEX_SHADER,V));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,F));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));gl.useProgram(prog);
 const sub=(a,b)=>a.map((v,i)=>v-b[i]), dot=(a,b)=>a.reduce((r,v,i)=>r+v*b[i],0), unit=a=>{const l=Math.hypot(...a)||1;return a.map(v=>v/l);}, cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]], lerp=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
@@ -228,7 +227,6 @@ function wc(x,z){box(x-.18,.02,z-.21,x+.18,.43,z+.19,joinery);box(x-.18,.35,z+.0
 wc(.60,-.84); wc(.72,-2.84);counter(.44,-1.25,.88,-.89);counter(.42,-1.98,.80,-1.61);
 // Grab rail shown for orientation; do not count this fit as checked accessibility.
 box(.45,.73,-3.02,.49,.77,-2.49,trim);
-
 // Loose art tables, low materials storage and a clear route along the courtyard side.
 if(!openHall){
 table(2.95,2.37,4.31,3.15,.57);table(5.0,2.37,6.07,3.15,.57);stageBox(2.42,0,4.62,3.99,.70,5.05,lilac);
@@ -254,38 +252,28 @@ wall([.40,-4.81],[2.75,-4.81],{top:2.42,c:svc,win:true,t:.09});
 for(const z of [-9.20,-8.70,-8.20])stageBox(.53,0,z,.92,2.00,z+.42,darkJoin);
 function rail(a,b,y,level=0,h=.93){strip(a,b,y+h-.04,y+h+.02,trim,.068);strip(a,b,y+.09,y+.13,trim,.045);const d=Math.hypot(...sub(a,b));for(let i=0;i<=Math.ceil(d/.23);i++){const p=lerp(a,b,i/Math.ceil(d/.23));box(p[0]-.015,y+.1,p[1]-.015,p[0]+.015,y+h,p[1]+.015,trim);}blockers.push({a,b,r:.035,level});}
 rail(P(98,72),P(354,403),0);rail(P(98,72),P(99,165),0);
-// Common stair at the traced stair end; the rise, turn and arrival are indicative.
-const stairTrace={x1:.53,x2:1.82,z1:2.90,z2:5.39};
+// Indicative L route at the Rev A stair end. Use these edges for mesh, support and collision.
+const stair={west:.49, turn:1.41, entry:2.21, head:2.87, elbow:4.52, back:5.43, short:4, long:10};
+const {west,turn,entry,head,elbow,back}=stair, stepRise=UH/(stair.short+stair.long+1);
 const stairWood=[.49,.33,.23], stairWall=[.80,.74,.62], landingTone=[.71,.62,.47];
-const wingJamb=[1.30,2.31], mezzJamb=[2.32,3.29], wingN=-.50, mezzX=2.31, stairLip=2.90;
+const wingJamb=[1.30,2.31], mezzJamb=[2.32,3.29], wingN=-.50, mezzX=2.31;
 const openingTint={wing:[.24,.48,.42],mezz:[.63,.43,.20]};
-for(let i=0;i<4;i++){
- const x=1.82-i*.148,h=.155*(i+1);
- box(x-.148,0,4.59,x,h,5.34,stairWood);
- box(x-.15,h-.025,4.58,x+.012,h,5.35,landingTone);
-}
-box(.54,0,4.57,1.24,.62,5.34,stairWood);
-for(let i=0;i<9;i++){
- const z=4.57-i*(4.57-stairLip)/9,y=.62+(UH-.62)*(i+1)/10;
- box(.54,0,z-(4.57-stairLip)/9,1.19,y,z,stairWood);
- box(.535,y-.026,z-(4.57-stairLip)/9,1.205,y,z+.014,landingTone);
-}
+const tread=(x,z,X,Z,n)=>({x,z,X,Z,y:n*stepRise}), treads=[tread(west,elbow,turn,back,stair.short)];
+for(let i=0;i<stair.short;i++)treads.push(tread(lerp([entry],[turn],(i+1)/stair.short)[0],elbow,lerp([entry],[turn],i/stair.short)[0],back,i+1));
+for(let i=0;i<stair.long;i++)treads.push(tread(west,elbow-(elbow-head)*(i+1)/stair.long,turn,elbow-(elbow-head)*i/stair.long,stair.short+i+1));
+for(const {x,z,X,Z,y} of treads){box(x,0,z,X,y-.025,Z,stairWood);box(x,y-.025,z,X,y,Z,landingTone);}
 const casing={t:.12,c:stairWall,top:UH};
-wall([.14,stairLip],[.17,5.40],casing);
-wall([.17,5.40],[1.86,5.40],casing);
-wall([.14,stairLip],[1.86,stairLip],casing);
-wall([1.86,stairLip],[1.86,4.55],casing);
-wall([1.86,4.55],[1.86,5.40],{...casing,gap:true});
-box(1.79,2.08,4.55,1.93,2.15,5.40,stairWood);
-for(const z of [4.55,5.36])box(1.79,0,z,1.93,2.12,z+.04,stairWood);
-const loft=PP([[89,405],[171,405],[171,529],[89,529]]);
-const [loX,loZ]=loft[0], [hiX,hiZ]=loft[2];
-for(const [x,z,X,Z] of [[loX,loZ,hiX,stairLip],[loX,stairLip,.53,5.40],[1.24,stairLip,hiX,5.40],[loX,5.40,hiX,hiZ]])
+const sides=[[[west,head],[west,back]],[[west,back],[entry,back]],[[entry,elbow],[turn,elbow]],[[turn,elbow],[turn,head]]];
+for(const [a,b] of sides)wall(a,b,casing);
+wall([west,head],[turn,head],{...casing,top:UH-.34});
+wall([entry,elbow],[entry,back],{...casing,gap:true});
+portal([entry,elbow],[entry,back],stairWood,0);
+const loft=PP([[89,405],[171,405],[171,529],[89,529]]), [[loX,loZ],,[hiX,hiZ]]=loft;
+for(const [x,z,X,Z] of [[loX,loZ,hiX,head],[loX,head,west,back],[turn,head,hiX,elbow],[entry,elbow,hiX,back],[loX,back,hiX,hiZ]])
  box(x,UH-.20,z,X,UH,Z,[.45,.43,.34]);
-// Extend only across the gap between hall edge and the tapered upper-wing floor.
-box(wingJamb[0]-.04,UH-.115,wingN,wingJamb[1]+.04,UH,loZ,landingTone);
-box(.53,UH+.002,loZ,mezzX,UH+.018,stairLip,landingTone);
-box(1.24,UH+.002,stairLip,mezzX,UH+.018,mezzJamb[1],landingTone);
+// Walkable landing and bridge, plus the separate flat thresholds.
+const landing=[{x:west,z:loZ,X:mezzX,Z:head},{x:turn,z:head,X:mezzX,Z:mezzJamb[1]},{x:wingJamb[0],z:wingN,X:wingJamb[1],Z:loZ}];
+for(const {x,z,X,Z} of landing)box(x,UH-.115,z,X,UH+.008,Z,landingTone);
 // Original deck is retained; new deck extends toward the Buddha to the test-fit edge.
 const deckZ0=.20,deckZ1=5.90;box(loft[2][0],UH-.20,deckZ0,DECK,UH,deckZ1,[.69,.59,.43]);
 const attic=[.86,.84,.77], cloth=[.23,.42,.46], timberFloor=[.62,.50,.36];
@@ -299,27 +287,26 @@ flatwall([r0,.23],[r0,2.05]);flatwall([r0,2.05],[r0,2.90],true);flatwall([r0,2.9
 if(lamaMezz){flatwall([r0,3.11],[DECK,3.11]);bed(r0+.47,1.22,1.39);sofa(DECK-1.11,3.36,1.65);unitRun(4.15,4.65,6.22,5.24);}else{bed(r0+.59,1.32,.93);sofa(DECK-1.03,3.38,1.30);unitRun(2.85,4.55,4.38,5.16);}
 flatwall([2.31,.60],[4.29,.60]);flatwall([2.31,.60],[2.31,2.26]);flatwall([4.29,.60],[4.29,2.26]);flatwall([2.31,2.26],[3.24,2.26]);flatwall([3.24,2.26],[4.17,2.26],true);
 box(2.46,UH+.02,.79,3.30,UH+.12,1.60,pane);box(3.73,UH+.015,.88,4.05,UH+.47,1.30,joinery);
-// Keep common circulation separate from accommodation collision domains. Opening
-// trim and landings illustrate connections, but no passage or stair is simulated.
-function shell(a,b){strip(a,b,UH,UH+2.25,stairWall,.12);}
-function portal(a,b,col){
- strip(a,b,UH+2.04,UH+2.11,col,.174);
- for(const [i,j] of [[0,.042],[.958,1]])strip(lerp(a,b,i),lerp(a,b,j),UH,UH+2.11,col,.174);
- strip(a,b,UH+.002,UH+.027,col,.21);
+// Upper walls and guards use the same landing and stair edges as their support.
+function shell(a,b){wall(a,b,{base:UH,top:UH+2.25,c:stairWall,t:.12,level:3});}
+function portal(a,b,col,y=UH){
+ strip(a,b,y+2.04,y+2.11,col,.174);
+ for(const [i,j] of [[0,.042],[.958,1]])strip(lerp(a,b,i),lerp(a,b,j),y,y+2.11,col,.174);
+ strip(a,b,y+.002,y+.027,col,.21);
 }
-shell([.54,.05],[.54,5.40]);shell([.54,5.40],[1.24,5.40]);
-shell([1.24,5.40],[1.24,mezzJamb[1]]);shell([1.24,mezzJamb[1]],[mezzX,mezzJamb[1]]);
-// The unchanged mezzanine bathroom west wall already forms the east landing wall.
+shell([west,loZ],[west,head]);rail([west,head],[west,back],UH,3);rail([west,back],[entry,back],UH,3);
+rail([entry,back],[entry,elbow],UH,3);rail([entry,elbow],[turn,elbow],UH,3);shell([turn,elbow],[turn,head]);
+shell([turn,mezzJamb[1]],[mezzX,mezzJamb[1]]);
 shell([mezzX,loZ],[mezzX,.60]);shell([mezzX,2.26],[mezzX,mezzJamb[0]]);
-shell([.54,.05],[wingJamb[0],.05]);
-for(const x of wingJamb)shell([x,.05],[x,wingN]);
+shell([west,loZ],[wingJamb[0],loZ]);for(const x of wingJamb)shell([x,loZ],[x,wingN]);
+doorways.push({a:[mezzX,mezzJamb[0]],b:[mezzX,mezzJamb[1]],level:3});
 portal([wingJamb[0],wingN],[wingJamb[1],wingN],openingTint.wing);
 portal([mezzX,mezzJamb[0]],[mezzX,mezzJamb[1]],openingTint.mezz);
 const roofFirst=geo.length/10;
 function roofPoly(pts,col){const [a,...b]=pts;for(let i=0;i<b.length-1;i++)tri(a,b[i+1],b[i],col);}
 const rp=(x,y,z)=>[(x-85)/20,y,(z-402)/20];
 const A=rp(87,EH,402),B=rp(354,EH,402),C=rp(377,EH+(RH-EH)*32/60,434),D=rp(377,EH,521),E=rp(87,EH,521),I=rp(134,RH,462),J=rp(377,RH,462), roof=[.94,.935,.90];
-roofPoly([A,B,C,J,I],roof);roofPoly([I,J,D,E],[.915,.91,.87]);roofPoly([A,I,E],roof);const endTop=z=>(z<=3?EH+(RH-EH)*z/3:EH+(RH-EH)*(5.95-z)/2.95);
+roofPoly([A,B,C,J,I],roof);roofPoly([I,J,D,E],[.915,.91,.87]);roofPoly([A,I,E],roof);const roofSkinEnd=geo.length/10, endTop=z=>(z<=3?EH+(RH-EH)*z/3:EH+(RH-EH)*(5.95-z)/2.95);
 const endTone=[.865,.751,.497], high0=2.58,high1=3.85,highSill=3.20;
 const endFrom=P(377,434)[1], endTo=P(377,521)[1];
 for(const [a,b] of [[endFrom,high0],[high1,endTo]])for(const x of [14.597,14.69])quad([x,EH,a],[x,EH,b],[x,endTop(b),b],[x,endTop(a),a],endTone);
@@ -414,50 +401,56 @@ const glassFirst=geo.length/10,glassCount=0;
 let door=0;
 function updateDoor(dt){if(fullShrine)return;const near=!player.upper&&Math.abs(player.x-exitX)<2.85&&Math.abs(player.z-exitZ)<1.27;door=Math.max(0,Math.min(1,door+dt*(near?2.65:-1.7)));}
 function canPassExit(x,z){return Math.abs(x-exitX)>=.20||z<exitL||z>exitR||(!fullShrine&&door>=.96&&z>exitL+.058+radius&&z<exitR-.058-radius);}
-
 // Floor domains and collision share the drawn doorway gaps; use a capsule footprint with swept substeps.
 const floorShapes=[hall,wing,court,fore];
 function inside(p,poly){let result=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],b=poly[j];if((a[1]>p[1])!==(b[1]>p[1])&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])result=!result;}return result;}
 const radius=.163;
-function allowed(x,z,level){const p=[x,z];
- // Independent collision per unit. Visually open thresholds stop at the not-walkable common area.
- if(level===2&&x>wingJamb[0]-radius&&x<wingJamb[1]+radius&&z>wingN-.22)return false;
- if(level===1){
-   if(x<1.24+radius&&z>stairLip-radius&&z<5.40+radius)return false;
-   if(x<mezzX+radius&&z<mezzJamb[1]+radius)return false;
-   if(x<mezzX+radius&&z<mezzJamb[1]+.16&&z>mezzJamb[0]-.18)return false;
-   if(x<mezzX+radius+.06&&Math.abs(z-mezzJamb[1])<radius+.06)return false;
+const on=(x,z,{x:a,z:b,X,Z})=>x>=a&&x<X&&z>=b&&z<Z;
+function surface(x,z,from){
+ const t=treads.find(r=>on(x,z,r)), atBase=t&&x>=turn, common=landing.some(r=>on(x,z,r));
+ if(from===0)return atBase?[3,t.y]:t?null:[0,0];
+ if(from===3&&t)return [3,t.y];
+ if(from===3&&x>=entry&&z>=elbow&&z<back)return [0,0];
+ if(common)return [3,UH];
+ if(inside([x,z],WING))return [2,UH];
+ if((x>=mezzX||x>=turn&&z>=mezzJamb[1])&&z>=deckZ0&&z<deckZ1&&x<=DECK-radius&&!t)return [1,UH];
+ return null;
+}
+function blocked(p,a,b,r){const d=sub(b,a),ap=sub(p,a),t=Math.min(1,Math.max(0,dot(ap,d)/dot(d,d)));return Math.hypot(...sub(p,lerp(a,b,t)))<radius+r;}
+function walk(x,z,from){const p=[x,z], next=surface(x,z,from);if(!next)return null;const [level,y]=next;
+ if(level===0){
+  if(!floorShapes.some(poly=>inside(p,poly))&&!(x>4.75&&x<5.56&&z>-1.9&&z<.32)&&!(x>7.28&&x<8.14&&z>-.16&&z<.18)&&!(x>14.45&&x<14.81&&z>2.54&&z<4.30))return null;
+  if(!canPassExit(x,z)||seatBounds.some(([a,b,r])=>Math.hypot(x-a,z-b)<r+radius))return null;
+  if(shrineObstacles.some(b=>x>b.x1-radius&&x<b.x2+radius&&z>b.z1-radius&&z<b.z2+radius))return null;
  }
-if(level===2){if(!inside(p,WING))return false;}else if(level===1){if(x<.20||x>DECK-radius||z<.18||z>5.90)return false;const roofHeight=Math.min(EH+(RH-EH)*x/2.45,EH+(RH-EH)*Math.min(z/3,(5.95-z)/2.95));if(roofHeight<UH+1.55)return false;}else{
- // Circulation unions include practical tolerance at door jamb centre-lines and at the front apron threshold.
- if(!floorShapes.some(poly=>inside(p,poly))&&!(x>4.75&&x<5.56&&z>-1.9&&z<.32)&&!(x>7.28&&x<8.14&&z>-.16&&z<.18)&&!(x>14.45&&x<14.81&&z>2.54&&z<4.30))return false;
- if(x>stairTrace.x1-radius&&x<stairTrace.x2+radius&&z>stairTrace.z1-radius&&z<stairTrace.z2+radius)return false;
- if(!canPassExit(x,z)||seatBounds.some(([a,b,r])=>Math.hypot(x-a,z-b)<r+radius))return false;
- if(shrineObstacles.some(b=>x>b.x1-radius&&x<b.x2+radius&&z>b.z1-radius&&z<b.z2+radius))return false;
- }
- for(const {a,b,r,level:L} of blockers){if(L!==level)continue;const d=sub(b,a),ap=sub(p,a),t=Math.min(1,Math.max(0,dot(ap,d)/dot(d,d)));if(Math.hypot(...sub(p,lerp(a,b,t)))<radius+r)return false;}
- return true;}
-// If a forward step catches a jamb, ease sideways toward that doorway.
-// Every assisted step still uses the ordinary walls, door leaves and stair collision.
+ const onSteps=level===3&&y<UH;
+ if(onSteps&&sides.some(([a,b])=>blocked(p,a,b,.06)))return null;
+ if(level===1&&Math.min(EH+(RH-EH)*x/2.45,EH+(RH-EH)*Math.min(z/3,(5.95-z)/2.95))<UH+1.55)return null;
+ if(!onSteps&&blockers.some(({a,b,r,level:L})=>(level===0?L===0:L!==0)&&blocked(p,a,b,r)))return null;
+ return next;
+}
+function allowed(x,z,level){return !!walk(x,z,level);}
+function advance(dx,dz){const x=player.x+dx,z=player.z+dz, next=walk(x,z,player.upper);
+ if(!next||Math.abs(next[1]-player.level)>stepRise+.001)return false;
+ player.x=x;player.z=z;[player.upper,player.level]=next;return true;
+}
+// Doorway assist never bypasses ordinary wall, stair or threshold collision.
 function easeThroughDoor(dx,dz){
- const {x,z,upper:level}=player, step=Math.hypot(dx,dz);
- let best=null, distance=Infinity;
+ const {x,z,upper:level}=player,step=Math.hypot(dx,dz);let best=null,distance=Infinity;
  for(const {a,b,level:L} of doorways){
-  if(L!==level)continue;
-  const [tx,tz]=unit(sub(b,a)), nx=-tz,nz=tx;
-  const across=(x-a[0])*nx+(z-a[1])*nz, forward=dx*nx+dz*nz;
+  if((L===0)!==(level===0))continue;
+  const [tx,tz]=unit(sub(b,a)),nx=-tz,nz=tx,across=(x-a[0])*nx+(z-a[1])*nz,forward=dx*nx+dz*nz;
   if(Math.abs(across)>.37||Math.abs(forward)<.55*step||across*forward>=0)continue;
-  const width=Math.hypot(...sub(b,a)), along=(x-a[0])*tx+(z-a[1])*tz;
+  const width=Math.hypot(...sub(b,a)),along=(x-a[0])*tx+(z-a[1])*tz;
   if(along<-.06||along>width+.06||Math.abs(across)>=distance)continue;
   const correction=Math.sign(width/2-along)*Math.min(1.1*step,Math.abs(width/2-along));
-  const X=x+correction*tx,Z=z+correction*tz;
-  if(allowed(X,Z,level)){best=[X,Z];distance=Math.abs(across);}
+  if(allowed(x+correction*tx,z+correction*tz,level)){best=[correction*tx,correction*tz];distance=Math.abs(across);}
  }
- if(best){[player.x,player.z]=best; if(allowed(player.x+dx,player.z+dz,level)){player.x+=dx;player.z+=dz;} return true;}
- return false;
+ if(!best||!advance(...best))return false;
+ advance(dx,dz);return true;
 }
-const viewpoints={stairbase:{x:2.73,z:4.96,yaw:-1.62,pitch:-.02,upper:0,stairBase:true},
- landing:{x:1.04,z:5.82,yaw:2.94,pitch:-1.02,eye:8.52,upper:1,cutaway:true},reset:{x:10.43,z:3.17,yaw:Math.PI/2,pitch:.04,upper:0},angle:{x:10.72,z:4.65,yaw:2.01,pitch:.04,upper:0},throneview:{x:10.95,z:2.78,yaw:fullShrine?2.34:2.60,pitch:-.31,upper:0},textiles:{x:10.70,z:2.59,yaw:3.00,pitch:.04,upper:0},exitview:{x:11.95,z:3.43,yaw:Math.PI/2,pitch:.035,upper:0},court:{x:7.77,z:-2.10,yaw:0,pitch:0,upper:0},rear:{x:openHall?6.55:9.75,z:3.02,yaw:-Math.PI/2,pitch:-.08,upper:0,rearView:true},social:{x:3.11,z:-2.89,yaw:2.47,pitch:-.10,upper:0},wcview:{x:1.84,z:-2.32,yaw:-1.6,pitch:-.17,upper:0},lobby:openHall?{x:3.08,z:1.55,yaw:-2.64,pitch:-.10,upper:0}:{x:3.30,z:-.94,yaw:-2.87,pitch:-.10,upper:0},upper:{x:Math.max(4.52,DECK-2.32),z:3.83,yaw:-1.36,pitch:-.06,upper:1},side:{x:3.50,z:-5.00,yaw:-1.93,pitch:-.03,upper:2}};
+const viewpoints={stairbase:{x:2.73,z:(elbow+back)/2,yaw:-Math.PI/2,pitch:-.15,upper:0},
+ landing:{x:1.78,z:1.95,yaw:Math.PI,pitch:-.20,upper:3},cutaway:{x:1.04,z:5.82,yaw:2.94,pitch:-1.02,eye:8.52,upper:1,cutaway:true},reset:{x:10.43,z:3.17,yaw:Math.PI/2,pitch:.04,upper:0},angle:{x:10.72,z:4.65,yaw:2.01,pitch:.04,upper:0},throneview:{x:10.95,z:2.78,yaw:fullShrine?2.34:2.60,pitch:-.31,upper:0},textiles:{x:10.70,z:2.59,yaw:3.00,pitch:.04,upper:0},exitview:{x:11.95,z:3.43,yaw:Math.PI/2,pitch:.035,upper:0},court:{x:7.77,z:-2.10,yaw:0,pitch:0,upper:0},rear:{x:openHall?6.55:9.75,z:3.02,yaw:-Math.PI/2,pitch:-.08,upper:0,rearView:true},social:{x:3.11,z:-2.89,yaw:2.47,pitch:-.10,upper:0},wcview:{x:1.84,z:-2.32,yaw:-1.6,pitch:-.17,upper:0},lobby:openHall?{x:3.08,z:1.55,yaw:-2.64,pitch:-.10,upper:0}:{x:3.30,z:-.94,yaw:-2.87,pitch:-.10,upper:0},upper:{x:Math.max(4.52,DECK-2.32),z:3.83,yaw:-1.36,pitch:-.06,upper:1},side:{x:3.50,z:-5.00,yaw:-1.93,pitch:-.03,upper:2}};
  const figures = $('people'), hasFigures = typeof addScaleFigures === 'function';
  let peopleVisible = S.get('people') !== 'off';
  figures.hidden = $('hallscale').hidden = !hasFigures;
@@ -465,8 +458,9 @@ const viewpoints={stairbase:{x:2.73,z:4.96,yaw:-1.62,pitch:-.02,upper:0,stairBas
  figures.onclick=()=>{peopleVisible=!peopleVisible;figures.setAttribute('aria-pressed',peopleVisible);if(peopleVisible)S.delete('people');else S.set('people','off');};
  if(hasFigures)viewpoints.hallscale={x:8.18,z:3.12,yaw:Math.PI/2,pitch:-.12,upper:0};
  const initialView=S.get('view')==='rear'?'rear':hasFigures&&(!location.search||S.get('view')==='hallscale')?'hallscale':'reset';
- let player={...viewpoints[initialView]},frames=0,zone='';const keys=new Set(), touchWalk=new Map();let drag=null;
-function reset(id){player={...viewpoints[id]};door=0;keys.clear();touchWalk.clear();drag=null;}
+ const spawn=id=>({...viewpoints[id],level:viewpoints[id].upper?UH:0});
+ const standingEye=p=>p.eye??p.level+1.52;let player=spawn(initialView),eyeY=standingEye(player),frames=0,zone='';const keys=new Set(), touchWalk=new Map();let drag=null;
+function reset(id){player=spawn(id);eyeY=standingEye(player);door=0;keys.clear();touchWalk.clear();drag=null;}
 for(const id of Object.keys(viewpoints))$(id).onclick=()=>reset(id);
 const controls=['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'];
 window.addEventListener('keydown',e=>{if(sheet.open||link.open||$('plans-ref').open||!$('comparison').hidden||e.altKey||e.ctrlKey||e.metaKey)return;if(controls.includes(e.code)){keys.add(e.code);e.preventDefault();}if(e.code==='KeyR')reset('reset');});
@@ -488,31 +482,27 @@ canvas.onlostpointercapture=canvas.onpointercancel=canvas.onpointerup=e=>{if(dra
  if(hasFigures)addScaleFigures(tri,{openHall,closed});
  const modelFirst=geo.length/10, figureVertices=modelFirst-count;const combined=new Float32Array(geo.length+model.length);combined.set(geo);combined.set(model,geo.length);const buff=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buff);gl.bufferData(gl.ARRAY_BUFFER,combined,gl.STATIC_DRAW);geo.length=0;
 for(const [name,len,offset] of [['p',3,0],['n',3,12],['c',3,24],['e',1,36]]){const h=gl.getAttribLocation(prog,name);gl.enableVertexAttribArray(h);gl.vertexAttribPointer(h,len,gl.FLOAT,false,40,offset);}
-const loc=Object.fromEntries(['eye','r','u','f','lens','shift','hinge','turn','alpha'].map(n=>[n,gl.getUniformLocation(prog,n)]));gl.frontFace(gl.CCW);gl.enable(gl.DEPTH_TEST);gl.clearColor(.54,.68,.70,1);
+const loc=Object.fromEntries(['eye','r','u','f','lens','shift','hinge','turn','alpha','roofCut'].map(n=>[n,gl.getUniformLocation(prog,n)]));gl.frontFace(gl.CCW);gl.enable(gl.DEPTH_TEST);gl.clearColor(.54,.68,.70,1);
 let last=performance.now();
 function frame(now){const dt=Math.min((now-last)/1000,.05);last=now;updateDoor(dt);const k=c=>!plans.open&&(keys.has(c)||[...touchWalk.values()].includes(c));player.yaw+=1.55*dt*(Number(k('ArrowLeft'))-Number(k('ArrowRight')));
  // y-up: screen-right = forward × up. Reuse this basis for strafing.
  const s=Math.sin(player.yaw),c=Math.cos(player.yaw), rx=-c,rz=s, f=Number(k('KeyW')||k('ArrowUp'))-Number(k('KeyS')||k('ArrowDown')), r=Number(k('KeyD'))-Number(k('KeyA'));
- if(!player.cutaway&&!link.open&&(f||r)){const amount=dt*2.18/(Math.hypot(f,r)||1),dx=(s*f+rx*r)*amount,dz=(c*f+rz*r)*amount,n=Math.ceil(Math.hypot(dx,dz)/.034)||1;for(let i=0;i<n;i++){
-  const a=dx/n,b=dz/n,L=player.upper;
-  if(allowed(player.x+a,player.z+b,L)){player.x+=a;player.z+=b;continue;}
-  if(easeThroughDoor(a,b))continue;
-  if(allowed(player.x+a,player.z,L))player.x+=a;
-  if(allowed(player.x,player.z+b,L))player.z+=b;
+ if(!player.cutaway&&!link.open&&(f||r)){const amount=dt*(player.upper===3?1.33:2.18)/(Math.hypot(f,r)||1),dx=(s*f+rx*r)*amount,dz=(c*f+rz*r)*amount,n=Math.ceil(Math.hypot(dx,dz)/.034)||1;for(let i=0;i<n;i++){
+  const a=dx/n,b=dz/n;if(advance(a,b)||easeThroughDoor(a,b))continue;advance(a,0);advance(0,b);
  }}
  if(player.rearView&&Math.abs(player.x-viewpoints.rear.x)>.65)player.rearView=false;
- const p=[player.x,player.z];zone=player.cutaway?'Common landing · roof cutaway / look only':player.stairBase&&player.x<3.35&&player.z>4.48?'Stair base · independent discharge unresolved':player.upper===2?wingUse+' above side building':player.upper===1?(lamaMezz?'Lama flat':'Retreat studio')+' on mezzanine':inside(p,hall)?(openHall?(player.x<3.60?(player.z<2.70?'Public WC lobby / hall store':'Separate stair approach · discharge unresolved'):player.x<7?'Rear service wall · doorways are not verified escape routes':'Open shrine hall'):(player.rearView||player.x<PART)?'Flexi-space (rear) · '+(closed?'partition closed':'partition open'):'Shrine hall'):inside(p,wing)?'Side building / social, catering and WCs':inside(p,fore)?'Entrance apron':'Courtyard';if($('zone').textContent!==zone)$('zone').textContent=zone;
- const status=$('stair-status'), msg=player.cutaway?'Door 1 · Wing (teal)  /  Door 2 · Mezzanine (ochre)  /  Headroom and discharge unresolved':zone.startsWith('Stair base')?'Illustrative enclosure · not walkable · no independent exit shown':'';
+ const p=[player.x,player.z];zone=player.cutaway?'Common landing · roof cutaway / look only':player.upper===3?(player.level<UH?'Shared stair · concept only':'Common landing · concept only'):!player.upper&&player.x<3.35&&player.x>entry&&player.z>elbow&&player.z<back?'Stair base · independent discharge unresolved':player.upper===2?wingUse+' above side building':player.upper===1?(lamaMezz?'Lama flat':'Retreat studio')+' on mezzanine':inside(p,hall)?(openHall?(player.x<3.60?(player.z<2.70?'Public WC lobby / hall store':'Separate stair approach · discharge unresolved'):player.x<7?'Rear service wall · doorways are not verified escape routes':'Open shrine hall'):(player.rearView||player.x<PART)?'Flexi-space (rear) · '+(closed?'partition closed':'partition open'):'Shrine hall'):inside(p,wing)?'Side building / social, catering and WCs':inside(p,fore)?'Entrance apron':'Courtyard';if($('zone').textContent!==zone)$('zone').textContent=zone;
+ const status=$('stair-status'), msg=player.cutaway?'Door 1 · Wing (teal)  /  Door 2 · Mezzanine (ochre)  /  Headroom and discharge unresolved':player.upper===3?(player.level===UH?'Wing: teal door · Mezzanine: ochre door · Roof locally hidden; headroom unverified':player.z<elbow?'Follow the flight · Turn at the lower landing':'Turn at the bend to follow the next flight'):zone.startsWith('Stair base')?'Walk through the opening, then turn right at the bend · Not an escape route':'';
  status.hidden=!msg;if(status.textContent!==msg)status.textContent=msg;
  const cw=Math.max(1,canvas.clientWidth),ch=Math.max(1,canvas.clientHeight),scale=Math.min(devicePixelRatio,1.25,1280/Math.max(cw,ch),720/Math.min(cw,ch)),w=Math.max(1,Math.round(cw*scale)),h=Math.max(1,Math.round(ch*scale));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
  gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);const cp=Math.cos(player.pitch),sp=Math.sin(player.pitch),aspect=cw/ch,fx=aspect<1?1.00:1.43/aspect,fy=fx*aspect;
- gl.uniform3f(loc.eye,player.x,player.eye??(player.upper?UH+1.43:1.58),player.z);gl.uniform3f(loc.r,rx,0,rz);gl.uniform3f(loc.u,-s*sp,cp,-c*sp);gl.uniform3f(loc.f,s*cp,sp,c*cp);const zoom=player.cutaway?.79:1;gl.uniform2f(loc.lens,fx*zoom,fy*zoom);gl.uniform1f(loc.shift,player.cutaway?-.29:0);gl.uniform1f(loc.alpha,1);gl.uniform2f(loc.hinge,0,0);gl.uniform2f(loc.turn,1,0);if(player.cutaway){let start=0;for(const [a,b] of [[roofFirst,roofEnd],[wingRoofFirst,wingRoofEnd],[fittingsFirst,fittingsEnd],[staticCount,staticCount]]){gl.drawArrays(gl.TRIANGLES,start,a-start);start=b;}}else gl.drawArrays(gl.TRIANGLES,0,staticCount);for(const n of shrineParts){const g=shrineData.ranges[n];gl.drawArrays(gl.TRIANGLES,modelFirst+g.first,g.count);}
+ eyeY+=(standingEye(player)-eyeY)*(1-Math.exp(-dt*20));gl.uniform3f(loc.eye,player.x,eyeY,player.z);gl.uniform3f(loc.r,rx,0,rz);gl.uniform3f(loc.u,-s*sp,cp,-c*sp);gl.uniform3f(loc.f,s*cp,sp,c*cp);const zoom=player.cutaway?.79:1;gl.uniform2f(loc.lens,fx*zoom,fy*zoom);gl.uniform1f(loc.shift,player.cutaway?-.29:0);gl.uniform1f(loc.alpha,1);gl.uniform2f(loc.hinge,0,0);gl.uniform2f(loc.turn,1,0);if(player.cutaway){let start=0;for(const [a,b] of [[roofFirst,roofEnd],[wingRoofFirst,wingRoofEnd],[fittingsFirst,fittingsEnd],[staticCount,staticCount]]){gl.drawArrays(gl.TRIANGLES,start,a-start);start=b;}}else if(player.upper===3){gl.drawArrays(gl.TRIANGLES,0,roofFirst);gl.uniform4f(loc.roofCut,2.26,.0,back,1);gl.drawArrays(gl.TRIANGLES,roofFirst,roofSkinEnd-roofFirst);gl.uniform4f(loc.roofCut,0,0,0,0);gl.drawArrays(gl.TRIANGLES,roofSkinEnd,staticCount-roofSkinEnd);}else gl.drawArrays(gl.TRIANGLES,0,staticCount);for(const n of shrineParts){const g=shrineData.ranges[n];gl.drawArrays(gl.TRIANGLES,modelFirst+g.first,g.count);}
  for(const leaf of leafs){const angle=-leaf.dir*door*Math.PI*.51;gl.uniform2f(loc.hinge,exitX,leaf.z);gl.uniform2f(loc.turn,Math.cos(angle),Math.sin(angle));gl.drawArrays(gl.TRIANGLES,leaf.first,leaf.count);}
  gl.uniform2f(loc.hinge,0,0);gl.uniform2f(loc.turn,1,0);
  if(peopleVisible&&figureVertices&&!player.upper)gl.drawArrays(gl.TRIANGLES,count,figureVertices);
  gl.uniform1f(loc.alpha,.115);
  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.drawArrays(gl.TRIANGLES,glassFirst,glassCount);gl.depthMask(true);gl.disable(gl.BLEND);frames++;requestAnimationFrame(frame);}
- window.walkState=()=>({...player,level:player.upper?UH:0,zone,door,frames,vertices:count,layoutRevision:3,openHall,lamaMezz,closed,newWindow,DECK,EDGE,PART,fullShrine,shrineParts,buddhaPhoto:shrineData.buddhaPhoto,thronePhoto:shrineData.thronePhoto,meshSha:shrineData.meshSha,bristolTextiles:shrineData.bristolTextiles,canWalk:allowed});
+ window.walkState=()=>({...player,zone,door,frames,vertices:count,layoutRevision:3,openHall,lamaMezz,closed,newWindow,DECK,EDGE,PART,fullShrine,shrineParts,buddhaPhoto:shrineData.buddhaPhoto,thronePhoto:shrineData.thronePhoto,meshSha:shrineData.meshSha,bristolTextiles:shrineData.bristolTextiles,canWalk:allowed});
  requestAnimationFrame(frame);
 }
 main().catch(e=>{fault.hidden=false;fault.textContent=e.message;console.error(e);});
