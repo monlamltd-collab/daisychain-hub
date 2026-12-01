@@ -354,6 +354,28 @@ if(raw.byteLength!==shrineData.vertices*40)throw Error('The shrine mesh did not 
 const m=shrineData.vertices, lanes=new Uint8Array(raw), decoded=new Uint8Array(raw.byteLength);
 for(let lane=0;lane<40;lane++)for(let v=0;v<m;v++)decoded[v*40+lane]=lanes[lane*m+v];
 const model=new Float32Array(decoded.buffer), shrineParts=fullShrine?shrineData.full:shrineData.retained;
+// Visual proportions only. These sub-ranges belong to the exact baked source
+// above; retain its colours, normals and furniture collision bounds untouched.
+if(shrineData.meshSha==='b35f0386e35e719967bf6cc2c9616b856ab829b1951593473e80344a144e4906'){
+ const resize=(first,count,x,y,scale,z)=>{
+  y=Math.fround(y);
+  for(let i=first*10,end=(first+count)*10;i<end;i+=10){
+   model[i]=x+(model[i]-x)*scale;
+   model[i+1]=y+(model[i+1]-y)*scale;
+   if(z!==undefined)model[i+2]=z+(model[i+2]-z)*scale;
+  }
+ };
+ // Only referenceRelief(), including its carved surround and schematic rear.
+ // Pin the lowest vertex above the unchanged altar top in each arrangement.
+ resize(shrineData.ranges.fullwall.first+1152,173640,13.45,.79,.78,3.2);
+ resize(shrineData.ranges.shrine.first+1044,173640,13.11,.7872,.78,1.48);
+ // The two large Bristol references are the first two panel records (78×112
+ // and 78×108 cells). Scale image, backing and rods together in the wall plane;
+ // keep the lower edge above the dado and all wall-facing depths unchanged.
+ const first=shrineData.ranges.panels.first;
+ resize(first,52524,11.03,.917,1.22);
+ resize(first+52524,50652,10.71,.937,1.22);
+}
 const shrineObstacles=shrineParts.filter(n=>n!=='hall-paint'&&n!=='panels'&&n!=='bristol-valance').flatMap(n=>shrineData.ranges[n].bounds);
 // Door jamb locations follow the drawn opening; the green sign and frosted white leaves follow the photo.
 const exitX=P(377,453)[0], exitL=P(377,453)[1], exitR=P(377,488)[1], exitZ=(exitL+exitR)/2;
