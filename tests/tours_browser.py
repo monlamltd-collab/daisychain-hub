@@ -68,8 +68,9 @@ def full_tour(page, url):
             crossing = [s for s in samples if abs(s['z']) < .5]
             assert any(s['z'] > 0 for s in crossing) and any(s['z'] < 0 for s in crossing)
         if i == 7:
-            expect(page.locator('#tour-direction')).to_contain_text('not walkable')
-            assert state(page)['cutaway']
+            expect(page.locator('#tour-direction')).to_contain_text('Roof cutaway (look only)')
+            s = state(page)
+            assert s['cutaway'] and s['level'] > 0
             if os.getenv('TOUR_EVIDENCE'):
                 page.screenshot(path=Path(os.environ['TOUR_EVIDENCE']) / f'{code}-landing.png')
         if i == 8:
