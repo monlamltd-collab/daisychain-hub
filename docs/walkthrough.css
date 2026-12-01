@@ -57,3 +57,6 @@ nav{top:108px;left:20px;right:20px;max-width:950px;z-index:1}header{z-index:1}.n
  #tour-player>:not(.tour-actions){grid-column:1}
  #tour-player .tour-actions{grid-column:2;grid-row:1/5;align-self:center;margin:0}
 }
+
+#plans-ref a[data-plan] img{cursor:crosshair}
+.plan-feedback:not(:empty){padding:4px 7px;border-radius:4px;background:#ffedbf;color:#382a18;font-weight:650}

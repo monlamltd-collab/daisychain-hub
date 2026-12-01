@@ -1,6 +1,6 @@
 /* Camera choreography only. The viewer owns geometry, collision and manual controls. */
 'use strict';
-window.createGuidedTour = function ({viewpoints, allowed, setPose, release, focusControl, options}) {
+window.createGuidedTour = function ({viewpoints, allowed, clearPlan, setPose, release, focusControl, options}) {
   const $ = id => document.getElementById(id);
   const picker = $('tour-select-dialog'), panel = $('tour-player'), toggle = $('tour-pause');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -101,6 +101,7 @@ window.createGuidedTour = function ({viewpoints, allowed, setPose, release, focu
     button.onclick = () => {
       if (scheme === current) { picker.close(); start(true); return; }
       const url = new URL(location.href);
+      clearPlan(url.searchParams);
       url.searchParams.set('ground', ground);
       url.searchParams.set('flat', flat);
       url.hash = 'guided-tour';
