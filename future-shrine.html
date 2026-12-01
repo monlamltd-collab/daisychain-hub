@@ -1,43 +1,11 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Daisychain · Future Shrine and Two-flat Walkthrough</title>
-<style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#20332e;color:#fff;font:14px system-ui,sans-serif}canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}button,summary{cursor:pointer}button{border:1px solid #ffffff55;background:#20352ff4;color:#fff;padding:9px 13px;border-radius:8px;font:600 13px system-ui;touch-action:none}button:hover,button:focus-visible,summary:focus-visible{outline:2px solid #f4c878;outline-offset:2px}header,nav,footer,.notes,.pad,.mobilehint{position:absolute}header{top:20px;left:20px;padding:13px 17px;background:#162720f2;border:1px solid #ebd6a64d;border-radius:12px;pointer-events:none}h1{margin:3px 0 2px;font:30px Georgia,serif}.kicker{font-size:10px;font-weight:700;color:#ffd693;letter-spacing:.15em;text-transform:uppercase}#zone{color:#e6e4d7;font-size:12px}nav{top:20px;right:20px;display:flex;flex-wrap:wrap;gap:6px}footer{bottom:18px;left:20px;background:#162720f2;padding:10px 13px;border-radius:8px;pointer-events:none}.notes{bottom:18px;right:20px;background:#162720fa;padding:10px 13px;border-radius:8px;max-width:min(420px,calc(100% - 40px));line-height:1.45}.notes p{margin:9px 0}.pad,.mobilehint{display:none}#fault{position:absolute;top:42%;left:10%;width:80%;text-align:center;background:#20352f;padding:20px}#fault[hidden]{display:none}
-@media (pointer:coarse),(max-width:650px){header{top:9px;left:9px;padding:9px 12px}h1{font-size:23px}nav{top:92px;left:9px;right:9px}nav button{padding:7px 9px}footer{display:none}.notes{bottom:12px;right:9px;font-size:12px;z-index:2}.pad{display:grid;grid-template-columns:repeat(3,48px);gap:4px;bottom:22px;left:9px}.pad button{height:45px;padding:0;font-size:20px;user-select:none}.pad button:first-child{grid-area:1/2}.pad button:nth-child(2){grid-area:2/1}.pad button:nth-child(3){grid-area:2/2}.pad button:nth-child(4){grid-area:2/3}.mobilehint{display:block;right:12px;bottom:66px;background:#162720ed;padding:7px;border-radius:6px;font-size:11px;pointer-events:none}}
-nav{top:108px;left:20px;right:20px;max-width:950px;z-index:1}header{z-index:1}.notes{z-index:2}button[aria-pressed=true]{background:#d9bd86;color:#172921}.diagram{position:absolute;inset:8% 6%;z-index:5;overflow:auto;background:#fbfaf4;color:#20352f;border:2px solid #927b50;border-radius:14px;padding:18px}.diagram[hidden]{display:none}.diagram #close{float:right}.diagram svg{width:100%;height:auto;min-width:600px}.diagram p{max-width:75ch}.diagram h2{margin-top:0}.legend{width:100%;font-size:11px;opacity:.9} @media(max-width:650px){nav{top:89px;left:9px;right:9px}nav button{font-size:11px;padding:5px 7px}.diagram{inset:5%;padding:10px}.mobilehint{display:none}header{max-width:calc(100% - 18px)}h1{font-size:20px}}
-#stair-status{width:fit-content;max-width:100%;padding:4px 7px;border-radius:4px;background:#4e311c;color:#fff2ca;opacity:1;font-weight:650} @media(pointer:fine) and (min-width:651px){#stair-status{position:fixed;left:20px;bottom:64px;max-width:calc(100vw - 40px)}}
-#connection-ref{max-width:840px;margin:auto;width:88%;height:fit-content;max-height:88%;inset:0;padding:18px}
-#connection-ref::backdrop{background:#18271fcc}#connection-ref svg{min-width:0;width:100%;max-width:610px;display:block;margin:auto}
-#connection-ref h2{margin:0 0 10px;font-size:1.35em}#connection-close{float:right;margin-left:8px}
-@media(max-width:650px){#connection-ref{padding:12px}#stair-status{font-size:10px}}
-#scheme{width:fit-content;max-width:100%;padding:4px 6px;border-radius:4px;background:#162720f2;opacity:1}
-#plans-ref{width:min(850px,92%);max-height:90%;inset:0;margin:auto}
-#plans-ref::backdrop{background:#18271fcc}.plan-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.plan-pair figure{margin:0}.plan-pair img{display:block;width:100%;max-height:50vh;object-fit:contain;background:#fffdf8;margin-bottom:6px}.plan-pair p{margin:6px 0}#plans-ref a{color:#174b40;text-decoration:underline;text-underline-offset:2px}#plans-ref a:focus-visible{outline:2px solid #704329;outline-offset:3px}#plans-close{float:right;margin-left:8px}
-@media(max-width:520px){.plan-pair{grid-template-columns:1fr}.plan-pair img{max-height:none}}
-#menu-sheet,#mobile-menu{display:none}
-#menu-sheet[open]{display:block}
-#menu-sheet::backdrop{background:#11251c80}
-@media (pointer:coarse),(max-width:650px){
- body{display:grid;height:100dvh;grid-template-rows:auto minmax(0,1fr) auto;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);background:#162720}
- header{position:static;grid-row:1;border:0;border-radius:0;padding:7px 12px;max-width:none;pointer-events:auto}
- header h1{display:none} #zone{font-size:12px;overflow-wrap:anywhere}
- #view{grid-row:2;min-height:0}body>nav,body>.notes,.mobilehint{display:none}
- .pad{position:static;grid-row:3;display:grid;grid-template-columns:repeat(4,44px) minmax(64px,auto);justify-content:center;gap:5px;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:#162720}
- .pad button:nth-child(n){grid-area:auto;height:44px}
- #mobile-menu{display:block;font-size:13px;padding:0 12px;background:#e8cf9a;color:#182b22}
- #menu-sheet{position:fixed;inset:auto 0 0;width:min(100%,560px);max-width:none;max-height:min(76dvh,680px);margin:0 auto;padding:0 14px calc(14px + env(safe-area-inset-bottom));border:1px solid #bda984;border-radius:18px 18px 0 0;background:#fbfaf4;color:#20352f;overflow:auto;overscroll-behavior:contain}
- .sheet-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:0;background:#fbfaf4;z-index:2;padding:9px 0;border-bottom:1px solid #d9dfd5}
- .sheet-heading h2{margin:0;font:23px Georgia,serif}
- #menu-sheet nav{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:10px 0}
- #menu-sheet button{min-height:44px;font-size:13px;touch-action:manipulation}
- #menu-sheet .legend{grid-column:1/-1;color:#fff}
- #menu-sheet .notes{position:static;max-width:none;background:#e7efe7;color:#20352f;padding:10px 12px;font-size:13px}
- #menu-sheet summary{min-height:34px;padding-block:6px}
- .diagram svg{min-width:0}
-}
-</style>
+<link rel="stylesheet" href="docs/walkthrough.css">
+<script src="docs/guided-tours.js"></script>
+<script src="src/scale-figures.js"></script>
 <canvas id="view" aria-label="Daisychain 3D walkthrough. Drag to look."></canvas>
 <header><div class="kicker">VINING HALL · CONCEPT ONLY</div><h1>Future shrine walkthrough</h1><div id="zone">Main hall</div><div id="stair-status" role="status" hidden></div></header>
-<nav aria-label="Options and viewpoints"><button id="reset">Shrine front</button><button id="throneview">Teaching throne</button><button id="angle">Shrine angle</button><button id="textiles">Bristol thangkas</button><button id="exitview">Front wall</button><button id="layout">Keep doors</button><button id="ground">Switch ground plan</button><button id="rear">Rear hall</button><button id="hallscale" hidden>Hall scale view</button><button id="people" aria-pressed="true" title="Illustrative people, not a capacity estimate" hidden>People for scale</button><button id="plans" aria-haspopup="dialog">Compare floor plans</button><button id="court">Courtyard</button><button id="social">Social / catering</button><button id="lobby">WC lobby</button><button id="wcview">Larger WC</button><button id="stairbase">Stair base</button><button id="landing">Standing landing</button><button id="cutaway">Roof cutaway</button><button id="connection">Connection diagram</button><button id="upper">Mezzanine flat</button><button id="side">Side-building flat</button><button id="mode">Swap flats</button><button id="partition">Partition</button><button id="extra">Window test</button><button id="section">Compare sections</button><div class="legend" id="scheme"></div><div class="legend" id="shrine-condition" style="padding:4px 6px;border-radius:4px;background:#272c25;color:#fbdfab;max-width:fit-content"></div></nav>
+<nav aria-label="Options and viewpoints"><button id="tour-select" aria-haspopup="dialog" hidden>Guided tours</button><button id="reset">Shrine front</button><button id="throneview">Teaching throne</button><button id="angle">Shrine angle</button><button id="textiles">Bristol thangkas</button><button id="exitview">Front wall</button><button id="layout">Keep doors</button><button id="ground">Switch ground plan</button><button id="rear">Rear hall</button><button id="hallscale" hidden>Hall scale view</button><button id="people" aria-pressed="true" title="Illustrative people, not a capacity estimate" hidden>People for scale</button><button id="plans" aria-haspopup="dialog">Compare floor plans</button><button id="court">Courtyard</button><button id="social">Social / catering</button><button id="lobby">WC lobby</button><button id="wcview">Larger WC</button><button id="stairbase">Stair base</button><button id="landing">Standing landing</button><button id="cutaway">Roof cutaway</button><button id="connection">Connection diagram</button><button id="upper">Mezzanine flat</button><button id="side">Side-building flat</button><button id="mode">Swap flats</button><button id="partition">Partition</button><button id="extra">Window test</button><button id="section">Compare sections</button><div class="legend" id="scheme"></div><div class="legend" id="shrine-condition" style="padding:4px 6px;border-radius:4px;background:#272c25;color:#fbdfab;max-width:fit-content"></div></nav>
 <footer>W A S D / ↑ ↓ to walk · drag to look · ← → to turn · R to reset</footer>
 <div class="pad" aria-label="Touch walk controls"><button data-walk="KeyA" aria-label="Step left">◀</button><button id="forward" data-walk="KeyW" aria-label="Walk forward">▲</button><button data-walk="KeyS" aria-label="Walk backward">▼</button><button data-walk="KeyD" aria-label="Step right">▶</button><button id="mobile-menu" aria-haspopup="dialog" aria-controls="menu-sheet">Menu</button></div>
 <dialog id="menu-sheet" aria-labelledby="menu-title"><div class="sheet-heading"><h2 id="menu-title">Walkthrough menu</h2><form method="dialog"><button>Done</button></form></div></dialog>
@@ -75,6 +43,15 @@ nav{top:108px;left:20px;right:20px;max-width:950px;z-index:1}header{z-index:1}.n
  </div>
  <h3>Upper and existing plans</h3>
  <ul><li><a href="docs/proposed-upper-a.svg">Upper A — Lama flat above side building, retreat on mezzanine (SVG)</a></li><li><a href="docs/proposed-upper-b.svg">Upper B — Lama flat on mezzanine, retreat above side building (SVG)</a></li><li><a href="docs/existing-ground.webp">Existing ground floor — 1746(L)10 Rev A (WebP)</a></li><li><a href="docs/existing-upper.webp">Existing upper floor — 1746(L)10 Rev A (WebP)</a></li></ul>
+</dialog>
+<section id="tour-player" aria-label="Guided tour controls" hidden>
+ <div id="tour-configuration"></div><div id="tour-condition"></div>
+ <strong id="tour-stop-name" role="status"></strong><div id="tour-direction"></div>
+ <div class="tour-actions"><button id="tour-pause">Pause</button><button id="tour-next">Next view</button><button id="tour-stop">Stop / manual</button></div>
+</section>
+<dialog id="tour-select-dialog" class="diagram" aria-labelledby="tour-picker-title">
+ <form method="dialog"><button>Close</button></form><h2 id="tour-picker-title">Guided walkthroughs</h2>
+ <p id="tour-picker-condition"></p><div id="tour-choices"></div>
 </dialog>
 <div id="fault" role="alert" hidden></div>
 <script src="src/scale-figures.js"></script>
@@ -460,10 +437,10 @@ const viewpoints={stairbase:{x:2.73,z:(elbow+back)/2,yaw:-Math.PI/2,pitch:-.15,u
  const initialView=S.get('view')==='rear'?'rear':hasFigures&&(!location.search||S.get('view')==='hallscale')?'hallscale':'reset';
  const spawn=id=>({...viewpoints[id],level:viewpoints[id].upper?UH:0});
  const standingEye=p=>p.eye??p.level+1.52;let player=spawn(initialView),eyeY=standingEye(player),frames=0,zone='';const keys=new Set(), touchWalk=new Map();let drag=null;
-function reset(id){player=spawn(id);eyeY=standingEye(player);door=0;keys.clear();touchWalk.clear();drag=null;}
+function reset(id){tour?.stop();player=spawn(id);eyeY=standingEye(player);door=0;keys.clear();touchWalk.clear();drag=null;}
 for(const id of Object.keys(viewpoints))$(id).onclick=()=>reset(id);
 const controls=['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'];
-window.addEventListener('keydown',e=>{if(sheet.open||link.open||$('plans-ref').open||!$('comparison').hidden||e.altKey||e.ctrlKey||e.metaKey)return;if(controls.includes(e.code)){keys.add(e.code);e.preventDefault();}if(e.code==='KeyR')reset('reset');});
+window.addEventListener('keydown',e=>{if(sheet.open||link.open||$('plans-ref').open||!$('comparison').hidden||$('tour-select-dialog').open||e.altKey||e.ctrlKey||e.metaKey)return;if(controls.includes(e.code)){tour?.stop();keys.add(e.code);e.preventDefault();}if(e.code==='KeyR')reset('reset');});
 window.addEventListener('keyup',e=>keys.delete(e.code));
 function release(){keys.clear();touchWalk.clear();drag=null;}
 menu.addEventListener('click',release);
@@ -472,10 +449,10 @@ menu.addEventListener('click',release);
  const plans=$('plans-ref');
  $('plans').addEventListener('click',()=>{release();plans.showModal();});
  plans.addEventListener('close',()=>focusControl('plans'));
-window.addEventListener('blur',release);document.addEventListener('visibilitychange',release);
+window.addEventListener('blur',()=>{release();tour?.pause();});document.addEventListener('visibilitychange',release);
 window.addEventListener('pointerup',e=>touchWalk.delete(e.pointerId));window.addEventListener('pointercancel',e=>touchWalk.delete(e.pointerId));
-for(const b of document.querySelectorAll('[data-walk]')){b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);touchWalk.set(e.pointerId,b.dataset.walk);};b.onlostpointercapture=e=>touchWalk.delete(e.pointerId);}
-canvas.onpointerdown=e=>{if(e.button!==0||drag)return;canvas.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,y:e.clientY};};
+for(const b of document.querySelectorAll('[data-walk]')){b.onpointerdown=e=>{e.preventDefault();tour?.stop();b.setPointerCapture(e.pointerId);touchWalk.set(e.pointerId,b.dataset.walk);};b.onlostpointercapture=e=>touchWalk.delete(e.pointerId);}
+canvas.onpointerdown=e=>{if(e.button!==0||drag)return;tour?.stop();canvas.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,y:e.clientY};};
 canvas.onpointermove=e=>{if(drag?.id!==e.pointerId)return;player.yaw-=(e.clientX-drag.x)*.005;player.pitch=Math.min(1.24,Math.max(-1.24,player.pitch-(e.clientY-drag.y)*.005));drag.x=e.clientX;drag.y=e.clientY;};
 canvas.onlostpointercapture=canvas.onpointercancel=canvas.onpointerup=e=>{if(drag?.id===e.pointerId)drag=null;};
  const count=geo.length/10;
@@ -483,8 +460,9 @@ canvas.onlostpointercapture=canvas.onpointercancel=canvas.onpointerup=e=>{if(dra
  const modelFirst=geo.length/10, figureVertices=modelFirst-count;const combined=new Float32Array(geo.length+model.length);combined.set(geo);combined.set(model,geo.length);const buff=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buff);gl.bufferData(gl.ARRAY_BUFFER,combined,gl.STATIC_DRAW);geo.length=0;
 for(const [name,len,offset] of [['p',3,0],['n',3,12],['c',3,24],['e',1,36]]){const h=gl.getAttribLocation(prog,name);gl.enableVertexAttribArray(h);gl.vertexAttribPointer(h,len,gl.FLOAT,false,40,offset);}
 const loc=Object.fromEntries(['eye','r','u','f','lens','shift','hinge','turn','alpha','roofCut'].map(n=>[n,gl.getUniformLocation(prog,n)]));gl.frontFace(gl.CCW);gl.enable(gl.DEPTH_TEST);gl.clearColor(.54,.68,.70,1);
+const tour=window.createGuidedTour?.({viewpoints,allowed,setPose:pose=>{const snap=pose.upper!==player.upper||pose.cutaway||player.cutaway;player={...pose,level:pose.upper?UH:0};if(snap)eyeY=standingEye(player);},release,focusControl,options:{openHall,lamaMezz,fullShrine,closed}});$('tour-select').hidden=!tour;
 let last=performance.now();
-function frame(now){const dt=Math.min((now-last)/1000,.05);last=now;updateDoor(dt);const k=c=>!plans.open&&(keys.has(c)||[...touchWalk.values()].includes(c));player.yaw+=1.55*dt*(Number(k('ArrowLeft'))-Number(k('ArrowRight')));
+function frame(now){const dt=Math.min((now-last)/1000,.05);const tourDt=Math.min((now-last)/1000,.15);last=now;updateDoor(dt);tour?.tick(tourDt,sheet.open||link.open||plans.open||!$('comparison').hidden);const k=c=>!plans.open&&(keys.has(c)||[...touchWalk.values()].includes(c));player.yaw+=1.55*dt*(Number(k('ArrowLeft'))-Number(k('ArrowRight')));
  // y-up: screen-right = forward × up. Reuse this basis for strafing.
  const s=Math.sin(player.yaw),c=Math.cos(player.yaw), rx=-c,rz=s, f=Number(k('KeyW')||k('ArrowUp'))-Number(k('KeyS')||k('ArrowDown')), r=Number(k('KeyD'))-Number(k('KeyA'));
  if(!player.cutaway&&!link.open&&(f||r)){const amount=dt*(player.upper===3?1.33:2.18)/(Math.hypot(f,r)||1),dx=(s*f+rx*r)*amount,dz=(c*f+rz*r)*amount,n=Math.ceil(Math.hypot(dx,dz)/.034)||1;for(let i=0;i<n;i++){
