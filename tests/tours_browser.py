@@ -32,6 +32,40 @@ def pose(page):
     return tuple(s[k] for k in ('x', 'z', 'yaw', 'pitch', 'upper'))
 
 
+def exterior(page):
+    for ground in (1, 2):
+        page.goto((ROOT / 'future-shrine.html').as_uri() + f'?ground={ground}&view=court')
+        ready(page)
+        entry = page.evaluate('''() => {
+          const {canWalk} = walkState();
+          return {
+            direct: [-.32, .055, .42].map(z => canWalk(7.775,z,0)),
+            main: Array.from({length: 41}, (_, i) => canWalk(6.35-i*.045,-1.39,0)),
+            street: canWalk(14.60,3.425,0),
+          };
+        }''')
+        assert entry['direct'] == [True, False, True], entry
+        assert all(entry['main']), entry
+        assert not entry['street'], entry
+        page.keyboard.down('KeyW')
+        page.wait_for_function('walkState().x < 4.95')
+        page.keyboard.up('KeyW')
+        page.keyboard.down('KeyS')
+        page.wait_for_function('walkState().x > 6.15')
+        page.keyboard.up('KeyS')
+    page.goto((ROOT / 'future-shrine.html').as_uri() + '?view=exterior')
+    ready(page)
+    expect(page.locator('#zone')).to_contain_text('look only')
+    start = pose(page)
+    page.keyboard.down('KeyW')
+    page.wait_for_timeout(400)
+    page.keyboard.up('KeyW')
+    assert start == pose(page)
+    if os.getenv('TOUR_EVIDENCE'):
+        page.screenshot(path=Path(os.environ['TOUR_EVIDENCE']) / 'exterior.png')
+    print('Both ground options: direct shrine threshold blocked; central threshold traversed both ways; street infilled; overview look only', flush=True)
+
+
 def progress(page, index):
     expect(page.locator('#tour-stop-name')).to_contain_text(f'{index} / 9', timeout=15000)
     return page.locator('#tour-stop-name').inner_text()
@@ -41,9 +75,9 @@ def full_tour(page, url):
     page.goto(url)
     ready(page)
     code = f"{'2' if state(page)['openHall'] else '1'}{'B' if state(page)['lamaMezz'] else 'A'}"
-    assert not state(page)['fullShrine']
+    assert state(page)['fullShrine']
     expect(page.locator('#tour-configuration')).to_contain_text(code)
-    expect(page.locator('#tour-condition')).to_contain_text('doors retained')
+    expect(page.locator('#tour-condition')).to_contain_text('alternative escape')
     progress(page, 1)
     page.evaluate('''() => {
       window.samples = [];
@@ -60,13 +94,13 @@ def full_tour(page, url):
     assert pose(page)[4] == start[4] == 0
     for i in range(2, 10):
         name = progress(page, i)
-        if i in [2, 3]:
+        if i == 2:
             assert 'Cut to' not in page.locator('#tour-direction').inner_text()
         if i == 3:
             samples = page.evaluate('samples')
-            assert all(s['clear'] and s['upper'] == 0 for s in samples)
-            crossing = [s for s in samples if abs(s['z']) < .5]
-            assert any(s['z'] > 0 for s in crossing) and any(s['z'] < 0 for s in crossing)
+            assert samples and all(s['clear'] and s['upper'] == 0 and s['z'] > 0 for s in samples)
+            expect(page.locator('#tour-direction')).to_contain_text('Cut to the courtyard')
+            assert state(page)['zone'] == 'Courtyard'
         if i == 7:
             expect(page.locator('#tour-direction')).to_contain_text('Roof cutaway (look only)')
             s = state(page)
@@ -80,7 +114,7 @@ def full_tour(page, url):
     if os.getenv('TOUR_EVIDENCE'):
         page.screenshot(path=Path(os.environ['TOUR_EVIDENCE']) / f'{code}-wing.png')
     expect(page.locator('#tour-player')).to_be_hidden(timeout=8000)
-    print(f'{code}: all nine named stops reached automatically; both same-level legs continuous', flush=True)
+    print(f'{code}: all nine stops reached automatically; continuous hall leg and explicit courtyard cut', flush=True)
 
 
 def mobile_tour(browser):
@@ -176,6 +210,7 @@ def main():
         expect(page.locator('#tour-player')).to_be_hidden()
         found = links(page)
         print('Four opt-in hub links; manual default preserved', flush=True)
+        exterior(page)
         if '--smoke' not in sys.argv:
             for url in found:
                 full_tour(page, url)

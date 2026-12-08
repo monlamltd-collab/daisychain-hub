@@ -19,7 +19,7 @@ window.createGuidedTour = function ({viewpoints, allowed, clearPlan, setPose, re
     ['reset', 'Shrine end', 'The Buddha end stays double height.'],
     ['rear', openHall ? 'Fixed rear service wall' : 'Flexi-space partition',
       openHall ? 'The open hall keeps its side windows; the WC lobby and stair have separate approaches.' : 'The movable partition lets the rear space host a parallel activity.'],
-    ['court', 'Courtyard', 'The hall-side doorway faces the side building.'],
+    ['court', 'Courtyard', 'Cut to the courtyard. The double entrance at the hall–wing junction is the proposed way in.'],
     ['social', 'Tea and catering', 'Cut to the side building: tea and seating beside a screened catering zone.'],
     ['lobby', 'WC approach', 'Cut to the separate WC approach. Clearances and accessibility are unverified.'],
     ['stairbase', 'Stair base', 'Cut to the stair foot. An independent exit route is unresolved.'],
@@ -38,11 +38,8 @@ window.createGuidedTour = function ({viewpoints, allowed, clearPlan, setPose, re
     }
     return true;
   };
-  // Only the hall and courtyard threshold are candidates for continuous travel.
-  // Follow the centre aisle before turning toward the doorway; a diagonal clips Ground 1 seating.
-  const courtApproach = {...viewpoints.court, z: viewpoints.rear.z, yaw: -Math.PI};
-  const courtArrival = {...viewpoints.court, yaw: -Math.PI};
-  const paths = [null, [viewpoints.reset, viewpoints.rear], [viewpoints.rear, courtApproach, courtArrival, viewpoints.court]];
+  // Keep the continuous hall leg; do not choreograph travel through the closed shrine threshold.
+  const paths = [null, [viewpoints.reset, viewpoints.rear]];
   const routes = paths.map(path => {
     if (!path || !path.slice(1).every((p, i) => sweep(path[i], p))) return null;
     return path.slice(1).map((p, i) => ({from: path[i], to: p, seconds: Math.max(distance(path[i], p) / 1.45, 1.45)}));
