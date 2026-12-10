@@ -39,7 +39,8 @@
     .gallery, .cards { display: grid; gap: .85rem; grid-template-columns: minmax(0, 1fr); margin-block-start: 1rem; }
     .gallery figure, .card { min-inline-size: 0; margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: .75rem; }
     .gallery figure { overflow: hidden; }
-    .gallery img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #e4e8df; color: var(--ink); }
+    .gallery img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: #e4e8df; color: var(--ink); }
+    #latest-briefing figure > a { display: block; }
     .plan-grid { display: grid; align-items: start; gap: .85rem; margin-block: .85rem 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); }
     .plan-grid figure { margin: 0; min-width: 0; border: 1px solid var(--line); border-radius: .75rem; background: var(--card); overflow: hidden; }
     .plan-grid a { display: block; }
@@ -67,6 +68,7 @@
     }
     @media (min-width: 62rem) {
       .gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .latest-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
   </style>
 </head>
@@ -82,43 +84,62 @@
 
   <main class="wrap" id="main">
     <section class="brief" id="latest-briefing" aria-labelledby="latest-briefing-title">
-      <h2 id="latest-briefing-title">Latest Etloe Road briefing</h2>
-      <p>See the latest ground-floor plan, the roof-off view and the simplified upstairs plan, alongside the case for and against moving.</p>
-      <p><a class="button" href="etloe-road-briefing.pdf">Read the illustrated briefing (PDF, 9 pages)</a></p>
-      <p class="note">For the latest layout, use the PDF. The interactive walkthrough below shows earlier options.</p>
+      <div class="kicker">December 2026 · Latest layout for discussion</div>
+      <h2 id="latest-briefing-title">Make the ground floor work first</h2>
+      <p>The latest study brings practice, tea and conversation onto the ground floor. From the iron street gate, cross the courtyard to the central double doors where the hall and side wing meet. Welcome and shoe storage sit clear of the way in.</p>
+      <p>The two proposed toilets are <strong>attached to the angled side-wing wall</strong>, with an indoor approach from the social room beside the kitchen work area. This replaces the detached shed-corner idea. The former internal toilet area becomes social space; the store and office wall lines up with the shrine wall, retaining the desk and proposed under-stair storage.</p>
+      <figure class="card"><a href="docs/december-ground.webp"><img style="width:100%;height:auto" src="docs/december-ground.webp" width="2180" height="1470" alt="Latest ground-floor drawing: shrine hall, straight stair and store, social room and kitchen, with the purple attached WC block and indoor blue approach."></a><figcaption>Latest ground floor · Enlarge the actual December drawing. The purple addition is indicative, not a surveyed fit. Check boundary clearance, drainage, wall openings and the step-free approach. WC+ is the larger proposed toilet; its clearances and door swing still need checking.</figcaption></figure>
+      <h3 style="margin-top:1.5rem">Later: a Lama flat and a separate retreat studio</h3>
+      <p>The latest upper study is not the older choice between putting the whole Lama flat above the wing or on the mezzanine. It gives the Lama rooms across both parts of the upstairs, joined by a <strong>private link</strong>, with a <strong>separate retreat studio</strong> over the wing. A shared landing leads to both independent flat doors. Floor levels, headroom, the raised passage roof, structure and escape still need checking.</p>
+      <figure class="card"><a href="docs/december-upper.webp"><img style="width:100%;height:auto" src="docs/december-upper.webp" width="1213" height="1042" alt="Latest upper-floor study showing the split Lama flat, its private link, a separate retreat studio above the wing and the common landing."></a><figcaption>Latest upper study · 1 Shared landing to both flat doors · 2 Private link within the Lama flat. Dashed purple marks show a possible roof lift. Enlarge without opening 3D.</figcaption></figure>
+      <p>If accommodation and storage can remain available at Somerville Road, finishing the upstairs need not be part of opening Etloe Road. Keeping both sites is an option to assess, not an assumption that we can afford the overlap.</p>
+      <h3 style="margin-top:1.5rem">How the building might look</h3>
+      <div class="gallery latest-gallery">
+        <figure><a href="docs/december-front.webp"><img src="docs/december-front.webp" width="1440" height="800" alt="Street impression from the December briefing with retained gable and possible later upper floor above the wing." loading="lazy"></a><figcaption>December briefing · Street impression. The toilet detail is an earlier shed-corner idea, not the latest attached footprint: use the ground-floor drawing above. The darker upper floor is a later idea, not needed to open. Parked cars are context, not reserved spaces.</figcaption></figure>
+        <figure><a href="docs/december-exterior.webp"><img src="docs/december-exterior.webp" width="1440" height="800" alt="Elevated exterior impression showing the courtyard, tapered upper wing and raised passage roof." loading="lazy"></a><figcaption>December briefing · Exterior massing impression. The toilet detail in these exterior views is not the latest attached footprint: use the ground-floor drawing above. Roof form, frontage changes and building close to neighbours need assessment and permission.</figcaption></figure>
+      </div>
+      <h3 style="margin-top:1.5rem">A shrine for practice, a room for tea</h3>
+      <div class="gallery latest-gallery">
+        <figure><a href="docs/december-shrine.webp"><img src="docs/december-shrine.webp" width="1600" height="1123" alt="December shrine impression with Bristol-style teaching throne, tall thangkas and red benches on both sides." loading="lazy"></a><figcaption>Shrine impression from the latest briefing. The tall Buddha end stays open; altering the former doors depends on alternative escape and approvals.</figcaption></figure>
+        <figure><a href="docs/december-social.webp"><img src="docs/december-social.webp" width="1600" height="1123" alt="Bright social room beside the kitchen with tables for tea and conversation." loading="lazy"></a><figcaption>Tea after practice · A social room beside the kitchen, not a room taken out of the shrine. Check circulation on a busy day.</figcaption></figure>
+        <figure><a href="docs/december-lama.webp"><img src="docs/december-lama.webp" width="1600" height="1154" alt="Illustrative Lama living space with thangkas and a small shrine." loading="lazy"></a><figcaption>Lama flat impression · Illustrative furnishings and finishes, not proof of the upstairs fit.</figcaption></figure>
+        <figure><a href="docs/december-retreat.webp"><img src="docs/december-retreat.webp" width="1280" height="720" alt="Illustrative separate retreat studio with a single bed." loading="lazy"></a><figcaption>Separate retreat studio · When the Lama visits, retreats would not be booked so attendants could use it. Confirm the beds needed at the same time.</figcaption></figure>
+      </div>
+      <p>About 46 m² is the briefing’s drawing-based shrine-room estimate, including altar and aisles but excluding the shared passage and rear rooms. It is not a seating capacity or a measured survey. Compare the ground-floor rooms we would use together, not Etloe’s ground floor against all three floors of Somerville Road.</p>
+      <p class="note">These are ideas for discussion, not permission or a commitment to buy or build. The public briefing is this page: the private source PDF is not offered for download. <a href="#costs">Costs and keeping both centres</a> · <a href="#feedback">Give feedback</a> · <a href="#earlier-studies">Earlier pictures and walkthrough options</a>.</p>
     </section>
-    <section aria-labelledby="gallery-title">
-      <h2 id="gallery-title">A first look</h2>
-      <p class="note">These images are for discussion. They don’t confirm a design, access arrangements or what could be built.</p>
+    <section class="brief" id="earlier-studies" aria-labelledby="gallery-title">
+      <h2 id="gallery-title">Earlier exterior and shrine studies</h2>
+      <p class="note">These earlier pictures remain here for comparison. They are not an exact record of the December layout; use the latest plans above for the attached toilets and split Lama flat.</p>
       <div class="gallery">
         <figure>
           <a href="exterior-front.webp?v=frontage-proposal" aria-label="Enlarge the proposed Etloe Road frontage">
             <img src="exterior-front.webp?v=frontage-proposal" width="1440" height="800" alt="Proposed street view with a continuous shrine-room front wall in place of the double doors" decoding="async">
           </a>
-          <figcaption>Proposed Etloe Road frontage · The shrine-room front doors are replaced by a wall. The entrance is through the courtyard, not the neighbouring arch.</figcaption>
+          <figcaption>Earlier frontage study · The shrine-room front doors are replaced by a wall. The entrance is through the courtyard, not the neighbouring arch.</figcaption>
         </figure>
         <figure>
           <a href="exterior-angle.webp?v=frontage-proposal" aria-label="Enlarge the proposed elevated courtyard view">
             <img src="exterior-angle.webp?v=frontage-proposal" width="1440" height="800" alt="Elevated view of the courtyard doors, tapered upper extension and raised roof over the passage linking the hall and side wing" decoding="async" loading="lazy">
           </a>
-          <figcaption>Proposed exterior from above · This impression predates the closure of the separate door directly into the shrine. The central double entrance, tapered extension and raised passage roof remain in the proposal.</figcaption>
+          <figcaption>Earlier exterior from above · This impression predates the closure of the separate door directly into the shrine. The central double entrance, tapered extension and raised passage roof remain in the proposal.</figcaption>
         </figure>
         <figure>
-          <img src="exterior-terrace.webp" alt="Illustration of how modest outdoor seating might look at the former soft play frontage" decoding="async" loading="lazy">
-          <figcaption>Frontage seating idea</figcaption>
+          <a href="exterior-terrace.webp"><img src="exterior-terrace.webp" alt="Earlier illustration of possible outdoor seating at the former soft play frontage" decoding="async" loading="lazy"></a>
+          <figcaption>Earlier frontage seating idea</figcaption>
         </figure>
         <figure>
-          <img src="shrine.webp" alt="Illustrative view of a possible shrine room at Vining Hall" decoding="async" loading="lazy">
-          <figcaption>Full shrine-wall study · Infilling the existing doors depends on a suitable alternative escape route and approvals.</figcaption>
+          <a href="shrine.webp"><img src="shrine.webp" alt="Earlier full shrine-wall illustration at Vining Hall" decoding="async" loading="lazy"></a>
+          <figcaption>Earlier full shrine-wall study · Infilling the existing doors depends on a suitable alternative escape route and approvals.</figcaption>
         </figure>
       </div>
       <div class="next">
-        <a class="button" href="future-shrine.html">Open the optional walkthrough</a> · <a href="future-shrine.html?view=exterior">See the 3D exterior</a>
+        <a class="button" href="future-shrine.html">Open the earlier-study walkthrough</a> · <a href="future-shrine.html?view=exterior">See the earlier 3D exterior</a>
         <p class="note">You don’t need the walkthrough to read the briefing or give feedback.</p>
       </div>
       <section class="brief" id="guided-tours" aria-labelledby="tours-title">
-        <h2 id="tours-title">Guided walkthroughs</h2>
-        <p>Choose a tour to start it. The tours show a concept, not a checked building design. They show the current exterior proposal: use the central double entrance from the courtyard, not the former direct shrine door. The street-facing shrine doors are also shown removed. Upstairs views are shown by cuts, not by walking the stairs.</p>
+        <h2 id="tours-title">Earlier study · four guided walkthroughs</h2>
+        <p>Choose a tour to start it. The tours show a concept, not a checked building design. They do not model the latest split Lama flat or the exact December ground-floor layout. In these earlier studies, use the central double entrance from the courtyard, not the former direct shrine door. The street-facing shrine doors are also shown removed. Upstairs views are shown by cuts, not by walking the stairs.</p>
         <div class="cards">
           <article class="card"><h3>Ground 1 · Flexi-space</h3><p><a href="future-shrine.html?ground=1&amp;flat=wing#guided-tour">Start 1A · Lama flat above wing</a></p><p><a href="future-shrine.html?ground=1&amp;flat=mezz#guided-tour">Start 1B · Lama flat on mezzanine</a></p></article>
           <article class="card"><h3>Ground 2 · Open hall</h3><p><a href="future-shrine.html?ground=2&amp;flat=wing#guided-tour">Start 2A · Lama flat above wing</a></p><p><a href="future-shrine.html?ground=2&amp;flat=mezz#guided-tour">Start 2B · Lama flat on mezzanine</a></p></article>
@@ -146,34 +167,34 @@
         <li><a href="https://www.burstoncook.co.uk/properties/11a-alexandra-park-redland-bristol-redland-bs6-6qb/">11A Alexandra Park, Redland</a> — too tucked away for a centre that welcomes newcomers.</li>
         <li><a href="https://www.hollismorgan.co.uk/property-details/34525403/bristol-city/bristol/redland-road-1">121 Redland Road</a> — it wouldn’t improve on our current shrine room.</li>
       </ul>
-      <p>At Vining Hall, the <a href="#shrine-seating">suggested seating layouts</a> give us about 35 places in the open hall, or about 40 when the flexi-space is opened up and its tables are moved aside.</p>
+      <p>The <a href="#shrine-seating">earlier seating studies</a> compare possible layouts; their counts are not capacity claims for the latest ground-floor plan.</p>
     </section>
 
     <section class="brief" id="floor-plans" aria-labelledby="floor-plans-title">
-      <h2 id="floor-plans-title">Floor plans: existing and proposed</h2>
-      <p>Compare Vining Hall as shown in the existing drawings with the layout we’re exploring. The existing drawings are reference only. Use the enlarge links on the proposed drawings for a bigger view, without opening the walkthrough.</p>
+      <h2 id="floor-plans-title">Reference drawings and earlier plan options</h2>
+      <p>Compare the existing drawings with the earlier walkthrough options. The latest December plans are at the top of this page. The existing drawings are reference only. Use the enlarge links on the proposed drawings for a bigger view, without opening the walkthrough.</p>
       <h3 style="margin-top:1rem">Existing Vining Hall</h3>
       <p>Extracts from 105 West Architects drawing 1746(L)10 Rev A, planning application 25/11096/F. The existing upper floor is a small mezzanine at the stair end; the rest of the hall is open below the roof. These are planning drawings, not a measured survey.</p>
       <div class="plan-grid">
         <figure><figcaption>Existing ground floor and site</figcaption><a href="docs/existing-ground.svg" aria-label="Enlarge existing ground floor plan"><img src="docs/existing-ground.svg" loading="lazy" alt="Existing drawing with scale-bar estimates: hall about 14.8 by 6.0 metres across its main body; tapered wing about 5.5 metres wide at the marked section."></a></figure>
         <figure><figcaption>Existing first floor / mezzanine</figcaption><a href="docs/existing-upper.svg" aria-label="Enlarge existing first floor plan"><img src="docs/existing-upper.svg" loading="lazy" alt="Existing drawing with a scale-bar estimate of about 4.0 by 5.0 metres for the mezzanine envelope within the walls, including the stair and partitions."></a></figure>
       </div>
-      <h3>Proposed layout for discussion</h3>
+      <h3>Earlier walkthrough layouts · not the latest plan</h3>
       <p id="plan-help" hidden>Click or tap a spot inside a proposed room to go there in 3D. Choose a named view to open the walkthrough without picking a spot.</p>
       <p id="plan-advice" role="status" hidden></p>
-      <p>There are two ways to lay out the rear of the hall, independent of which flat goes where upstairs. Both show the central courtyard entrance; the separate door into the shrine and the street-facing shrine doors are closed in the proposal. The latest model replaces the old internal WC fixtures with a social floor. The attached toilets are shown as an outline on plan and as look-only massing in the walkthrough: its approach, clearances, drainage and accessibility are not verified.</p>
+      <p>There are two ways to lay out the rear of the hall, independent of which flat goes where upstairs. Both show the central courtyard entrance; the separate door into the shrine and the street-facing shrine doors are closed in the proposal. The earlier-study model replaces the old internal WC fixtures with a social floor. The attached toilets are shown as an outline on plan and as look-only massing in the walkthrough: its approach, clearances, drainage and accessibility are not verified.</p>
       <div class="plan-grid">
         <figure><figcaption>Ground 1 · Flexi-space with a movable partition</figcaption><a href="future-shrine.html?ground=1&amp;view=rear" data-plan="ground-1" aria-label="Open Ground 1 rear hall in 3D"><img src="docs/proposed-ground.svg" loading="lazy" alt="A movable partition can separate the flexi-space at the stair end from the shrine hall."></a><p class="plan-key">Close it for a parallel activity, or open it for whole-hall use. <a href="docs/proposed-ground.svg">Enlarge Ground 1 plan</a><a href="future-shrine.html?ground=1&amp;view=rear">View Ground 1 rear hall in 3D</a></p></figure>
         <figure><figcaption>Ground 2 · Open hall with a fixed rear wall</figcaption><a href="future-shrine.html?ground=2&amp;view=rear" data-plan="ground-2" aria-label="Open Ground 2 rear hall in 3D"><img src="docs/proposed-ground-open.svg" loading="lazy" alt="The hall stays open. A fixed wall near the rear screens the enclosed shared stair, hall storage and a separate stair approach."></a><p class="plan-key">No movable partition. The hall keeps the first useful side windows, but there’s no separate room for simultaneous activities. <a href="docs/proposed-ground-open.svg">Enlarge Ground 2 plan</a><a href="future-shrine.html?ground=2&amp;view=rear">View Ground 2 rear hall in 3D</a></p></figure>
       </div>
       <p class="note">Ground plan key: 1 Shrine end · 2 Flexi-space (Ground 1) · 3 Shared stair · 4 Social floor · 5 Tea and seating · 6 Catering · 7 Pantry and storage · 8 Hall store · 9 Separate stair approach (Ground 2). The purple footprint shows the attached block. Dashed marks indicate proposed access from the wing, not checked door positions. <a href="future-shrine.html?view=wcview">See the proposed toilet block in 3D</a>.</p>
-      <h3 id="shrine-seating">How many can sit comfortably in the shrine room?</h3>
+      <h3 id="shrine-seating">Earlier seating estimates · not the December layout</h3>
       <ul>
         <li><strong>Ground 1 (1A and 1B), partition closed: about 20 people</strong> in the shrine room, with the flexi-space kept separate.</li>
         <li><strong>Ground 1 (1A and 1B), partition open: about 40 people</strong> when the flexi-space tables are moved out of the seating area.</li>
         <li><strong>Ground 2 (2A and 2B), open hall with fixed rear wall: about 35 people.</strong></li>
       </ul>
-      <p class="note">These are seating estimates, based on five cushion places per row, rows spaced about a metre centre to centre, and aisles on both sides. The upstairs choice does not change the count.</p>
+      <p class="note">These are estimates for the earlier layouts only, not an occupancy limit or a count for the latest plan, based on five cushion places per row, rows spaced about a metre centre to centre, and aisles on both sides. The upstairs choice does not change the count.</p>
       <div class="plan-grid">
         <figure><figcaption>Proposed upper floor · A: Lama flat above the wing</figcaption><a href="future-shrine.html?flat=wing&amp;view=side" data-plan="upper-a" aria-label="Open Upper A named view in 3D"><img src="docs/proposed-upper-a.svg" loading="lazy" alt="Lama flat over the side wing; retreat unit on the shorter mezzanine extension. Both connect to one common landing through separate doors."></a><p class="plan-key"><a href="docs/proposed-upper-a.svg">Enlarge Upper A plan</a><a href="future-shrine.html?flat=wing&amp;view=side">View the wing flat in 3D</a><a href="future-shrine.html?flat=wing&amp;view=upper">View the mezzanine flat in 3D</a></p></figure>
         <figure><figcaption>Proposed upper floor · B: Lama flat on the mezzanine</figcaption><a href="future-shrine.html?flat=mezz&amp;view=upper" data-plan="upper-b" aria-label="Open Upper B named view in 3D"><img src="docs/proposed-upper-b.svg" loading="lazy" alt="Retreat unit above the side wing; Lama flat on the longer mezzanine extension. Both connect to one common landing through separate doors."></a><p class="plan-key"><a href="docs/proposed-upper-b.svg">Enlarge Upper B plan</a><a href="future-shrine.html?flat=mezz&amp;view=side">View the wing flat in 3D</a><a href="future-shrine.html?flat=mezz&amp;view=upper">View the mezzanine flat in 3D</a></p></figure>
@@ -187,7 +208,7 @@
       <div class="cards">
         <article class="card">
           <h3>Practice and flexible use</h3>
-          <p>Compare a closable flexi-space for parallel activities with a permanently open hall and a screened rear stair and store. The main trade-off is an uninterrupted practice space versus the ability to run a separate activity during a teaching.</p>
+          <p>The earlier studies compare a closable flexi-space for parallel activities with a permanently open hall and a screened rear stair and store. The main trade-off is an uninterrupted practice space versus the ability to run a separate activity during a teaching.</p>
         </article>
         <article class="card">
           <h3>A room for tea and conversation after practice</h3>
@@ -198,8 +219,8 @@
           <p>Test a kitchen with a full-size catering range for teaching visits, keeping the hot work separate from the tea counter. Allow for pantry and utility space, dry storage (including for Ganesha Press), and a wider WC approach with properly planned wheelchair-accessible provision.</p>
         </article>
         <article class="card">
-          <h3>Two layouts for overnight accommodation</h3>
-          <p>In one layout, Lama Jampa’s self-contained flat would sit above the side building and a separate self-contained retreat unit would use the rear mezzanine. In the other, the two swap places. Both would test a shared enclosed stair with separate flat doors off a common landing, subject to checks on levels, fire safety and escape.</p>
+          <h3>The latest upstairs study</h3>
+          <p>The latest drawing gives Lama Jampa rooms across the mezzanine and wing, joined by a private link, plus a separate retreat studio over the wing. Both doors open from a common landing. This is different from the older A/B options in the walkthrough; levels, headroom, structure and escape remain unverified.</p>
           <p>When Lama Jampa visits, we wouldn’t book retreats, so the retreat unit could house attendants. We still need to confirm how many separate beds are needed at the same time for visiting teachers, family and attendants.</p>
         </article>
       </div>
@@ -216,7 +237,7 @@
     <section class="brief" id="costs" aria-labelledby="costs-title">
       <h2 id="costs-title">What might it cost?</h2>
       <p>The purchase price and the value of the current centre still need to be confirmed. We’d also need to allow for surveys, fees, building works, running costs and a contingency before judging affordability.</p>
-      <p>Given the current centre’s history and Lama Jampa’s fondness for it, we’d also like to explore whether it could be kept and rented to the sangha. That would depend on whether it could work in practice, what the sangha could afford, a valuation and the appropriate governance approvals. A mortgage for the purchase and works is also an option to investigate, subject to lender terms and affordability. We’re not recommending or committing to any of these options.</p>
+      <p>There are two questions: could we keep Somerville Road during the changeover, and would keeping both centres longer term support practice, teaching visits, retreats and storage? Compare the running costs, funding and volunteer time for each. Cost the work needed to open the ground floor separately from later upstairs work. Keeping both preserves useful space but does not remove the cost of the move or prove the overlap affordable. No purchase or building commitment has been made.</p>
     </section>
 
     <section class="brief feedback" id="feedback" aria-labelledby="feedback-title">
