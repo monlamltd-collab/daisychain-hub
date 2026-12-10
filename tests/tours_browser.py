@@ -200,6 +200,25 @@ def desktop_takeover(page):
     print('Desktop: paused and resumed during movement; keyboard took over; reload remained manual', flush=True)
 
 
+def corner_extension(page):
+    import xml.etree.ElementTree as ET
+    for ground, plan in [(1, 'proposed-ground.svg'), (2, 'proposed-ground-open.svg')]:
+        page.goto((ROOT / 'future-shrine.html').as_uri() + f'?ground={ground}&view=wcview')
+        ready(page)
+        trace = page.evaluate('walkState().exteriorWcTrace')
+        node = ET.parse(ROOT / 'docs' / plan).find('.//*[@id="corner-wc"]')
+        assert node is not None, 'Current plan must show the attached block'
+        assert node.attrib['points'] == ' '.join(','.join(map(str, q)) for q in trace['browser'])
+        assert trace['lookOnly'] and not trace['innerShapes']
+        assert page.evaluate("""() => {const s=walkState(), p=s.exteriorWcTrace.browser;
+            const [x,z]=[0,1].map(i=>p.reduce((n,q)=>n+q[i]/p.length,0));
+            return s.lookOnly && !s.canWalk((x-85)/20,(z-402)/20,0);}""")
+        expect(page.locator('#zone')).to_contain_text('look only')
+        if os.getenv('TOUR_EVIDENCE'):
+            page.screenshot(path=Path(os.environ['TOUR_EVIDENCE']) / f'corner-wc-{ground}.png')
+    print('Both ground plans match the non-walkable WC model footprint', flush=True)
+
+
 def main():
     with sync_playwright() as p, launch(p) as browser:
         ctx = browser.new_context(offline=True, viewport={'width': 1280, 'height': 800})
@@ -210,6 +229,9 @@ def main():
         expect(page.locator('#tour-player')).to_be_hidden()
         found = links(page)
         print('Four opt-in hub links; manual default preserved', flush=True)
+        corner_extension(page)
+        if "--corner" in sys.argv:
+            return
         exterior(page)
         if '--smoke' not in sys.argv:
             for url in found:

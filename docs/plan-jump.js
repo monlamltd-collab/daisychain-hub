@@ -1,21 +1,22 @@
 /* Proposed drawings use the same half-size trace as the walkthrough. */
 'use strict';
 const planJump = (() => {
-  const art = { x: 64, z: 147, width: 350, height: 414 };
+  const artFor = plan => plan?.startsWith("ground-")
+    ? {x:64,z:64,width:350,height:497} : {x:64,z:147,width:350,height:414};
   const layouts = new Map([
     ['ground-1', ['ground', '1', 'rear']], ['ground-2', ['ground', '2', 'rear']],
     ['upper-a', ['flat', 'wing', 'side']], ['upper-b', ['flat', 'mezz', 'upper']]
   ]);
   const keys = ['plan', 'px', 'pz'];
   const clear = params => keys.forEach(key => params.delete(key));
-  const inArt = (x, z) => Number.isFinite(x) && Number.isFinite(z) &&
+  const inArt = (x,z,art) => Number.isFinite(x) && Number.isFinite(z) &&
     x >= art.x && x <= art.x + art.width && z >= art.z && z <= art.z + art.height;
   function read(params) {
     if (!keys.some(key => params.has(key))) return null;
     const plan = params.get('plan');
     const number = key => /^-?\d+(\.\d+)?$/.test(params.get(key) ?? '') ? Number(params.get(key)) : NaN;
     const x = number('px'), z = number('pz');
-    return layouts.has(plan) && keys.every(key => params.getAll(key).length === 1) && inArt(x,z)
+    return layouts.has(plan) && keys.every(key => params.getAll(key).length === 1) && inArt(x,z,artFor(plan))
       ? { plan, x, z } : { error: 'This plan location is invalid. Choose another spot or use a named view.' };
   }
   function bind(root, activate, advise) {
@@ -24,12 +25,12 @@ const planJump = (() => {
       link.addEventListener('click', event => {
         // Enter, assistive activation and modified clicks keep the named link.
         if (!event.detail || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.target !== image) return;
-        const rect = image.getBoundingClientRect();
+        const rect = image.getBoundingClientRect(), art = artFor(link.dataset.plan);
         const scale = Math.min(rect.width / art.width, rect.height / art.height);
         const x = art.x + (event.clientX - rect.left - (rect.width - art.width * scale) / 2) / scale;
         const z = art.z + (event.clientY - rect.top - (rect.height - art.height * scale) / 2) / scale;
         event.preventDefault();
-        if (!inArt(x,z)) return advise('Click or tap on the drawing itself.');
+        if (!inArt(x,z,art)) return advise('Click or tap on the drawing itself.');
         const url = new URL(link.href);
         url.searchParams.set('plan', link.dataset.plan);
         url.searchParams.set('px', x.toFixed(3));
