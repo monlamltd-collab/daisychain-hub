@@ -35,7 +35,7 @@ def main():
                     target = image.locator('..').get_attribute('href')
                     response = context.request.get(base + '/' + target)
                     assert response.status == 200
-                    assert response.body() == (ROOT / target).read_bytes()
+                    assert response.body() == (ROOT / urlsplit(target).path).read_bytes()
                 assert context.request.get(base + '/etloe-road-briefing.pdf').status == 404
                 count = page.locator('img').count()
                 page.screenshot(path=str(EVIDENCE / f'hub-{width}.png'), full_page=True)

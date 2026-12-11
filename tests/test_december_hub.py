@@ -38,7 +38,7 @@ class DecemberHubTests(unittest.TestCase):
         images = re.findall(r'<img[^>]+src="(docs/december-[^"]+)"[^>]+width="(\d+)" height="(\d+)"', html)
         self.assertEqual(len(images), 8)
         for path, width, height in images:
-            with Image.open(ROOT / path) as image:
+            with Image.open(ROOT / path.split("?", 1)[0]) as image:
                 self.assertEqual(image.size, (int(width), int(height)))
                 image.verify()
 
