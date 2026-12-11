@@ -39,8 +39,8 @@ def main():
                 assert context.request.get(base + '/etloe-road-briefing.pdf').status == 404
                 count = page.locator('img').count()
                 page.screenshot(path=str(EVIDENCE / f'hub-{width}.png'), full_page=True)
-                page.locator('#latest-briefing a[href="docs/december-ground.webp"] img').click()
-                page.wait_for_url('**/docs/december-ground.webp')
+                page.locator('#latest-briefing a[href^="docs/december-ground.webp"] img').click()
+                page.wait_for_url('**/docs/december-ground.webp?*')
                 page.go_back()
                 page.locator('#latest-briefing a[href="docs/december-upper.webp"] img').click()
                 page.wait_for_url('**/docs/december-upper.webp')

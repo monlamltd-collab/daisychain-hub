@@ -14,6 +14,12 @@ class DecemberHubTests(unittest.TestCase):
         self.assertNotIn('data-plan=', latest)
         self.assertIn('attached', latest)
         self.assertIn('private link', latest)
+        for asset in ('ground', 'front', 'exterior'):
+            target = f'docs/december-{asset}.webp?v=sketch-corner-3'
+            self.assertIn(f'href="{target}"', latest)
+            self.assertIn(f'src="{target}"', latest)
+        self.assertNotIn('actual December drawing', latest)
+        self.assertIn('sketch-led', latest)
         self.assertIn('separate retreat studio', latest)
         self.assertLess(html.index('docs/december-ground.webp'), html.index('id="guided-tours"'))
 
