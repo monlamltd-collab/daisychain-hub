@@ -49,7 +49,7 @@ def main():
                 page.locator('[data-close]').click()
                 page.wait_for_selector('dialog .stage img', state='detached')
             if width == 390:
-                assert page.locator('td[data-label]').count() == 26
+                assert page.locator('td[data-label]').count() == 24
             assert local_target(page.locator('a[href$=".pdf"]').evaluate('a=>a.href')).is_file()
             links = page.locator('a').evaluate_all('(a) => a.map(x=>x.href)')
             page.evaluate('window.scrollTo(0,0)')
