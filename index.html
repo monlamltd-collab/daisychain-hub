@@ -1,234 +1,151 @@
 <!doctype html>
-<html lang="en-GB">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#f5f2ea">
-  <title>Vining Hall · Sangha member briefing</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --paper: #f5f2ea;
-      --card: #fffdf8;
-      --ink: #222b25;
-      --muted: #4e5950;
-      --green: #235345;
-      --line: #d6dbd0;
-      --accent: #7c4729;
-      --mist: #e7efe7;
-      font: 100%/1.6 system-ui, sans-serif;
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    body { margin: 0; background: var(--paper); color: var(--ink); }
-    .wrap { inline-size: min(100% - 2rem, 72rem); margin-inline: auto; }
-    a { color: var(--green); text-underline-offset: .2em; }
-    a:hover { text-decoration-thickness: .14em; }
-    :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
-    .skip { position: absolute; inset: .75rem auto auto 1rem; transform: translateY(-200%); z-index: 1; background: var(--card); padding: .65rem 1rem; }
-    .skip:focus { transform: none; }
-    header { padding: clamp(1.5rem, 4vw, 3.5rem) 0 1.5rem; border-top: .35rem solid var(--green); }
-    .kicker { color: var(--accent); font-size: .77rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
-    h1, h2 { font-family: Georgia, serif; font-weight: 500; line-height: 1.13; margin: 0; }
-    h1 { font-size: clamp(2.75rem, 8vw, 5rem); }
-    h2 { font-size: clamp(1.8rem, 4.5vw, 2.6rem); }
-    h3 { font-size: 1.1rem; line-height: 1.3; margin: 0; }
-    p { margin: .7rem 0 0; }
-    .lede { max-inline-size: 66ch; font-size: clamp(1rem, 2.4vw, 1.2rem); }
-    .note { color: var(--muted); }
-    .gallery, .cards { display: grid; gap: .85rem; grid-template-columns: minmax(0, 1fr); margin-block-start: 1rem; }
-    .gallery figure, .card { min-inline-size: 0; margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: .75rem; }
-    .gallery figure { overflow: hidden; }
-    .gallery img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #e4e8df; color: var(--ink); }
-    .plan-grid { display: grid; align-items: start; gap: .85rem; margin-block: .85rem 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); }
-    .plan-grid figure { margin: 0; min-width: 0; border: 1px solid var(--line); border-radius: .75rem; background: var(--card); overflow: hidden; }
-    .plan-grid a { display: block; }
-    .plan-grid a:focus-visible { outline-offset: -4px; }
-    .plan-grid [data-plan] img { cursor: crosshair; }
-    .plan-grid img { display: block; width: 100%; height: auto; }
-    .plan-key { padding: 0 .85rem .65rem; font-size: .9rem; }
-    figcaption { padding: .65rem .85rem; font-size: .9rem; font-weight: 650; }
-    .next { margin-top: .85rem; display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1rem; }
-    .next p { margin: 0; font-size: .9rem; }
-    .button { display: inline-flex; align-items: center; min-height: 44px; padding: .4rem .85rem; border: 1px solid var(--green); border-radius: .45rem; font-weight: 650; }
-    .button:hover { background: var(--mist); }
-    nav ul { display: flex; flex-wrap: wrap; gap: 0 1.1rem; padding: 0; margin: 1.25rem 0 0; list-style: none; }
-    nav a { display: inline-flex; align-items: center; min-height: 44px; }
-    main { padding-block-end: 2.5rem; }
-    .brief { margin-block-start: clamp(1.7rem, 5vw, 3.5rem); padding-top: 1.35rem; border-top: 1px solid var(--line); }
-    .brief > p { max-inline-size: 74ch; }
-    .card { padding: 1rem; }
-    li + li { margin-block-start: .4rem; }
-    nav li + li { margin: 0; }
-    ol, ul { padding-inline-start: 1.35rem; }
-    .feedback { background: var(--mist); padding: clamp(1rem, 4vw, 2rem); border: 1px solid var(--line); border-radius: .75rem; }
-    @media (min-width: 36rem) {
-      .gallery, .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (min-width: 62rem) {
-      .gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    }
-  </style>
-</head>
-<body>
-  <a class="skip" href="#main">Skip to the briefing</a>
-  <header>
-    <div class="wrap">
-      <div class="kicker">Sangha member briefing · For discussion</div>
-      <h1>Could Vining Hall work for us?</h1>
-      <p class="lede">We’re exploring the former nursery on Etloe Road as a possible home for practice as the sangha grows. This is an option to look at together, not a recommendation or a commitment.</p>
-    </div>
-  </header>
-
-  <main class="wrap" id="main">
-    <section aria-labelledby="gallery-title">
-      <h2 id="gallery-title">A first look</h2>
-      <p class="note">These images are for discussion. They don’t confirm a design, access arrangements or what could be built.</p>
-      <div class="gallery">
-        <figure>
-          <a href="exterior-front.webp?v=frontage-proposal" aria-label="Enlarge the proposed Etloe Road frontage">
-            <img src="exterior-front.webp?v=frontage-proposal" width="1440" height="800" alt="Proposed street view with a continuous shrine-room front wall in place of the double doors" decoding="async">
-          </a>
-          <figcaption>Proposed Etloe Road frontage · The shrine-room front doors are replaced by a wall. The entrance is through the courtyard, not the neighbouring arch.</figcaption>
-        </figure>
-        <figure>
-          <a href="exterior-angle.webp?v=frontage-proposal" aria-label="Enlarge the proposed elevated courtyard view">
-            <img src="exterior-angle.webp?v=frontage-proposal" width="1440" height="800" alt="Elevated view of the courtyard doors, tapered upper extension and raised roof over the passage linking the hall and side wing" decoding="async" loading="lazy">
-          </a>
-          <figcaption>Proposed exterior from above · This impression predates the closure of the separate door directly into the shrine. The central double entrance, tapered extension and raised passage roof remain in the proposal.</figcaption>
-        </figure>
-        <figure>
-          <img src="exterior-terrace.webp" alt="Illustration of how modest outdoor seating might look at the former soft play frontage" decoding="async" loading="lazy">
-          <figcaption>Frontage seating idea</figcaption>
-        </figure>
-        <figure>
-          <img src="shrine.webp" alt="Illustrative view of a possible shrine room at Vining Hall" decoding="async" loading="lazy">
-          <figcaption>Full shrine-wall study · Infilling the existing doors depends on a suitable alternative escape route and approvals.</figcaption>
-        </figure>
-      </div>
-      <div class="next">
-        <a class="button" href="future-shrine.html">Open the optional walkthrough</a> · <a href="future-shrine.html?view=exterior">See the 3D exterior</a>
-        <p class="note">You don’t need the walkthrough to read the briefing or give feedback.</p>
-      </div>
-      <section class="brief" id="guided-tours" aria-labelledby="tours-title">
-        <h2 id="tours-title">Guided walkthroughs</h2>
-        <p>Choose a tour to start it. The tours show a concept, not a checked building design. They show the current exterior proposal: use the central double entrance from the courtyard, not the former direct shrine door. The street-facing shrine doors are also shown removed. Upstairs views are shown by cuts, not by walking the stairs.</p>
-        <div class="cards">
-          <article class="card"><h3>Ground 1 · Flexi-space</h3><p><a href="future-shrine.html?ground=1&amp;flat=wing#guided-tour">Start 1A · Lama flat above wing</a></p><p><a href="future-shrine.html?ground=1&amp;flat=mezz#guided-tour">Start 1B · Lama flat on mezzanine</a></p></article>
-          <article class="card"><h3>Ground 2 · Open hall</h3><p><a href="future-shrine.html?ground=2&amp;flat=wing#guided-tour">Start 2A · Lama flat above wing</a></p><p><a href="future-shrine.html?ground=2&amp;flat=mezz#guided-tour">Start 2B · Lama flat on mezzanine</a></p></article>
-        </div>
-      </section>
-      <nav aria-label="In this briefing">
-        <ul>
-          <li><a href="#why">Why look?</a></li>
-          <li><a href="#floor-plans">Floor plans</a></li>
-          <li><a href="#spaces">Space and facilities</a></li>
-          <li><a href="#location">Location and access</a></li>
-          <li><a href="#costs">Costs and options</a></li>
-          <li><a href="#feedback">Give feedback</a></li>
-        </ul>
-      </nav>
-    </section>
-
-    <section class="brief" id="why" aria-labelledby="why-title">
-      <h2 id="why-title">Why look at another space?</h2>
-      <p>We started looking a few years ago for two things: a larger, better shrine room for practice, and a larger, more comfortable place to sit and talk over tea and biscuits after puja or newcomers’ sessions. We’ve considered at least seven locations, including the hall opposite our current centre. Most haven’t offered enough scope for a better shrine room.</p>
-      <h3>Some places we’ve considered</h3>
-      <ul>
-        <li><a href="https://www.rightmove.co.uk/properties/94564062">Westfield Park, Redland</a> — we couldn’t create a shrine room large enough for our needs.</li>
-        <li><a href="https://www.hollismorgan.co.uk/property-details/35067157/bristol-city/bristol/32-6">The Old Police Station, Jacobs Wells Road</a> — we had concerns about whether the area would be a good fit for the centre.</li>
-        <li><a href="https://www.burstoncook.co.uk/properties/11a-alexandra-park-redland-bristol-redland-bs6-6qb/">11A Alexandra Park, Redland</a> — too tucked away for a centre that welcomes newcomers.</li>
-        <li><a href="https://www.hollismorgan.co.uk/property-details/34525403/bristol-city/bristol/redland-road-1">121 Redland Road</a> — it wouldn’t improve on our current shrine room.</li>
-      </ul>
-      <p>At Vining Hall, the <a href="#shrine-seating">suggested seating layouts</a> give us about 35 places in the open hall, or about 40 when the flexi-space is opened up and its tables are moved aside.</p>
-    </section>
-
-    <section class="brief" id="floor-plans" aria-labelledby="floor-plans-title">
-      <h2 id="floor-plans-title">Floor plans: existing and proposed</h2>
-      <p>Compare Vining Hall as shown in the existing drawings with the layout we’re exploring. The existing drawings are reference only. Use the enlarge links on the proposed drawings for a bigger view, without opening the walkthrough.</p>
-      <h3 style="margin-top:1rem">Existing Vining Hall</h3>
-      <p>Extracts from 105 West Architects drawing 1746(L)10 Rev A, planning application 25/11096/F. The existing upper floor is a small mezzanine at the stair end; the rest of the hall is open below the roof. These are planning drawings, not a measured survey.</p>
-      <div class="plan-grid">
-        <figure><figcaption>Existing ground floor and site</figcaption><a href="docs/existing-ground.svg" aria-label="Enlarge existing ground floor plan"><img src="docs/existing-ground.svg" loading="lazy" alt="Existing drawing with scale-bar estimates: hall about 14.8 by 6.0 metres across its main body; tapered wing about 5.5 metres wide at the marked section."></a></figure>
-        <figure><figcaption>Existing first floor / mezzanine</figcaption><a href="docs/existing-upper.svg" aria-label="Enlarge existing first floor plan"><img src="docs/existing-upper.svg" loading="lazy" alt="Existing drawing with a scale-bar estimate of about 4.0 by 5.0 metres for the mezzanine envelope within the walls, including the stair and partitions."></a></figure>
-      </div>
-      <h3>Proposed layout for discussion</h3>
-      <p id="plan-help" hidden>Click or tap a spot inside a proposed room to go there in 3D. Choose a named view to open the walkthrough without picking a spot.</p>
-      <p id="plan-advice" role="status" hidden></p>
-      <p>There are two ways to lay out the rear of the hall, independent of which flat goes where upstairs. Both show the central courtyard entrance; the separate door into the shrine and the street-facing shrine doors are closed in the proposal. The latest model replaces the old internal WC fixtures with a social floor. The attached toilets are shown as an outline on plan and as look-only massing in the walkthrough: its approach, clearances, drainage and accessibility are not verified.</p>
-      <div class="plan-grid">
-        <figure><figcaption>Ground 1 · Flexi-space with a movable partition</figcaption><a href="future-shrine.html?ground=1&amp;view=rear" data-plan="ground-1" aria-label="Open Ground 1 rear hall in 3D"><img src="docs/proposed-ground.svg" loading="lazy" alt="A movable partition can separate the flexi-space at the stair end from the shrine hall."></a><p class="plan-key">Close it for a parallel activity, or open it for whole-hall use. <a href="docs/proposed-ground.svg">Enlarge Ground 1 plan</a><a href="future-shrine.html?ground=1&amp;view=rear">View Ground 1 rear hall in 3D</a></p></figure>
-        <figure><figcaption>Ground 2 · Open hall with a fixed rear wall</figcaption><a href="future-shrine.html?ground=2&amp;view=rear" data-plan="ground-2" aria-label="Open Ground 2 rear hall in 3D"><img src="docs/proposed-ground-open.svg" loading="lazy" alt="The hall stays open. A fixed wall near the rear screens the enclosed shared stair, hall storage and a separate stair approach."></a><p class="plan-key">No movable partition. The hall keeps the first useful side windows, but there’s no separate room for simultaneous activities. <a href="docs/proposed-ground-open.svg">Enlarge Ground 2 plan</a><a href="future-shrine.html?ground=2&amp;view=rear">View Ground 2 rear hall in 3D</a></p></figure>
-      </div>
-      <p class="note">Ground plan key: 1 Shrine end · 2 Flexi-space (Ground 1) · 3 Shared stair · 4 Social floor · 5 Tea and seating · 6 Catering · 7 Pantry and storage · 8 Hall store · 9 Separate stair approach (Ground 2). The purple footprint shows the attached block. Dashed marks indicate proposed access from the wing, not checked door positions. <a href="future-shrine.html?view=wcview">See the proposed toilet block in 3D</a>.</p>
-      <h3 id="shrine-seating">How many can sit comfortably in the shrine room?</h3>
-      <ul>
-        <li><strong>Ground 1 (1A and 1B), partition closed: about 20 people</strong> in the shrine room, with the flexi-space kept separate.</li>
-        <li><strong>Ground 1 (1A and 1B), partition open: about 40 people</strong> when the flexi-space tables are moved out of the seating area.</li>
-        <li><strong>Ground 2 (2A and 2B), open hall with fixed rear wall: about 35 people.</strong></li>
-      </ul>
-      <p class="note">These are seating estimates, based on five cushion places per row, rows spaced about a metre centre to centre, and aisles on both sides. The upstairs choice does not change the count.</p>
-      <div class="plan-grid">
-        <figure><figcaption>Proposed upper floor · A: Lama flat above the wing</figcaption><a href="future-shrine.html?flat=wing&amp;view=side" data-plan="upper-a" aria-label="Open Upper A named view in 3D"><img src="docs/proposed-upper-a.svg" loading="lazy" alt="Lama flat over the side wing; retreat unit on the shorter mezzanine extension. Both connect to one common landing through separate doors."></a><p class="plan-key"><a href="docs/proposed-upper-a.svg">Enlarge Upper A plan</a><a href="future-shrine.html?flat=wing&amp;view=side">View the wing flat in 3D</a><a href="future-shrine.html?flat=wing&amp;view=upper">View the mezzanine flat in 3D</a></p></figure>
-        <figure><figcaption>Proposed upper floor · B: Lama flat on the mezzanine</figcaption><a href="future-shrine.html?flat=mezz&amp;view=upper" data-plan="upper-b" aria-label="Open Upper B named view in 3D"><img src="docs/proposed-upper-b.svg" loading="lazy" alt="Retreat unit above the side wing; Lama flat on the longer mezzanine extension. Both connect to one common landing through separate doors."></a><p class="plan-key"><a href="docs/proposed-upper-b.svg">Enlarge Upper B plan</a><a href="future-shrine.html?flat=mezz&amp;view=side">View the wing flat in 3D</a><a href="future-shrine.html?flat=mezz&amp;view=upper">View the mezzanine flat in 3D</a></p></figure>
-      </div>
-      <p class="note">On either upper plan: 1 Common landing · 2 Separate door to the new floor over the wing · 3 Separate door to the extended mezzanine. Colours show the two units, not verified usable floor area.</p>
-    </section>
-
-    <section class="brief" id="spaces" aria-labelledby="spaces-title">
-      <h2 id="spaces-title">How the spaces might work</h2>
-      <p>The hall is the attraction, but the building doesn’t come with overnight accommodation, a retreat flat, a teaching-visit catering kitchen or an obvious replacement for our storage. We would need to create these rather than assume they fit.</p>
-      <div class="cards">
-        <article class="card">
-          <h3>Practice and flexible use</h3>
-          <p>Compare a closable flexi-space for parallel activities with a permanently open hall and a screened rear stair and store. The main trade-off is an uninterrupted practice space versus the ability to run a separate activity during a teaching.</p>
-        </article>
-        <article class="card">
-          <h3>A room for tea and conversation after practice</h3>
-          <p>Use the side building next to the kitchen for a comfortable spot to sit and talk over tea after practice. A room facing the courtyard could benefit from daylight and give people somewhere to go after practice without taking space out of the shrine hall.</p>
-        </article>
-        <article class="card">
-          <h3>Catering, storage and toilets</h3>
-          <p>Test a kitchen with a full-size catering range for teaching visits, keeping the hot work separate from the tea counter. Allow for pantry and utility space, dry storage (including for Ganesha Press), and a wider WC approach with properly planned wheelchair-accessible provision.</p>
-        </article>
-        <article class="card">
-          <h3>Two layouts for overnight accommodation</h3>
-          <p>In one layout, Lama Jampa’s self-contained flat would sit above the side building and a separate self-contained retreat unit would use the rear mezzanine. In the other, the two swap places. Both would test a shared enclosed stair with separate flat doors off a common landing, subject to checks on levels, fire safety and escape.</p>
-          <p>When Lama Jampa visits, we wouldn’t book retreats, so the retreat unit could house attendants. We still need to confirm how many separate beds are needed at the same time for visiting teachers, family and attendants.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="brief" id="location" aria-labelledby="location-title">
-      <h2 id="location-title">Location, access and outdoor space</h2>
-      <p>Vining Hall has no private garden, and we’d lose the current centre’s proximity to St Andrew’s Park. We could test a few modest tables and chairs on the former soft play frontage, as long as access stays clear. That wouldn’t replace a garden or a nearby park.</p>
-      <p>At neighbouring St Christopher’s, proposals show a public pedestrian route through the Gothic arch. The arch is not our entrance. The proposals also include woodland and biodiversity measures, with some areas proposed for public use, not the whole site. Public access and the proposed route are not secured, so we can’t count on either.</p>
-      <p><a href="https://stchristophersredevelopment.co.uk/revised-proposal/">See the developer’s St Christopher’s proposals</a>.</p>
-      <p>What we’ve heard about parking is anecdotal. We need people’s experience of weekday and weekend parking, as well as how they’d get here on foot, by bike, by public transport or by car, including drop-off and step-free access.</p>
-    </section>
-
-    <section class="brief" id="costs" aria-labelledby="costs-title">
-      <h2 id="costs-title">What might it cost?</h2>
-      <p>The purchase price and the value of the current centre still need to be confirmed. We’d also need to allow for surveys, fees, building works, running costs and a contingency before judging affordability.</p>
-      <p>Given the current centre’s history and Lama Jampa’s fondness for it, we’d also like to explore whether it could be kept and rented to the sangha. That would depend on whether it could work in practice, what the sangha could afford, a valuation and the appropriate governance approvals. A mortgage for the purchase and works is also an option to investigate, subject to lender terms and affordability. We’re not recommending or committing to any of these options.</p>
-    </section>
-
-    <section class="brief feedback" id="feedback" aria-labelledby="feedback-title">
-      <h2 id="feedback-title">What would make this work for you?</h2>
-      <p>Please reply through your usual sangha channels. It would help to hear about:</p>
-      <ul>
-        <li><strong>Travel and access:</strong> How would you get to Etloe Road? What would make access easier? If you know the area, what have you found about parking on weekdays compared with weekends?</li>
-        <li><strong>Location:</strong> What would you gain or miss compared with the current centre?</li>
-        <li><strong>Facilities:</strong> What would you need for regular practice, larger teachings, children’s activities or a cup of tea afterwards? What’s missing?</li>
-      </ul>
-    </section>
-  </main>
-  <script src="docs/plan-jump.js"></script>
-  <script>
-    if (typeof planJump !== 'undefined') {
-      document.getElementById('plan-help').hidden = false;
-      planJump.bind(document, url => location.assign(url), message => { const advice = document.getElementById('plan-advice'); advice.hidden = false; advice.textContent = message; });
-    }
-  </script>
-</body>
-</html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Could Vining Hall work for us? · Sakya Buddhist Centre Bristol</title>
+<meta name="description" content="A discussion for the admin team about the former Daisychain nursery on Etloe Road, Bristol.">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<style>
+:root{--paper:#faf8f1;--ink:#163d35;--body:#273f39;--quiet:#50655e;--red:#883e2b;--rule:#c9cdc0;--gold:#b68b49;--wash:#e8eee6;--cream:#f4eadb;--serif:Georgia,'Times New Roman',serif;--bar:73px;scroll-padding-top:var(--bar);color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);font:normal clamp(17px,1.31vw,19px)/1.58 'Segoe UI',Arial,sans-serif;color:var(--body);text-rendering:optimizeLegibility}button,summary{cursor:pointer}button,a,summary{touch-action:manipulation}a{color:var(--ink);text-underline-offset:.23em;text-decoration-thickness:1px}a:hover{color:var(--red)}:focus-visible{outline:3px solid #ae6228;outline-offset:3px}button{font:inherit;color:inherit}button:disabled{opacity:.4}p{margin:.55em 0 1em}p:last-child{margin-bottom:0}b,strong{font-weight:650;color:var(--ink)}h1,h2,h3,.standfirst,.pull{font-family:var(--serif);font-weight:400;color:var(--ink);text-wrap:balance}h1,h2,h3{line-height:1.1;letter-spacing:-.037em;margin:0 0 .45em}h1{font-size:clamp(50px,5.55vw,78px);line-height:1.035}h1 i{color:var(--red)}h2{font-size:clamp(37px,4.1vw,57px)}h3{font-size:clamp(25px,2.25vw,33px);letter-spacing:-.021em}main,.bar,footer{width:min(1140px,89%);margin:auto}
+.skip{position:fixed;left:.5em;top:-6em;background:white;z-index:30;padding:.6em}.skip:focus{top:3px}header{z-index:8;position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--rule)}.bar,.brand,.shortcuts,.tools,.tag,.navlink,.byline,.viewer,.viewtools{display:flex;align-items:center}.bar{height:calc(var(--bar) - 1px);justify-content:space-between;gap:1em;position:relative}.brand{gap:12px;font:20px/1.1 var(--serif);letter-spacing:-.02em;text-decoration:none}.brand svg{color:var(--red);width:38px;height:38px}.brand small,.tag,.mark,.folio,.byline,.question small,.aside-title{font:700 11.5px/1.4 'Segoe UI',Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase}.brand small{display:block;font-size:10px;letter-spacing:.13em;color:var(--quiet);margin-top:.32em}.tools,.shortcuts{gap:25px;font-size:15px;font-weight:600}.shortcuts a,.tools summary{text-decoration:none}.tools summary,button.print{border:1px solid var(--rule);padding:0 16px;display:flex;gap:10px;align-items:center;min-height:44px;border-radius:3px}.tools summary{background:var(--ink);color:white;list-style:none}.tools summary::-webkit-details-marker{display:none}.tools summary:after{content:'+';font-size:21px;font-weight:400}details[open] summary:after{content:'−'}.tools summary:hover{background:#26534b}.tools nav{position:absolute;top:calc(100% - 2px);right:0;min-width:min(330px,100%);max-height:calc(100dvh - var(--bar) - 12px);overflow:auto;background:#fffef9;padding:9px 21px 12px;box-shadow:0 14px 30px #152e2520;border:1px solid var(--rule)}.tools nav a{display:flex;align-items:center;gap:16px;min-height:46px;text-decoration:none;border-bottom:1px solid var(--rule)}.tools nav a:last-child{border:0}.tools nav small{color:var(--red);font-variant-numeric:tabular-nums}
+section{padding:clamp(45px,5.5vw,78px) 0;border-bottom:1px solid var(--rule);position:relative}.tag{color:var(--red);gap:13px;margin-bottom:18px}.tag b{color:inherit;display:flex;gap:13px;align-items:center}.tag b:after{content:'';width:37px;height:1px;background:var(--gold)}.folio,.return,.onpaper{display:none}.intro{font-size:1.09em;max-width:78ch;margin-bottom:1.45em;line-height:1.52}.standfirst{font-size:clamp(22px,2.05vw,29px);line-height:1.36;letter-spacing:-.016em;margin-bottom:.75em}.pull{font-size:clamp(22px,2.15vw,30px);line-height:1.32;letter-spacing:-.015em}.columns,.opening,.asym,.planbox,.options,.balance,.decision,.bedrooms{display:grid;gap:clamp(22px,3vw,45px);align-items:start}.columns,.balance,.bedrooms{grid-template-columns:1fr 1fr}.opening{grid-template-columns:1.16fr 1fr;align-items:center;gap:6%}.asym{grid-template-columns:1.32fr 1fr;align-items:center;margin-top:34px}.planbox{grid-template-columns:1fr 1.06fr}.options{grid-template-columns:1fr 1fr 1fr;gap:28px;margin:1.7em 0}.options>div{border-top:1px solid var(--gold);padding-top:.9em}.options h3{font-size:1.43em}.options p{font-size:.95em}.mark{color:var(--red);display:block;margin-bottom:10px}.opening>*,.columns>*,.asym>*,.planbox>*,.options>*,.balance>*,.decision>*,.bedrooms>*{min-width:0}.byline{margin:0 0 23px;color:var(--quiet);letter-spacing:.1em;font-size:12px}.navlink{gap:16px;margin-top:26px;flex-wrap:wrap}.navlink a,.print{min-height:44px;display:inline-flex;align-items:center;font-size:16px;font-weight:600;gap:11px}.navlink a:first-child{background:var(--ink);color:#fff;text-decoration:none;padding:11px 19px;border-radius:3px}.navlink a:first-child:hover{background:#245248}.navlink span{font-size:1.26em;line-height:1}.question{background:var(--ink);color:var(--paper);padding:clamp(22px,2.8vw,38px);display:grid;grid-template-columns:1fr 3.2fr;gap:24px;align-items:center;margin-top:40px}.question small{color:#f1cc94;letter-spacing:.13em}.question p{margin:0;font:normal clamp(22px,2vw,29px)/1.32 var(--serif);text-wrap:pretty}.hint,.note,figcaption,footer{color:var(--quiet);font-size:.85em;line-height:1.5}.note{margin-top:1em}.hint{margin-bottom:1.3em}.note a{font-weight:600}.note em{color:var(--red)}
+figure{margin:0;min-width:0}.frame{background:#f0eee6}.picture{display:block;position:relative;cursor:zoom-in;text-decoration:none}.picture img{display:block;width:100%;height:auto}.picture span{position:absolute;bottom:12px;right:12px;background:#113930ed;color:white;display:grid;place-items:center;width:38px;height:38px;font:24px/1 Arial;border:1px solid #ffffffe0;border-radius:50%}.picture:hover span{background:var(--red)}figcaption{margin-top:10px;text-wrap:pretty}figcaption strong{margin-right:.25em}#view-archive{max-width:500px;justify-self:end}#view-archive .frame{outline:1px solid var(--gold);outline-offset:6px}#view-archive figcaption{margin-top:18px}#view-shrine{margin:auto}#view-ground{border:1px solid var(--rule);padding:6px;background:#f6f5ed}#view-ground figcaption{padding:0 12px 8px}#view-existing-ground .frame,#view-existing-upper .frame,#view-upper .frame{border:1px solid var(--rule)}.stack>*+*{margin-top:24px}.ribbon{border-left:3px solid var(--gold);padding:1.1em 1.45em;background:var(--cream);margin-top:1.7em}.ribbon h3{font-size:1.45em}.ribbon p{margin:.32em 0 0}.accent{background:var(--wash);border-color:#477267}.balance{margin-top:1.7em}.balance h3{font-size:1.5em}.balance p{margin-top:0}.aside-title{color:var(--red);display:block;margin-bottom:.7em}.matrix{width:100%;border-collapse:collapse;line-height:1.45;font-size:.96em}.matrix tr{border-bottom:1px solid var(--rule)}th,td{vertical-align:top;text-align:left;padding:15px 18px}.matrix thead th{background:var(--ink);font-weight:600;color:var(--paper);padding-block:13px}.matrix tbody th{color:var(--ink);width:20%;font-weight:650}.matrix td:first-of-type{width:33%}.matrix .priority{background:var(--cream)}.matrix .priority th{color:var(--red)}.matrix td:last-child{padding-right:15px}.matrix tr:nth-child(even):not(.priority){background:#eeefe7}.matrix p{margin:0}.bedrooms{gap:18px;margin-top:24px}.bedrooms img{aspect-ratio:1.68;object-fit:cover}.exteriors .picture img{aspect-ratio:2;object-fit:cover;object-position:top}.exteriors{gap:20px}.list{margin-top:1.35em}.line{display:grid;grid-template-columns:1fr 2.5fr;gap:32px;padding:1.1em 0;border-top:1px solid var(--rule)}.line h3{margin:0;font-size:1.38em}.line p{margin:0}.decision{grid-template-columns:1.1fr 1fr;gap:5%;margin:2em 0}.decision ol{padding:0;list-style:none;counter-reset:item}.decision li{padding:.9em 0 .9em 2em;border-top:1px solid var(--rule);position:relative;counter-increment:item}.decision li:before{position:absolute;left:0;content:'0' counter(item);font:italic 1em var(--serif);color:var(--red);top:1.1em}.panel{background:var(--wash);padding:clamp(22px,2.8vw,39px)}.panel p{font-size:.94em}.panel p:last-child{border-top:1px solid #b2c6b9;padding-top:.9em}.ref{margin-top:2em;border-top:1px solid var(--rule)}.ref details{border-bottom:1px solid var(--rule)}.ref summary{list-style:none;display:flex;gap:12px;justify-content:space-between;font-weight:600;padding:.85em 0;align-items:center}.ref summary::-webkit-details-marker{display:none}.ref summary:after{content:'+';font-size:1.3em;line-height:1}.ref details[open] summary:after{content:'−'}.ref details>div{padding:0 0 1.1em;font-size:.92em;max-width:83ch}.ref li{margin:.6em 0}.ref ul{padding-left:1.2em}.print{background:transparent}footer{display:flex;justify-content:space-between;gap:1em;align-items:center;padding:32px 0 50px}footer a{white-space:nowrap}.js{display:none}.enhanced .js{display:flex}
+figure:target .frame{overflow:auto;max-height:60vh}figure:target img{width:max(1150px,125%);max-width:none}figure:target .return{display:inline-block;padding:10px 0}figure:target .picture span{display:none}body:has(dialog[open]){overflow:hidden}dialog{width:100%;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:0;background:#102b26;color:#fff}dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}dialog::backdrop{background:#102b26}.viewer{justify-content:space-between;padding:12px 3%;gap:10px;min-width:0}.viewer span{font:20px var(--serif)}.viewtools{gap:10px}.viewtools button{background:#f5f4ea;border:none;font-size:15px;font-weight:650;min-height:44px;min-width:70px;border-radius:3px;padding:0 16px;color:var(--ink)}.stage{overflow:auto;overscroll-behavior:contain;display:flex;background:#09201c}.stage img{margin:auto;display:block;flex:none;width:auto;height:auto;max-width:100%;max-height:100%;cursor:zoom-in}.stage.large img{max-width:none;max-height:none;cursor:zoom-out}.legend{padding:12px 3% 16px;line-height:1.4;font-size:16px;max-height:23vh;overflow:auto}
+@media screen and (max-width:980px){.shortcuts{display:none}.opening{gap:4%}h1{font-size:clamp(46px,6.4vw,63px)}.options{gap:20px}.options h3{font-size:1.31em}th,td{padding:13px}.bar,main,footer{width:91%}.question{grid-template-columns:1fr 3fr}.tag{margin-bottom:14px}}
+@media screen and (max-width:760px){:root{--bar:64px}.bar,main,footer{width:calc(100% - 38px)}.brand{font-size:17px;gap:7px}.brand svg{width:29px;height:29px}.brand small{font-size:8px;letter-spacing:.09em}.tools summary{padding:0 11px;gap:6px;font-size:14px}.opening,.columns,.asym,.planbox,.options,.balance,.decision,.line,.question{grid-template-columns:minmax(0,1fr);gap:22px}.line,.question{gap:10px}.opening{gap:32px}section{padding:38px 0 42px}.byline{font-size:10.4px;margin-bottom:17px}.tag{font-size:10.5px}.opening h1{font-size:clamp(40px,11vw,56px)}h2{font-size:clamp(34px,8.8vw,46px)}.intro{font-size:1.04em}.navlink{margin-top:18px;gap:15px}.navlink a{font-size:15px}.navlink a:first-child{padding:9px 12px}#view-archive{width:calc(100% - 12px);justify-self:center}.question{margin-top:25px}.picture span{height:32px;width:32px;bottom:7px;right:7px}.note,figcaption,.hint{font-size:15px}.ribbon{padding:20px}.matrix,.matrix tbody,.matrix tr,.matrix td,.matrix tbody th{display:block;width:auto!important}.matrix thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.matrix tr{padding:16px}.matrix td,.matrix tbody th{padding:0!important}.matrix tbody th{font:normal 24px/1.2 var(--serif);letter-spacing:-.02em}.matrix td:before{display:block;content:attr(data-label);font-size:11px;letter-spacing:.11em;font-weight:700;color:var(--quiet);text-transform:uppercase;margin:12px 0 3px}.bedrooms{gap:12px}.bedrooms figcaption{font-size:14px}.bedrooms figcaption strong{display:block}.bedrooms .picture img{aspect-ratio:1.35}.options{margin:1.3em 0}.options p{font-size:1em}.asym{margin-top:25px}.line{padding:1.1em 0}.decision{margin:22px 0}.decision ol{margin:15px 0 0}.viewer span{font-size:16px}.viewtools{gap:7px}.viewtools button{padding:0 9px;min-width:60px}.legend{font-size:14px}footer{flex-wrap:wrap}.tools nav{width:100%}.tag{gap:9px}.tag b:after{width:25px}.tools{gap:0}#view-ground{padding:0}#view-ground figcaption{padding:0 9px 10px}}
+@media screen and (max-width:380px){.brand svg{display:none}.brand{font-size:16px}.bar{gap:7px}.brand small{font-size:7px}.navlink{gap:9px}.navlink a{font-size:14px}.bedrooms{grid-template-columns:1fr}.byline{letter-spacing:.07em}}
+@page{size:A4;margin:15mm 16mm 14mm}
+@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{font:11.6pt/1.43 'Segoe UI',Arial,sans-serif;background:white}main{width:auto}header,footer,.skip,.hint,.navlink,.js,.enhanced .js,.return,.picture span,.ref,dialog,.onlyscreen,figure:target .return{display:none!important}.folio{display:flex;justify-content:space-between;font-size:7.3pt;letter-spacing:.08em;color:var(--quiet);border-bottom:1pt solid var(--gold);padding-bottom:3.4mm;margin-bottom:8mm}section{padding:0;border:none;break-before:page}section:first-child{break-before:auto}.onpaper{display:block}.byline{display:none}.tag{margin:0 0 3mm;font-size:8.5pt}h1{font-size:35pt;margin-bottom:6mm}h2{font-size:28pt;margin-bottom:5mm}h3{font-size:18pt}.intro{font-size:12.6pt;margin-bottom:6mm}.opening{display:block}.standfirst,.pull{font-size:17pt;line-height:1.34}.opening p{margin:0 0 4mm}#view-archive{width:114mm;margin:8mm auto 0}#view-archive figcaption{margin-top:3.5mm}.question{padding:6mm;gap:5mm;margin-top:7mm;grid-template-columns:1fr 3.4fr}.question p{font-size:14pt}.question small{font-size:8pt}figure,table tr,.panel,.ribbon{break-inside:avoid}.frame,figure:target .frame{overflow:visible;max-height:none}.picture{pointer-events:none}.picture img,figure:target img{width:100%;height:auto;max-width:100%;object-fit:contain}.note,figcaption{font-size:9.6pt;line-height:1.38}figcaption{margin-top:2mm}.asym,.columns,.balance,.bedrooms,.decision,.options,.planbox{gap:6mm}.asym,.balance{margin-top:6mm}.asym{grid-template-columns:1.25fr 1fr}.asym p{font-size:10.9pt}.stack>*+*{margin-top:5mm}.ribbon{margin-top:5mm;padding:4.5mm 6mm}.ribbon h3,.balance h3,.line h3{font-size:15pt}.matrix{font-size:10.9pt;line-height:1.38}.matrix th,.matrix td{padding:3mm}.line{padding:5mm 0;gap:7mm}.decision{margin:7mm 0;gap:6mm}.decision li{padding-top:4mm;padding-bottom:4mm}.panel{padding:6mm}.options{margin:4mm 0;gap:5mm}.options p{font-size:10pt;line-height:1.34}.options h3{font-size:13pt}.options>div{padding-top:2.4mm}.mark{font-size:7.5pt;margin-bottom:1mm}.bedrooms{margin-top:4mm;gap:5mm}.bedrooms img{max-height:37mm}.bedrooms figcaption{font-size:9pt}#adaptation .asym{grid-template-columns:1fr 1fr;align-items:start;margin-top:3mm}#adaptation h2{font-size:24pt}#adaptation .intro{font-size:11pt;margin:0 0 3mm}#adaptation .note{font-size:9.3pt}#latest-briefing .asym{grid-template-columns:1.25fr 1fr}#latest-briefing .asym h3{font-size:15.5pt}#view-shrine{width:164mm}#existing .planbox{grid-template-columns:1.13fr 1fr}#existing .balance{margin-top:9mm}#location .exteriors{gap:5mm}#location .line{padding:4.6mm 0}#costs .matrix th,#costs .matrix td{padding:4.5mm 3mm}a{text-decoration:none}#feedback .note{margin-top:6mm}.paperlinks{display:grid;grid-template-columns:1fr 1fr;gap:1mm 9mm;margin-top:6mm;font-size:10pt}.paperlinks a{border-bottom:1px solid var(--rule);padding:1.4mm 0}.paperlinks small{margin-right:3mm;color:var(--red)}}
+@media screen{h1{text-wrap:initial}h1 i{display:block}#opportunity{padding-top:clamp(30px,3.4vw,52px)}.opening h1{font-size:clamp(47px,5.1vw,72px)}.byline{margin-bottom:14px}.opening .standfirst{text-wrap:pretty}#opportunity .tag{margin-bottom:10px}}
+@media screen and (max-width:760px){.opening h1{font-size:clamp(34px,10.65vw,55px)}}
+@media print{
+ #opportunity .paperlinks{grid-template-columns:repeat(3,1fr);gap:1mm 4mm;margin-top:5mm;font-size:9pt}
+ #opportunity .paperlinks a{padding:1mm 0}#opportunity .question{padding:5mm;margin-top:5mm}
+ #view-archive{width:96mm;margin-top:6mm}
+ #ground-floor .intro{font-size:11.5pt;margin-bottom:3.5mm}#ground-floor .balance{margin-top:4mm}
+ #ground-floor .balance p,#ground-floor .ribbon p{font-size:10.5pt;line-height:1.3}
+ #ground-floor .ribbon{padding:3.6mm 5mm;margin-top:3.5mm}#ground-floor .balance h3,#ground-floor .ribbon h3{font-size:14pt;margin-bottom:1.5mm}
+ #ground-floor #view-ground{width:163mm;margin:auto;padding:0}#view-ground figcaption{padding:0 2mm 2mm}
+ #gains-losses .matrix th,#gains-losses .matrix td{padding:1.95mm 2.8mm}#gains-losses .matrix{line-height:1.34}
+}
+@media screen{[id]{scroll-margin-top:5rem}}
+</style></head><body>
+<a class="skip" href="#opportunity">Skip to the briefing</a>
+<header><div class="bar"><a class="brand" href="#opportunity" aria-label="Vining Hall, return to the beginning"><svg viewBox="0 0 48 48" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.8"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="14"/><path d="M24 2v17m0 10v17M2 24h17m10 0h17M8.5 8.5l12 12m7 7 12 12M8.5 39.5l12-12m7-7 12-12"/><circle cx="24" cy="24" r="5"/><circle cx="24" cy="24" r="1"/></svg><span>Vining Hall<small>Sakya Buddhist Centre Bristol</small></span></a>
+<div class="tools"><div class="shortcuts"><a href="#ground-floor">Ground plan</a><a href="#gains-losses">Compare centres</a><a href="#feedback">For the meeting</a></div><details id="contents"><summary>Contents</summary><nav aria-label="All nine sections"><a href="#opportunity"><small>01</small>Why this hall</a><a href="#latest-briefing"><small>02</small>A place for practice</a><a href="#existing"><small>03</small>The existing building</a><a href="#ground-floor"><small>04</small>The ground floor</a><a href="#gains-losses"><small>05</small>Gains and losses</a><a href="#adaptation"><small>06</small>The work involved</a><a href="#location"><small>07</small>Limits of the site</a><a href="#costs"><small>08</small>One centre or two?</a><a href="#feedback"><small>09</small>The decision</a></nav></details></div></div></header>
+<main id="main">
+<section id="opportunity"><div class="folio"><span>Sakya Buddhist Centre Bristol &nbsp; / &nbsp; Vining Hall</span><span>Admin discussion &nbsp; · &nbsp; December 2026 &nbsp; / &nbsp; 01</span></div><div class="tag"><b>01</b>Why this hall</div>
+<div class="opening"><div><div class="byline">Admin team discussion &nbsp; · &nbsp; December 2026</div>
+<h1 id="why">Could Vining Hall <i>work for us?</i></h1>
+<p class="standfirst">At Somerville Road we’ve adapted a house for practice. At Vining Hall we could start with a hall and design the centre around the way we practise.</p>
+<p>Somerville Road has served us well. In several years of looking, we’ve found that even a larger house can leave us with the same problem: where do we all gather after a busy puja?</p>
+<p>The former Daisychain nursery on Etloe Road already has a tall hall and a single-storey wing beside it. What could we do with them?</p>
+<div class="navlink"><a href="#latest-briefing">See the rooms <span aria-hidden="true">↓</span></a><a href="#gains-losses">Gains and losses</a><a href="docs/Vining-Hall.pdf">Briefing PDF (9 pages)</a></div></div>
+<figure id="view-archive"><div class="frame"><a href="#view-archive" class="picture" aria-label="Enlarge: Vining Hall, Etloe Road."><img src="docs/december-archive.webp?v=f388db0c40034681" width="500" height="376" alt="Archive photograph of the gabled hall and double doors beside the pavement in Bristol."><span aria-hidden="true">⤢</span></a></div><a href="#opportunity" class="return">Return to briefing</a><figcaption><strong>Vining Hall, Etloe Road.</strong> Archive photograph of the street end. The proposed entrance is through the courtyard to the right.</figcaption></figure>
+</div><div class="question"><small>For this meeting</small><p>Is the opportunity worth investigating? We’re not being asked to approve a purchase, a sale or building work.</p></div>
+<div class="onpaper"><div class="paperlinks"><a href="#opportunity"><small>01</small>Why this hall</a><a href="#latest-briefing"><small>02</small>A place for practice</a><a href="#existing"><small>03</small>The existing building</a><a href="#ground-floor"><small>04</small>The ground floor</a><a href="#gains-losses"><small>05</small>Gains and losses</a><a href="#adaptation"><small>06</small>The work involved</a><a href="#location"><small>07</small>Limits of the site</a><a href="#costs"><small>08</small>One centre or two?</a><a href="#feedback"><small>09</small>The decision</a></div></div>
+</section>
+<section id="latest-briefing"><div class="folio"><span>Sakya Buddhist Centre Bristol &nbsp; / &nbsp; Vining Hall</span><span>Admin discussion &nbsp; · &nbsp; December 2026 &nbsp; / &nbsp; 02</span></div><div class="tag"><b>02</b>Artist’s impressions</div>
+<h2 id="gallery-title">A place for practice</h2>
+<p class="intro">The shrine could occupy the full height of the hall at the street end. The adjoining wing could give us a place to welcome newcomers and sit together, leaving the shrine quiet for anyone who wants to stay.</p>
+<p class="hint">These are artist’s impressions. Select any picture or plan to enlarge it.</p>
+<figure id="view-shrine"><div class="frame"><a href="#view-shrine" class="picture" aria-label="Enlarge: The shrine room."><img src="docs/december-shrine.webp?v=7dc135f9808f771f" width="1600" height="938" alt="Proposed hall with timber trusses, the Buddha, a Bristol-style teaching throne, thangkas and straight red benches."><span aria-hidden="true">⤢</span></a></div><a href="#latest-briefing" class="return">Return to briefing</a><figcaption><strong>The shrine room.</strong> An artist’s impression using the Bristol shrine furnishings as a reference. The altar would stand at the street end.</figcaption></figure>
+<div class="asym">
+<figure id="view-social"><div class="frame"><a href="#view-social" class="picture" aria-label="Enlarge: The social room."><img src="docs/december-social.webp?v=1f3e9d51c8b99c3e" width="1600" height="938" alt="Illustration of tables and seating beside the kitchen in the side wing."><span aria-hidden="true">⤢</span></a></div><a href="#latest-briefing" class="return">Return to briefing</a><figcaption><strong>The social room.</strong> An impression of a room beside the kitchen, off the same entrance as the shrine.</figcaption></figure>
+<div><h3>On a busy Sunday</h3><p>While a teaching is under way, children have their own activity, someone is preparing lunch and a late arrival needs the toilet.</p><p><strong>Could all of that happen without interrupting the teaching?</strong> The children’s room is the most obvious gap in the plan.</p></div></div>
+</section>
+<section id="existing"><div class="folio"><span>Sakya Buddhist Centre Bristol &nbsp; / &nbsp; Vining Hall</span><span>Admin discussion &nbsp; · &nbsp; December 2026 &nbsp; / &nbsp; 03</span></div><div class="tag"><b>03</b>The existing building</div>
+<h2>The building as it is</h2>
+<p class="intro">The hall and the low wing meet at a small courtyard. The only upstairs space shown on the existing drawings is a mezzanine at the rear of the hall.</p>
+<div class="planbox">
+<figure id="view-existing-ground"><div class="frame"><a href="#view-existing-ground" class="picture" aria-label="Enlarge: Existing ground floor and site."><img src="docs/existing-ground.svg?v=58af080094a17a69" width="1820" height="2007" alt="The original drawing shows a long hall along the bottom and a narrowing wing on the left, with the courtyard between."><span aria-hidden="true">⤢</span></a></div><a href="#existing" class="return">Return to briefing</a><figcaption><strong>Existing ground floor and site.</strong> The main body of the hall is about 14.8 m long by 6 m wide. That includes more than the proposed shrine area.</figcaption></figure>
+<div class="stack">
+<figure id="view-street"><div class="frame"><a href="#view-street" class="picture" aria-label="Enlarge: Existing frontage."><img src="docs/december-street.webp?v=4b75887ae69873e5" width="1440" height="724" alt="Reconstruction of the street elevation with a gabled hall on the left and a low side wing to the right."><span aria-hidden="true">⤢</span></a></div><a href="#existing" class="return">Return to briefing</a><figcaption><strong>Existing frontage.</strong> A reconstruction from drawings, showing the single-storey wing.</figcaption></figure>
+<figure id="view-existing-upper"><div class="frame"><a href="#view-existing-upper" class="picture" aria-label="Enlarge: Existing mezzanine."><img src="docs/existing-upper.svg?v=1edb0e1ca6a74fc6" width="1158" height="751" alt="Original upper drawing with a small mezzanine over the rear and the open hall beyond."><span aria-hidden="true">⤢</span></a></div><a href="#existing" class="return">Return to briefing</a><figcaption><strong>Existing mezzanine.</strong> About 4 m by 5 m including the stair and partitions. There are no flats shown.</figcaption></figure>
+</div></div>
+<div class="balance"><div><h3>Reading the two plans</h3><p>Here the hall runs across the bottom of the site drawing. On the proposed plan it runs down the left, with the street end at the bottom.</p></div><div><h3>What needs measuring?</h3><p>The wing narrows towards the far end. A survey needs to establish its usable width, floor levels, openings and condition, including the roof and services.</p></div></div>
+<p class="note">105 West Architects · existing drawings 1746(L)10 Rev A. Dimensions are estimates from the scale bar, not site measurements.</p>
+</section>
+<section id="ground-floor"><div class="folio"><span>Sakya Buddhist Centre Bristol &nbsp; / &nbsp; Vining Hall</span><span>Admin discussion &nbsp; · &nbsp; December 2026 &nbsp; / &nbsp; 04</span></div><div class="tag"><b>04</b>The ground floor</div>
+<h2 id="floor-plans">What we could do downstairs</h2>
+<p class="intro">From the iron gate on Etloe Road, cross the courtyard to the central double doors. Turn left for the shrine or right for the social room. The straight stair and lockable store sit behind the shrine.</p>
+<figure id="view-ground"><div class="frame"><a href="#view-ground" class="picture" aria-label="Enlarge: Ground-floor proposal."><img src="docs/december-ground.webp?v=f10236a2ccc908ca" width="2180" height="1470" alt="Plan showing street gate J, central entrance B, the shrine on the left, social room I above and proposed corner toilets F in purple."><span aria-hidden="true">⤢</span></a></div><a href="#ground-floor" class="return">Return to briefing</a><figcaption><strong>Ground-floor proposal.</strong> The purple outline reserves space for two WCs. The route runs indoors beside the kitchen. Neither the fit nor wheelchair access is established.</figcaption></figure>
+<div class="balance"><div><h3>What frees up the wing?</h3><p>The social room takes in the old toilets. That extra space depends on finding a workable replacement, with drainage, turning space and a route clear of cooking and serving.</p></div><div><h3>What changes at the shrine?</h3><p>The drawing puts a solid wall behind the Buddha and closes a side opening. Keep existing exits in use until safe alternatives and any permissions are confirmed.</p></div></div>
+<div class="ribbon"><h3>Where would the children meet?</h3><p><strong>This drawing has no separate children’s room.</strong> Ask families how many children and adults need space together. Compare a room within the building with one combined extension for the social room, children and WCs towards the pavement.</p><p>Neither option is shown as solved. Check supervision, sound separation, daylight and the route from the gate before counting any extra space.</p></div>
+</section>
+<section id="gains-losses"><div class="folio"><span>Sakya Buddhist Centre Bristol &nbsp; / &nbsp; Vining Hall</span><span>Admin discussion &nbsp; · &nbsp; December 2026 &nbsp; / &nbsp; 05</span></div><div class="tag"><b>05</b>Gains and losses</div>
+<h2 id="spaces">What we would gain and lose</h2>
+<p class="intro">We could have less space overall but more useful space when we meet. The comparison is what we could do on the same day, in the same building.</p>
+<table class="matrix" aria-label="Somerville Road and Vining Hall compared"><thead><tr><th scope="col">Use</th><th scope="col">Somerville Road</th><th scope="col">Vining Hall · potential and gaps</th></tr></thead><tbody>
+<tr><th scope="row">Practice</th><td data-label="Somerville Road">Two reception rooms joined to make a shrine of about 36 m².</td><td data-label="Vining Hall · potential and gaps">About 46 m² in a tall hall, including the altar and aisles. Try the chairs and cushions in both rooms.</td></tr>
+<tr><th scope="row">Meeting after practice</th><td data-label="Somerville Road">A small sitting room and kitchen.</td><td data-label="Vining Hall · potential and gaps">A separate room on the same floor as the shrine. Seating depends on where the toilets go.</td></tr>
+<tr class="priority"><th scope="row">Children</th><td data-label="Somerville Road">A room for activities while adults practise.</td><td data-label="Vining Hall · potential and gaps">No equivalent yet. Keeping a room at the other site would not allow families to attend together.</td></tr>
+<tr><th scope="row">Catering</th><td data-label="Somerville Road">A domestic kitchen already in use.</td><td data-label="Vining Hall · potential and gaps">Space beside the social room. Check whether volunteers could prepare and serve a teaching-day lunch safely.</td></tr>
+<tr><th scope="row">Access</th><td data-label="Somerville Road">Rooms spread over three floors.</td><td data-label="Vining Hall · potential and gaps">The principal activities could be downstairs. Verify the route from the pavement to the shrine, social room and accessible WC.</td></tr>
+<tr><th scope="row">Lama visits</th><td data-label="Somerville Road">Existing accommodation for the Lama.</td><td data-label="Vining Hall · potential and gaps">No ready replacement. Arrange hosting elsewhere or establish whether the later flat could work.</td></tr>
+<tr><th scope="row">Retreats</th><td data-label="Somerville Road">A separate retreat flat.</td><td data-label="Vining Hall · potential and gaps">A studio would require new work. If an attendant stays there during a visit, it cannot host a retreat too.</td></tr>
+<tr><th scope="row">Storage</th><td data-label="Somerville Road">The garage and other storage.</td><td data-label="Vining Hall · potential and gaps">The proposed store and under-stair bay may not take all the furniture and Ganesha Press stock. Measure both and price any shortfall.</td></tr>
+<tr><th scope="row">Location</th><td data-label="Somerville Road">St Andrew’s Park and Gloucester Road close by.</td><td data-label="Vining Hall · potential and gaps">A small courtyard, fewer nearby amenities and no on-site parking to count on.</td></tr>
+</tbody></table>
+<p class="note">Somerville Road’s recorded shrine size is 8 m × 4.5 m. The Etloe estimate comes from the drawing and excludes the shared passage and rear rooms. These are not like-for-like surveyed areas or seating capacities.</p>
+</section>
+<section id="adaptation"><div class="folio"><span>Sakya Buddhist Centre Bristol &nbsp; / &nbsp; Vining Hall</span><span>Admin discussion &nbsp; · &nbsp; December 2026 &nbsp; / &nbsp; 06</span></div><div class="tag"><b>06</b>The work involved</div>
+<h2>How much could we do with the building?</h2>
+<p class="intro">Ask for three separate costs. These are choices about the scale of the work, not an agreed building programme.</p>
+<div class="options"><div><span class="mark">A · Opening</span><h3>Use the existing building</h3><p>Check lawful use, repairs, heating, services, access, toilets and escape. Allow for the shrine, tea and essential storage. Would this give us enough to open?</p></div><div><span class="mark">B · Ground floor</span><h3>Provide for families</h3><p>Price the stair, store, kitchen and WC changes. Compare an internal family room with a combined extension, including the effect on the courtyard.</p></div><div><span class="mark">C · Accommodation</span><h3>Build upstairs</h3><p>A new floor over the wing, changes to the mezzanine and a roof lift would be substantial work. It could wait only if we can host people elsewhere.</p></div></div>
+<div class="asym" id="upper-floor">
+<figure id="view-upper"><div class="frame"><a href="#view-upper" class="picture" aria-label="Enlarge: Possible upper floor."><img src="docs/december-upper.webp?v=eb27ecfbab57a290" width="1213" height="1042" alt="A shared landing gives separate entrances to the Lama’s flat and retreat studio, with a private link between the Lama’s rooms."><span aria-hidden="true">⤢</span></a></div><a href="#adaptation" class="return">Return to briefing</a><figcaption><strong>Possible upper floor.</strong> A private link connects the two parts of the Lama’s flat. The studio has its own door off the shared landing.</figcaption></figure>
+<div class="stack">
+<figure id="view-front"><div class="frame"><a href="#view-front" class="picture" aria-label="Enlarge: A possible later frontage."><img src="docs/december-front.webp?v=0200e5423f227ffc" width="1440" height="800" alt="Artist’s impression of the site with a dark upper storey above the wing."><span aria-hidden="true">⤢</span></a></div><a href="#adaptation" class="return">Return to briefing</a><figcaption><strong>A possible later frontage.</strong> The darker upper storey does not exist today.</figcaption></figure>
+<p class="note">Check structure, levels, headroom, fire escape, privacy and consent before relying on either unit. The upper study predates the family brief and would have to work with the ground floor we choose.</p></div></div>
+<div class="bedrooms">
+<figure id="view-lama"><div class="frame"><a href="#view-lama" class="picture" aria-label="Enlarge: Lama’s flat."><img src="docs/december-lama.webp?v=405c5c2b8fe0305b" width="1600" height="1021" alt="Artist’s impression of a private living space with a small shrine and kitchen."><span aria-hidden="true">⤢</span></a></div><a href="#adaptation" class="return">Return to briefing</a><figcaption><strong>Lama’s flat.</strong> An impression of the living area.</figcaption></figure>
+<figure id="view-retreat"><div class="frame"><a href="#view-retreat" class="picture" aria-label="Enlarge: Retreat studio."><img src="docs/december-retreat.webp?v=de4c57158181367e" width="1280" height="720" alt="Artist’s impression of a separate single-bed retreat space."><span aria-hidden="true">⤢</span></a></div><a href="#adaptation" class="return">Return to briefing</a><figcaption><strong>Retreat studio.</strong> Possible attendant accommodation during visits.</figcaption></figure>
+</div>
+</section>
+<section id="location"><div class="folio"><span>Sakya Buddhist Centre Bristol &nbsp; / &nbsp; Vining Hall</span><span>Admin discussion &nbsp; · &nbsp; December 2026 &nbsp; / &nbsp; 07</span></div><div class="tag"><b>07</b>Limits of the site</div>
+<h2>What we cannot change</h2>
+<p class="intro">The hall stands close to its neighbours. The land narrows to a point beside the pavement. Even with extensive work we would still have a small site in a different part of Bristol.</p>
+<div class="columns exteriors">
+<figure id="view-court"><div class="frame"><a href="#view-court" class="picture" aria-label="Enlarge: Existing courtyard."><img src="docs/december-court.webp?v=abeb06c628f2fa31" width="1440" height="722" alt="Drawing-based reconstruction of the courtyard enclosed by the low wing, street wall and hall."><span aria-hidden="true">⤢</span></a></div><a href="#location" class="return">Return to briefing</a><figcaption><strong>Existing courtyard.</strong> The gate and the central doors share a small outdoor space.</figcaption></figure>
+<figure id="view-exterior"><div class="frame"><a href="#view-exterior" class="picture" aria-label="Enlarge: A possible later scheme."><img src="docs/december-exterior.webp?v=26f26f71c9318b4e" width="1440" height="800" alt="Illustration from above of the upper wing and angled WC proposal."><span aria-hidden="true">⤢</span></a></div><a href="#location" class="return">Return to briefing</a><figcaption><strong>A possible later scheme.</strong> This illustration includes the upper floor and corner WC proposal, not a family extension. See the ground plan for the full outline.</figcaption></figure>
+</div>
+<div class="list"><div class="line"><h3>Outside space</h3><p>The courtyard is also our way in. Extending towards the pavement would take away some of it. We need a clear approach for wheelchairs, buggies and groups arriving together. The line on a drawing does not establish ownership or the highway boundary.</p></div>
+<div class="line"><h3>Travel and parking</h3><p>Plan on no on-site parking. Try the journey on a weekday evening and a busy Sunday. Where could someone be dropped off safely, and who might find it harder to attend?</p></div>
+<div class="line"><h3>The neighbourhood</h3><p>We would lose easy access to St Andrew’s Park and the shops and cafés on Gloucester Road. We cannot rely on a new route, parking or outdoor space at the neighbouring St Christopher’s site.</p></div></div>
+<div class="ribbon accent"><h3>What we still need to establish</h3><p>Check title, access rights, the building’s condition and consent for worship, alterations and any overnight use. A planning decision for another scheme is not permission for ours.</p></div>
+</section>
+<section id="costs"><div class="folio"><span>Sakya Buddhist Centre Bristol &nbsp; / &nbsp; Vining Hall</span><span>Admin discussion &nbsp; · &nbsp; December 2026 &nbsp; / &nbsp; 08</span></div><div class="tag"><b>08</b>One centre or two?</div>
+<h2>One centre or two?</h2>
+<p class="intro">Keeping Somerville Road open while we prepare Etloe Road could protect the programme. That is a different decision from running both buildings indefinitely.</p>
+<table class="matrix" aria-label="Four options for buildings, funding and the programme"><thead><tr><th scope="col">Choice</th><th scope="col">What it gives us</th><th scope="col">What we take on</th></tr></thead><tbody>
+<tr><th scope="row">Stay put</th><td data-label="What it gives us">Keep the rooms, location and routines we know. No purchase or move.</td><td data-label="What we take on">We still have the space constraints. Price realistic improvements and upkeep here as the comparison.</td></tr>
+<tr><th scope="row">Move and sell</th><td data-label="What it gives us">Net sale proceeds could help fund the move. One building to run afterwards.</td><td data-label="What we take on">Replace accommodation and storage. Cover any gap between buying, opening and selling, including somewhere to practise.</td></tr>
+<tr><th scope="row">Keep both temporarily</th><td data-label="What it gives us">Continue practice, visits and retreats while work goes on.</td><td data-label="What we take on">Fund both sites before receiving sale proceeds. Set a time limit and a fallback if opening or sale is delayed.</td></tr>
+<tr><th scope="row">Keep both long term</th><td data-label="What it gives us">Use the hall for gatherings and retain some or all of the existing facilities.</td><td data-label="What we take on">Find funds without a sale. Cover two sets of bills and repairs. Agree who opens, cleans, insures and looks after each building.</td></tr>
+</tbody></table>
+<div class="balance"><div><h3>Can we afford the move?</h3><p>Compare purchase, professional fees, repairs, adaptation, borrowing, the move itself and contingency. How much cash would we need in the most expensive month if works ran over and the sale came late?</p></div><div><h3>Can we sustain it?</h3><p>Compare annual costs and volunteer hours against staying put. Letting space could mean losing rooms we still need. Do the sums without rent first, then allow for costs and empty periods.</p></div></div>
+<div class="ribbon"><strong>For the finance discussion</strong><p>The working figures are in a separate private note. No price, building budget, loan or rental income is agreed.</p></div>
+</section>
+<section id="feedback"><div class="folio"><span>Sakya Buddhist Centre Bristol &nbsp; / &nbsp; Vining Hall</span><span>Admin discussion &nbsp; · &nbsp; December 2026 &nbsp; / &nbsp; 09</span></div><div class="tag"><b>09</b>The decision</div>
+<h2>Is it worth taking further?</h2>
+<p class="pull">Would the change from an adapted house to a centre designed around practice make enough difference to the sangha to justify the compromises?</p>
+<div class="decision"><div><h3>At the meeting</h3><ol><li>What would improve on a busy Sunday? What would we miss most about Somerville Road?</li><li>What must be ready on the first day, particularly for families and people who need step-free access?</li><li>Where would the Lama, attendants and retreatants stay? Which needs overlap?</li><li>For how long, if at all, could we pay for and look after two buildings?</li><li>Which limitation would make us stop, even if the building were affordable?</li></ol></div>
+<div class="panel"><h3>If we investigate</h3><p><b>Programme and families</b><br>Agree the activities that must run together. Record numbers, seating, room needs and storage at the present centre.</p><p><b>Premises</b><br>Arrange a visit with families and wheelchair users. Check title and planning information. Seek a scope and fee for a survey and a measured layout.</p><p><b>Finance</b><br>Compare staying, selling and retaining. Bring back costs, cash reserves and a realistic rota for any overlap.</p><p><b>Pause</b> if essential activities cannot fit safely, a required consent is out of reach or there is no sustainable funding route.</p></div></div>
+<div class="question"><small>Decision to record</small><p>Investigate, pause for specific information, or rule the site out? If we continue, agree who will report back and when. Any spending needs separate approval.</p></div>
+<div class="ref" id="evidence"><details><summary>Our search so far</summary><div><p>We have considered at least seven places over several years, including Vining Hall. These are examples from our search, not current recommendations.</p><ul><li><a href="https://www.hydes.co.uk/property-details/35010990/-/bristol/westfield-park" target="_blank" rel="noreferrer">Westfield Park, Redland</a> · We couldn’t make a large enough shrine room.</li><li><a href="https://www.hollismorgan.co.uk/property-details/34525403/bristol-city/bristol/redland-road-1" target="_blank" rel="noreferrer">121 Redland Road</a> · Even joining two rooms would not improve on the current shrine.</li><li><a href="https://www.burstoncook.co.uk/properties/11a-alexandra-park-redland-bristol-redland-bs6-6qb/" target="_blank" rel="noreferrer">11A Alexandra Park</a> · We felt the location would be hard for newcomers to find.</li><li>We also considered the old police station on Jacobs Wells Road, a house in Cotham Park and the hall opposite our present centre.</li></ul></div></details>
+<details id="earlier-studies"><summary>Drawings, references and earlier walkthroughs</summary><div><p>The existing plans come from 105 West Architects, drawing 1746(L)10 Rev A. The archive photograph is from aspect360’s Heritage, Design &amp; Access Statement, p. 4, photograph 4, Bristol application 25/11096/F.</p><p>The proposed plans and room illustrations are discussion studies, not surveyed layouts. The <a href="docs/earlier-studies.html#guided-tours" target="_blank" rel="noreferrer">earlier 3D walkthroughs</a> show different layouts, including older toilet positions. Use the <a href="#ground-floor">ground-floor drawing</a> for this discussion.</p></div></details><p id="guided-tours"><a id="shrine-seating" href="docs/earlier-studies.html">Earlier plans, seating studies and walkthroughs</a> · These show previous layouts.</p></div>
+<p class="onpaper note">Existing drawings: 105 West Architects, 1746(L)10 Rev A. Archive photograph: aspect360, Heritage, Design &amp; Access Statement, p. 4, photo 4 (25/11096/F). Proposals are illustrative. Search history and earlier walkthroughs are in the hub’s reference section.</p>
+</section></main>
+<footer><span>Sakya Buddhist Centre Bristol · Admin discussion draft</span><button type="button" class="print js">Print briefing</button><a href="#opportunity">Back to top ↑</a></footer>
+<dialog aria-labelledby="caption"><div class="viewer"><span id="caption"></span><div class="viewtools"><button type="button" data-zoom>Zoom in</button><button type="button" data-close autofocus>Close</button></div></div><div class="stage" tabindex="0" aria-label="Enlarged view. Scroll to move around the picture."></div><div class="legend"></div></dialog>
+<script>
+const q=(sel,root=document)=>root.querySelector(sel), menu=q('#contents'),dialog=q('dialog'),stage=q('.stage'),zoom=q('[data-zoom]');
+document.documentElement.classList.add('enhanced');
+document.addEventListener('click',e=>{if(!e.target.closest('#contents summary') && menu.open)menu.open=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;q('summary',menu).focus()}});
+q('.print').onclick=()=>window.print();
+function fit(){stage.classList.remove('large');zoom.textContent='Zoom in';const img=q('img',stage);if(img)img.style.width='';stage.scrollTo(0,0)}
+function scale(){let img=q('img',stage);if(stage.classList.contains('large'))return fit();const size=Math.max(img.clientWidth*1.65,Math.min(2250,Number(img.getAttribute('width'))));const y=img.clientHeight;stage.classList.add('large');img.style.width=Math.ceil(size)+'px';zoom.textContent='Fit';stage.scrollTo((img.offsetWidth-stage.clientWidth)/2,(img.offsetHeight-stage.clientHeight)/2)}
+zoom.onclick=scale;q('[data-close]').onclick=()=>dialog.close();dialog.onclose=()=>{stage.replaceChildren();fit()};
+if(dialog.showModal)document.querySelectorAll('.picture').forEach(link=>link.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();const f=link.closest('figure'),picture=q('img',link).cloneNode();picture.onclick=scale;stage.replaceChildren(picture);q('#caption').textContent=q('strong',f).textContent;q('.legend').textContent=q('figcaption',f).textContent.slice(q('#caption').textContent.length).trim();dialog.showModal();fit()}));
+</script></body></html>

@@ -17,7 +17,7 @@ def ready(page):
 
 
 def links(page):
-    page.goto((ROOT / 'index.html').as_uri())
+    page.goto((ROOT / 'docs' / 'earlier-studies.html').as_uri())
     found = page.locator('#guided-tours a').evaluate_all('(a) => a.map(x => x.href)')
     assert len(found) == len(set(found)) == 4, f'Expected four distinct hub tours: {found}'
     return found
