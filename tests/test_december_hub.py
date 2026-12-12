@@ -70,7 +70,7 @@ class DecemberHubTests(unittest.TestCase):
         self.assertEqual(list(ROOT.rglob('*.pdf')), [pdf])
         self.assertIn('href="docs/Vining-Hall.pdf"', html)
         self.assertEqual(hashlib.sha256(pdf.read_bytes()).hexdigest(),
-                         '5eb01c401d683d1746ec1ecba7f23b5cf5c5e712309ded607fe67b34f4e5fa65')
+                         '4eabb1a5e3d41d8077d8e9fdc6a0b6bc2c0515388ad280dcb2fcd8f8ef6eb9da')
         self.assertFalse(re.search(r'£|\b\d{3},\d{3}\b|file:///|/private/|etloe-road-briefing.pdf', html))
 
     def test_viewer_is_labelled_as_earlier_study(self):
