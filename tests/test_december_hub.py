@@ -22,6 +22,12 @@ class DecemberHubTests(unittest.TestCase):
         self.assertFalse(any(t in html for t in ('data-plan=', 'plan-jump.js', '<iframe')))
         self.assertEqual(html.count('data-label='), 26)
 
+    def test_visualization_labels(self):
+        html = (ROOT / 'index.html').read_text(encoding='utf-8')
+        self.assertIn('<b>02</b>Visualizations</div>', html)
+        for page in (html, (ROOT / 'docs/earlier-studies.html').read_text(encoding='utf-8')):
+            self.assertFalse(re.search(r'\bimpressions?\b', page, re.I))
+
     def test_archive_preserves_tools(self):
         archive = ROOT / 'docs/earlier-studies.html'
         self.assertTrue(archive.exists())
@@ -46,7 +52,7 @@ class DecemberHubTests(unittest.TestCase):
         self.assertEqual(list(ROOT.rglob('*.pdf')), [pdf])
         self.assertIn('href="docs/Vining-Hall.pdf"', html)
         self.assertEqual(hashlib.sha256(pdf.read_bytes()).hexdigest(),
-                         '8dfd51592d34bc02702db123c1423998011997123254023eafe1f52d8988cd57')
+                         'eded9cd680b955ea6b445f6a72bd6b2d5056585e927a14ca490593e3555e4bf0')
         self.assertFalse(re.search(r'£|\b\d{3},\d{3}\b|file:///|/private/|etloe-road-briefing.pdf', html))
 
     def test_viewer_is_labelled_as_earlier_study(self):
