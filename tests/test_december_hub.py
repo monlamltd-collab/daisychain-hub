@@ -13,14 +13,38 @@ class DecemberHubTests(unittest.TestCase):
         self.assertEqual(re.findall(r'<section id="([^"]+)"', html), [
             'opportunity', 'latest-briefing', 'existing', 'ground-floor', 'gains-losses',
             'adaptation', 'location', 'costs', 'feedback'])
-        for text in ('A place for practice', 'This drawing has no separate children’s room.',
-                     'Use the existing building', 'Provide for families', 'Build upstairs',
-                     'One centre or two?', 'Is it worth taking further?', 'no on-site parking',
+        for text in ('A place for practice', 'Children’s activities during practice',
+                     'Use the existing building', 'Adapt the ground floor', 'Build upstairs',
+                     'One centre, two buildings', 'Is it worth taking further?', 'no on-site parking',
                      'not like-for-like surveyed areas', 'corner WC proposal', 'private link',
                      'earlier 3D walkthroughs', 'href="docs/earlier-studies.html"'):
             self.assertTrue(text in html, text)
         self.assertFalse(any(t in html for t in ('data-plan=', 'plan-jump.js', '<iframe')))
-        self.assertEqual(html.count('data-label='), 26)
+        self.assertEqual(html.count('data-label='), 24)
+
+    def test_storage_review(self):
+        html = (ROOT / 'index.html').read_text(encoding='utf-8')
+        row = html.split('scope="row">Storage</th>', 1)[1].split('</tr>', 1)[0]
+        for phrase in ('Measure', 'essential to keep', 'can dispose of', 'proposed store'):
+            self.assertIn(phrase, row)
+        self.assertNotRegex(row.lower(), r'shortfall|archiv')
+
+    def test_activities_and_two_buildings(self):
+        html = (ROOT / 'index.html').read_text(encoding='utf-8')
+        chapters = dict(re.findall(r'<section id="([\w-]+)">(.*?)</section>', html, re.S))
+        self.assertEqual([k for k, v in chapters.items() if re.search(r'\bchildren', v, re.I)],
+                         ['ground-floor'])
+        for phrase in ('glass screen', 'acoustic glazing', 'floor', 'see the shrine', 'Downstairs'):
+            self.assertIn(phrase, chapters['ground-floor'])
+        self.assertIn('mezzanine', chapters['adaptation'])
+        self.assertIn('both buildings at first', chapters['costs'])
+        self.assertIn('Stay put', chapters['costs'])
+
+    def test_visualization_labels(self):
+        html = (ROOT / 'index.html').read_text(encoding='utf-8')
+        self.assertIn('<b>02</b>Visualizations</div>', html)
+        for page in (html, (ROOT / 'docs/earlier-studies.html').read_text(encoding='utf-8')):
+            self.assertFalse(re.search(r'\bimpressions?\b', page, re.I))
 
     def test_archive_preserves_tools(self):
         archive = ROOT / 'docs/earlier-studies.html'
@@ -46,7 +70,7 @@ class DecemberHubTests(unittest.TestCase):
         self.assertEqual(list(ROOT.rglob('*.pdf')), [pdf])
         self.assertIn('href="docs/Vining-Hall.pdf"', html)
         self.assertEqual(hashlib.sha256(pdf.read_bytes()).hexdigest(),
-                         '8dfd51592d34bc02702db123c1423998011997123254023eafe1f52d8988cd57')
+                         '00674ff5e547c60c623066f75a846788c002907b05f9351effef3c5fc3ab1145')
         self.assertFalse(re.search(r'£|\b\d{3},\d{3}\b|file:///|/private/|etloe-road-briefing.pdf', html))
 
     def test_viewer_is_labelled_as_earlier_study(self):
