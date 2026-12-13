@@ -13,14 +13,14 @@ class DecemberHubTests(unittest.TestCase):
         self.assertEqual(re.findall(r'<section id="([^"]+)"', html), [
             'opportunity', 'latest-briefing', 'existing', 'ground-floor', 'gains-losses',
             'adaptation', 'location', 'costs', 'feedback'])
-        for text in ('A place for practice', 'This drawing has no separate children’s room.',
-                     'Use the existing building', 'Provide for families', 'Build upstairs',
-                     'One centre or two?', 'Is it worth taking further?', 'no on-site parking',
-                     'not like-for-like surveyed areas', 'corner WC proposal', 'private link',
+        for text in ('A place for practice', 'Family session during practice',
+                     'Use the existing building', 'Adapt the ground floor', 'Build upstairs',
+                     'One centre, two buildings?', 'Is it worth taking further?', 'no on-site parking',
+                     '89 m² before allowing for storage', 'corner WC idea', 'private link',
                      'earlier 3D walkthroughs', 'href="docs/earlier-studies.html"'):
             self.assertTrue(text in html, text)
         self.assertFalse(any(t in html for t in ('data-plan=', 'plan-jump.js', '<iframe')))
-        self.assertEqual(html.count('data-label='), 26)
+        self.assertEqual(html.count('data-label='), 22)
 
     def test_archive_preserves_tools(self):
         archive = ROOT / 'docs/earlier-studies.html'
@@ -46,7 +46,7 @@ class DecemberHubTests(unittest.TestCase):
         self.assertEqual(list(ROOT.rglob('*.pdf')), [pdf])
         self.assertIn('href="docs/Vining-Hall.pdf"', html)
         self.assertEqual(hashlib.sha256(pdf.read_bytes()).hexdigest(),
-                         '8dfd51592d34bc02702db123c1423998011997123254023eafe1f52d8988cd57')
+                         '235122a470006279e12831a2edc2ab8634e9e3f2efb7768a3e66ddca3eae2a37')
         self.assertFalse(re.search(r'£|\b\d{3},\d{3}\b|file:///|/private/|etloe-road-briefing.pdf', html))
 
     def test_viewer_is_labelled_as_earlier_study(self):
